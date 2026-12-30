@@ -42,3 +42,46 @@ Among Mw ≥ 7, the 2015 event on the Southeast Indian Ridge flank.
 
 4.40 bits per earthquake for a map fixed in time. Any physics we add must beat
 GEAR1 on the map, or ETAS on the timing.
+
+## Global ETAS (`scripts/etas.py`, `scripts/score_etas.py`)
+
+Fit on 1977-2013 (6,471 targets), scored on the same 2014-2025 events as GEAR1
+(2,198 here: one event moves across the edge because ETAS uses origin times).
+Triggers: ComCat M ≥ 5 from 1973. Background in the fit: GEAR1's strain-rate parent,
+rebuilt from the published grids; its yearly scores match Bird's within 0.03
+bits. Background in the forecast: GEAR1. No test data used in any setting.
+
+Gain over GEAR1, bits per earthquake, wrong totals penalised:
+
+| Forecast issued | Gain | 95% interval | Times likelier |
+|---|---|---|---|
+| Live, after every event | 2.32 | [2.09, 2.55] | 5.0 |
+| Every day | 1.28 | [1.10, 1.45] | 2.4 |
+| Every 30 days | 0.47 | [0.39, 0.55] | 1.4 |
+
+Triggers from CMT Mw ≥ 5.5 instead: 2.35, 1.36, 0.52. No event is then in two
+catalogues, so self-triggering does not explain the gain.
+
+**Checks.** Two synthetic catalogues with known parameters are recovered
+(`results/etas_synth*.json`).
+
+**The gain is concentrated.** At 30 days the median earthquake gains nothing
+(-0.02 bits) and a tenth of the events carry 92% of the total. For Mw ≥ 7 that
+are not aftershocks the 30-day gain is 0.09 bits (n < 119, no interval).
+
+**Weak points.**
+1. The triggered share is not identified: 71% with the strain-rate background,
+   32% with GEAR1, which has already seen the training events. With the
+   strain-rate map the decay is very slow (p = 0.87), so triggering also acts as
+   a memory of where earthquakes occur.
+2. The total is 10% too high in the test (2,429 expected, 2,198 observed).
+3. Productivity grows slowly with magnitude (a = 0.56). Nandan et al. (2021)
+   attribute such low values to round aftershock zones.
+4. In the daily and 30-day forecasts, events triggered inside the window are
+   treated on average, not simulated.
+
+## The bars
+
+- Map: GEAR1, 4.40 bits.
+- Timing: ETAS over GEAR1, 1.28 bits daily and 0.47 bits at 30 days.
+- Large isolated events: close to nothing beyond GEAR1. This is the open ground.

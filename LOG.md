@@ -28,3 +28,8 @@
   the forecast. The finished grids are on Bird's site and are now used.
 - Bug found by comparing with Bird's table: CMT longitudes were cut to one
   decimal, which cost up to 0.11 bits in a year. Fixed, with a check in the code.
+- Global ETAS fitted on 1977-2013 and scored on 2014-2025 (`BENCHMARKS.md`).
+  Gain over GEAR1: 2.32 bits live, 1.28 daily, 0.47 at 30 days.
+- Observation: the triggered share depends on the background map (32% to 71%).
+  Any claim about distant coupling or a core term must be tested under both.
+- Observation: at 30 days ETAS adds about 0.1 bits for isolated Mw ≥ 7 events.

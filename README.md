@@ -32,4 +32,4 @@ earthquakes, volcanic eruptions and tsunamis, and forecasts them worldwide.
 ## Status
 
 2026-12-30: prior-art search and stage 0 (data) done;
-GEAR1 scored. Next: global ETAS.
+GEAR1 and a global ETAS scored. Next: stage 2, the links.

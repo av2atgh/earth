@@ -85,36 +85,40 @@ def yearboot(x, yr, n=4000):
     k = rng.integers(0, len(ys), (n, len(ys))); b = s[k].sum(1) / c[k].sum(1)
     return [round(float(v), 3) for v in np.percentile(b, [2.5, 97.5])]
 
-E = cmt(); E = E[(E[:, 3] <= 70)]
-T5 = E[(E[:, 0] >= Y0) & (E[:, 0] < Y1 + 1) & (E[:, 5] >= 10 ** 17.7 * 0.9999)]
-T7 = T5[T5[:, 4] >= 6.9999 - 0.0]
-out = {"area_check": round(float(area.sum() * NLON / (4 * math.pi * 6371000.0 ** 2)), 6)}
-cal = E[(E[:, 0] >= 1977) & (E[:, 0] < 2014) & (E[:, 5] >= 10 ** 17.7 * 0.9999)]
-out["events_1977_2013"] = [len(cal), "published learning catalogue: 6476"]
+def main():
+    E = cmt(); E = E[(E[:, 3] <= 70)]
+    T5 = E[(E[:, 0] >= Y0) & (E[:, 0] < Y1 + 1) & (E[:, 5] >= 10 ** 17.7 * 0.9999)]
+    T7 = T5[T5[:, 4] >= 6.9999 - 0.0]
+    out = {"area_check": round(float(area.sum() * NLON / (4 * math.pi * 6371000.0 ** 2)), 6)}
+    cal = E[(E[:, 0] >= 1977) & (E[:, 0] < 2014) & (E[:, 5] >= 10 ** 17.7 * 0.9999)]
+    out["events_1977_2013"] = [len(cal), "published learning catalogue: 6476"]
 
-for name, R, T, base in (("M5.767", H5, T5, S), ("M7", H7, T7, None)):
-    yr = T[:, 0].astype(int); pred = float((R.sum(1) * area).sum() * YEAR); n = np.array([(yr == y).sum() for y in range(Y0, Y1 + 1)])
-    h = bits(R, T); keep = mainshocks(T)
-    r = dict(n=len(T), predicted_per_year=round(pred, 2), observed_per_year=round(len(T) / len(n), 2), yearly_counts=n.tolist(),
-             fano=round(float(n.var(ddof=1) / n.mean()), 2), I1=round(float(h.mean()), 3), I1_ci=yearboot(h, yr),
-             I1_yearly=[round(float(h[yr == y].mean()), 2) for y in range(Y0, Y1 + 1)],
-             mainshocks=int(keep.sum()), I1_mainshocks=round(float(h[keep].mean()), 3))
-    # S-test: score expected if events really came from the forecast (independent events)
-    P = (R * area[:, None]).ravel(); c = np.cumsum(P); lb = np.log2(R / (P.sum() / (area.sum() * NLON))).ravel()
-    for lab, x in (("all", h), ("mainshocks", h[keep])):
-        sim = lb[np.searchsorted(c, rng.random((2000, len(x))) * c[-1])].mean(1)
-        r[f"S_test_{lab}"] = dict(expected=round(float(sim.mean()), 3), quantile=round(float((sim <= x.mean()).mean()), 4))
-    # calibration: ten zones holding equal forecast rate, from quietest to most active
-    o = np.argsort(R.ravel()); q = np.empty(o.size); q[o] = np.cumsum(P[o]) / P.sum(); i, j = cells(T); z = np.minimum((q[i * NLON + j] * 10).astype(int), 9)
-    r["zones_observed"] = np.bincount(z, minlength=10).tolist(); r["zones_mainshocks"] = np.bincount(z[keep], minlength=10).tolist()
-    r["zones_area_percent"] = [round(100 * float((area.repeat(NLON)[(q > a / 10) & (q <= (a + 1) / 10 + 1e-12)]).sum() / (area.sum() * NLON)), 2) for a in range(10)]
-    if base is not None:
-        s = bits(base, T); d = h - s
-        r["smoothed_I1"] = round(float(s.mean()), 3); r["smoothed_yearly"] = [round(float(s[yr == y].mean()), 2) for y in range(Y0, Y1 + 1)]
-        r["gain_over_smoothed"] = round(float(d.mean()), 3); r["gain_ci"] = yearboot(d, yr); r["gain_mainshocks"] = round(float(d[keep].mean()), 3)
-        r["years_gear1_wins"] = int(sum(d[yr == y].mean() > 0 for y in range(Y0, Y1 + 1)))
-    k = np.argsort(h)[:6]; r["worst"] = [[round(float(v), 2) for v in (*T[a, :5], h[a])] for a in k]
-    out[name] = r
-(ROOT / "results/gear1_scores.json").write_text(json.dumps(out, indent=1))
-for k, v in out.items():
-    print(k, v if not isinstance(v, dict) else ""); [print("  ", a, b) for a, b in v.items()] if isinstance(v, dict) else None
+    for name, R, T, base in (("M5.767", H5, T5, S), ("M7", H7, T7, None)):
+        yr = T[:, 0].astype(int); pred = float((R.sum(1) * area).sum() * YEAR); n = np.array([(yr == y).sum() for y in range(Y0, Y1 + 1)])
+        h = bits(R, T); keep = mainshocks(T)
+        r = dict(n=len(T), predicted_per_year=round(pred, 2), observed_per_year=round(len(T) / len(n), 2), yearly_counts=n.tolist(),
+                 fano=round(float(n.var(ddof=1) / n.mean()), 2), I1=round(float(h.mean()), 3), I1_ci=yearboot(h, yr),
+                 I1_yearly=[round(float(h[yr == y].mean()), 2) for y in range(Y0, Y1 + 1)],
+                 mainshocks=int(keep.sum()), I1_mainshocks=round(float(h[keep].mean()), 3))
+        # S-test: score expected if events really came from the forecast (independent events)
+        P = (R * area[:, None]).ravel(); c = np.cumsum(P); lb = np.log2(R / (P.sum() / (area.sum() * NLON))).ravel()
+        for lab, x in (("all", h), ("mainshocks", h[keep])):
+            sim = lb[np.searchsorted(c, rng.random((2000, len(x))) * c[-1])].mean(1)
+            r[f"S_test_{lab}"] = dict(expected=round(float(sim.mean()), 3), quantile=round(float((sim <= x.mean()).mean()), 4))
+        # calibration: ten zones holding equal forecast rate, from quietest to most active
+        o = np.argsort(R.ravel()); q = np.empty(o.size); q[o] = np.cumsum(P[o]) / P.sum(); i, j = cells(T); z = np.minimum((q[i * NLON + j] * 10).astype(int), 9)
+        r["zones_observed"] = np.bincount(z, minlength=10).tolist(); r["zones_mainshocks"] = np.bincount(z[keep], minlength=10).tolist()
+        r["zones_area_percent"] = [round(100 * float((area.repeat(NLON)[(q > a / 10) & (q <= (a + 1) / 10 + 1e-12)]).sum() / (area.sum() * NLON)), 2) for a in range(10)]
+        if base is not None:
+            s = bits(base, T); d = h - s
+            r["smoothed_I1"] = round(float(s.mean()), 3); r["smoothed_yearly"] = [round(float(s[yr == y].mean()), 2) for y in range(Y0, Y1 + 1)]
+            r["gain_over_smoothed"] = round(float(d.mean()), 3); r["gain_ci"] = yearboot(d, yr); r["gain_mainshocks"] = round(float(d[keep].mean()), 3)
+            r["years_gear1_wins"] = int(sum(d[yr == y].mean() > 0 for y in range(Y0, Y1 + 1)))
+        k = np.argsort(h)[:6]; r["worst"] = [[round(float(v), 2) for v in (*T[a, :5], h[a])] for a in k]
+        out[name] = r
+    (ROOT / "results/gear1_scores.json").write_text(json.dumps(out, indent=1))
+    for k, v in out.items():
+        print(k, v if not isinstance(v, dict) else ""); [print("  ", a, b) for a, b in v.items()] if isinstance(v, dict) else None
+
+if __name__ == "__main__":
+    main()
