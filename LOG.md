@@ -14,8 +14,11 @@
 - Observation: CMT Mw ≥ 7, 1976-2025: no change point, yearly counts have
   variance/mean = 1.0. Consistent with a constant-rate Poisson process at the
   yearly scale. Weak test; says nothing yet about bounds.
-- Observation: ComCat M ≥ 7 shows a step in 1990 that CMT does not. Studies of
-  day length against M ≥ 7 counts since 1900 are exposed to this artefact.
+- Observation: ComCat M ≥ 7 shows a step in 1990 that CMT does not. Likely a
+  change of scale: the two agree in the 1980s (about 11 per year) and differ in
+  the 1990s (15.4 against 12.9). Not proven, since CMT covers only 50 years and
+  its test is weaker. Studies of day length against M ≥ 7 counts since 1900 may
+  be affected.
 - Observation: year-only eruption dates are coded as 2 July.
 - Observation: CMT Mw ≥ 7.5 rises from 3.2 to 5.4 per year in 2000 (p = 0.005),
   one of many tests. Not claimed.

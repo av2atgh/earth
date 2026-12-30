@@ -40,6 +40,7 @@ cannot be told apart from better recording.
 
 1. **ComCat mixes magnitude scales.** Its M ≥ 7 rate steps up in 1990
    (11.8 to 15.0 per year). CMT Mw ≥ 7, on one scale, has no step since 1976.
+   Probably a change of scale; CMT is shorter, so its test is weaker.
    Rate tests on large events must use CMT, or a homogenised catalogue.
 2. **Unknown eruption dates are stored as 2 July**, uncertainty 182 days. July
    has 813 of 4,491 entries since 1900. Filter on `StartDateDayUncertainty`.
