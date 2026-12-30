@@ -34,7 +34,7 @@ itself, 3.79.
 definition. GEAR1 has no time dependence, and yearly counts vary far more than a
 Poisson process allows. This is what ETAS must capture.
 
-**Worst misses.** Isolated events inside plates (Texas-New Mexico, Oklahoma,
+**Worst misses.** Isolated events inside plates (Pacific plate off California, Oklahoma,
 Arctic Canada, Australia): 80 times less likely than under a uniform Earth.
 Among Mw ≥ 7, the 2015 event on the Southeast Indian Ridge flank.
 
