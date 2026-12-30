@@ -41,3 +41,6 @@
   nearly the same areas' worth, so the information is in the geometry of the belts.
 - Observation: no evidence for large interacting areas. Coarse levels of the block
   model join unrelated places.
+- Local growth of the node set tested (`MODEL.md`). Observation: 77% of new cells
+  appear within 85 km of a known one; a random-parent rule beats GEAR1 there by
+  0.48 bits. Large events explain about 6 in 100 new nodes beyond chance.

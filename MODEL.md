@@ -66,6 +66,36 @@ there, because distance matching is coarse at the size of a cell.
 connected pieces, and repeat every result with a second partition. A result that
 depends on the partition is not a result.
 
+## The network grows (`scripts/growth.py`, `results/growth.json`)
+
+Point raised by A. Vazquez, 2026-12-30: forecasts must include places with no
+recorded activity. Under local growth, a new node is a shift of an existing node or
+a new one created nearby, probably linked to large events.
+
+Test: 50 km cells with their first shallow M ≥ 5 event in 2014-2025. There are 1,378,
+against 10,781 cells known before; 8% of all events open a new cell.
+
+- **Local: yes.** 77% appear within 85 km of a known node, 91% within 170 km. Of
+  all empty cells only 10% are that close. 1% appear beyond 500 km.
+- **Rule.** Pick an existing node at random and step away from it. The step kernel
+  is learned on 2004-2013: 68% of steps below 120 km, 2% of new nodes unrelated to
+  any node. On 2014-2025 it beats GEAR1 on new cells by 0.48 bits per node
+  [0.39, 0.56]. GEAR1 was not built for this target.
+- **Large events: a small part.** 8% of new nodes come within a year and three
+  rupture lengths of an Mw ≥ 7 event, against 1.7% by chance (p = 0.001). For
+  events in old nodes it is 23% against 6%. So large events do open new nodes, but
+  most new nodes appear without one.
+- **Large events in new places.** 23 of 119 shallow Mw ≥ 7 events struck a cell
+  with no earlier M ≥ 5 event. 95% were within 85 km of a node known in 2013.
+
+Caution: location errors of 10-20 km move some events into the next cell and count
+as growth. The record starts in 1973, so "new" means not seen since then. Smaller
+events (M 6) as openers are not tested.
+
+**In the model.** The node set is not fixed. New nodes enter at a rate
+(1 - e) sum over nodes of f(r) + e (uniform), and join the area of the parent node.
+Forecasts are made on the whole surface, never only on known nodes.
+
 ## Dynamics, first form
 
 For area a, with stress s_a and core variable C(t):
