@@ -1,0 +1,94 @@
+{
+ "winner": {
+  "over_GEAR1": {
+   "gain": 1.296,
+   "se": 0.093,
+   "ci": [
+    1.114,
+    1.478
+   ],
+   "years": "12/12"
+  },
+  "over_best": {
+   "gain": 0.02,
+   "se": 0.014,
+   "ci": [
+    -0.007,
+    0.046
+   ],
+   "years": "9/12"
+  },
+  "large_over_GEAR1": 0.83,
+  "expected": 2302,
+  "observed": 2198
+ },
+ "base refit": {
+  "over_GEAR1": {
+   "gain": 1.19,
+   "se": 0.098,
+   "ci": [
+    0.996,
+    1.38
+   ],
+   "years": "12/12"
+  },
+  "over_best": {
+   "gain": -0.086,
+   "se": 0.015,
+   "ci": [
+    -0.117,
+    -0.058
+   ],
+   "years": "0/12"
+  },
+  "large_over_GEAR1": 0.8,
+  "expected": 2383,
+  "observed": 2198
+ },
+ "best so far": {
+  "over_GEAR1": {
+   "gain": 1.277,
+   "se": 0.092,
+   "ci": [
+    1.095,
+    1.455
+   ],
+   "years": "12/12"
+  },
+  "over_best": {
+   "gain": 0.0,
+   "se": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "years": "0/12"
+  },
+  "large_over_GEAR1": 0.86,
+  "expected": 2421,
+  "observed": 2198
+ },
+ "winner triggering, GEAR1 map": {
+  "over_GEAR1": {
+   "gain": 1.31,
+   "se": 0.092,
+   "ci": [
+    1.128,
+    1.488
+   ],
+   "years": "12/12"
+  },
+  "over_best": {
+   "gain": 0.033,
+   "se": 0.006,
+   "ci": [
+    0.021,
+    0.045
+   ],
+   "years": "11/12"
+  },
+  "large_over_GEAR1": 0.94,
+  "expected": 2302,
+  "observed": 2198
+ }
+}

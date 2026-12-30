@@ -1,0 +1,18 @@
+{
+ "observed": 184,
+ "best so far": {
+  "expected": 280,
+  "mc": 6,
+  "ratio": 0.66
+ },
+ "winner": {
+  "expected": 212,
+  "mc": 7,
+  "ratio": 0.87
+ },
+ "winner triggering, GEAR1 map": {
+  "expected": 253,
+  "mc": 7,
+  "ratio": 0.73
+ }
+}

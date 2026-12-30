@@ -48,3 +48,32 @@ depends on magnitude does not help.
 - Compared with base (strain only, same years) and with the best forecast above.
 - Improvement claimed only if the 95% interval of the 30-day gain over the best
   forecast is above zero.
+
+## Result of the second attempt (2026-12-30)
+
+Choice on 2005-2013, gain over base in bits per event: mainshocks 15 km 0.079 ± 0.014
+(9 of 9 years), all events 15 km 0.062, mainshocks 40 km 0.052, all 40 km 0.038.
+Chosen: mainshocks, 15 km. e = 0.60, close to the 0.6 of GEAR1. p = 0.93.
+
+Score on 2014-2025, gain over the best forecast so far (strain-fitted triggering on the
+GEAR1 map), 95% intervals:
+
+| | Live | 1 day | 30 days |
+|---|---|---|---|
+| Our past-only map (the chosen model) | 0.070 [0.043, 0.094] | 0.020 [-0.007, 0.046] | -0.042 [-0.073, -0.012] |
+| New triggering on the GEAR1 map | 0.073 [0.060, 0.086] | 0.033 [0.021, 0.045] | -0.004 [-0.013, 0.006] |
+
+- **The criterion was the 30-day gain. It is not met.** No improvement is claimed there.
+- Live forecasts improve. The second row was not in the design: added as a comparison
+  before the scores were seen, but not the chosen model.
+- Total number, live: 2,281 expected against 2,198 observed. Before: 2,429.
+- Old rupture zones, 2014-2025: 184 observed. Expected 280 (best so far), 212 (chosen
+  model), 253 (new triggering on the GEAR1 map). Reduced, not removed.
+
+**Cause.** Mostly the background, not the decay: part of the long tail stood for places
+that are always active. With a better map the triggered share falls from 0.79 to 0.62
+(same fit years) and p rises from 0.86 to 0.93. p is still below 1, so some of it remains.
+
+**In use from now on.** New triggering on the GEAR1 map: better live and at 1 day, equal
+at 30 days. Provisional, since it was picked with 2014-2025 in view. Only forecasts
+archived from now on can confirm it.

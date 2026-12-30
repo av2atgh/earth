@@ -52,3 +52,6 @@
   excluded. Dropped from the model.
 - Observation: ETAS overpredicts smaller events in old rupture zones by 17%. Its
   aftershock tail is probably too long.
+- Aftershock decay (`DECAY_TEST.md`). First attempt invalid: GEAR1 uses data through
+  2013 and I had written 2004. Second attempt, with maps built only from the past: live
+  gain 0.07 bits, none at 30 days. The long tail partly stood for a poor background.

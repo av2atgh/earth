@@ -85,3 +85,7 @@ are not aftershocks the 30-day gain is 0.09 bits (n < 119, no interval).
 - Map: GEAR1, 4.40 bits.
 - Timing: ETAS over GEAR1, 1.28 bits daily and 0.47 bits at 30 days.
 - Large isolated events: close to nothing beyond GEAR1. This is the open ground.
+
+**Update 2026-12-30.** Triggering refitted with a past-only background map
+(`DECAY_TEST.md`), on the GEAR1 map: gain over GEAR1 2.40 live, 1.31 at 1 day, 0.46 at 30
+days. Before: 2.32, 1.28, 0.47. Provisional.
