@@ -27,3 +27,36 @@ usual rate - 1. Its counting noise is known.
 - M1 against M2 decides whether the shared part joins earthquakes and eruptions.
 - One sensitivity run: eruptions with VEI ≥ 2.
 - Then: the inferred C(t) is committed, and only after that compared with day length.
+
+# Result 1, blind (2026-12-30; day length not opened)
+
+8,669 earthquakes and 1,643 eruptions, yearly, 1977-2025. `results/corefit_all.json`,
+`corefit_vei2.json`, `corefit_cv_*.json`, `core_bound.json`.
+
+| | All eruptions | VEI ≥ 2 |
+|---|---|---|
+| Likelihood ratio, core against none | 6.9 (p = 0.49) | 9.0 (without a core, 95% stay below 12) |
+| Years left out, core minus none | -1.3 | -4.6 |
+| Core minus separate factors, likelihood | 0.5 | 0.5 |
+
+- **No hidden core is supported.** The model without it predicts left-out years better
+  in 6 of 7 blocks (all eruptions).
+- Bound (95%, same strength in all five series): 12% for a core time of 3 years, 14% for
+  5, 16% for 10, 20% for 20. Best values 6-8%, not different from zero.
+- Power of this test: a strength of 15% is found 75% of the time, 25% 98%.
+- The inferred C(t) is stored in `results/corefit_all.json`. It is slow, highest around
+  2005-2015, and its error (0.8) is as large as the signal.
+- What varies: subduction earthquakes, variance/mean 1.8 after removing aftershocks.
+  Ridges and continents 1.0: steady rates.
+- Bound assumes one sign everywhere. With free signs it would be weaker.
+
+# Comparison with the day length: fixed before opening the file
+
+- Yearly mean LOD from IERS C04 (1962-2025). Three versions: (a) 5-year running mean,
+  primary: removes most of the atmosphere; (b) yearly; (c) yearly change of (a), since a
+  torque on the mantle changes the rotation rate.
+- Straight line removed. Lag 0 to 6 years, LOD first.
+- Free strength for earthquakes and for eruptions, noise from M0. Statistic: best
+  chi-square over lags. p from 2,000 synthetic data sets of M0 with the real LOD.
+- Corrected p for the best of the three versions. A result counts below 0.05.
+- Years left out: gain of the best version over M0, lag chosen without the block.

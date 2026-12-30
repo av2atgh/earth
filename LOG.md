@@ -59,3 +59,6 @@
 - Coupled system written (`MODEL.md`) and simulated. Observation: 49 years can show a
   core effect of about 13% with the day length, 20% from events alone (core time 10
   years). A direct link does not imitate a core.
+- Hidden core fitted to real data, blind to the day length (`CORE_TEST.md`).
+  Observation: no shared signal (p = 0.49); above 12-20% excluded. Ridge and continental
+  rates are steady; only subduction zones vary beyond aftershocks.
