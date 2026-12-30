@@ -46,5 +46,4 @@
   0.48 bits. Large events explain about 6 in 100 new nodes beyond chance.
 - Prior art on stress memory (`PRIOR_ART.md` 7) and test design fixed before
   looking (`MEMORY_TEST.md`). Observation: global gap forecasts failed in three
-  tests. From their abstracts, the null was a constant rate; to confirm in the
-  full papers.
+  tests. The null was a constant rate, confirmed in the full text of the 2003 one.

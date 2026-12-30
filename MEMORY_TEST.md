@@ -5,8 +5,8 @@ Written 2026-12-30, before any observed count was computed.
 **Question.** After a zone ruptures, is the rate of the next large earthquake there
 lower than ETAS expects, and does it recover at the speed of the plates?
 
-**Why past tests failed, and what differs.** From their abstracts, they compared gaps with
-a constant rate (to confirm in the full papers).
+**Why past tests failed, and what differs.** They compared gaps with a constant rate
+(confirmed in Rong et al. 2003, whose authors ask for clustering to be included).
 Triggering raises the rate after an event and hides a deficit. Here triggering is in
 the null.
 
