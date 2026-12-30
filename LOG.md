@@ -33,3 +33,6 @@
 - Observation: the triggered share depends on the background map (32% to 71%).
   Any claim about distant coupling or a core term must be tested under both.
 - Observation: at 30 days ETAS adds about 0.1 bits for isolated Mw ≥ 7 events.
+- Distant coupling: none found, bounds in `LINKS.md`.
+- Model proposal recorded in `MODEL.md`. Observation: communities of the
+  proximity network are a tiling; a random sphere gives the same reproducibility.

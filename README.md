@@ -27,6 +27,8 @@ earthquakes, volcanic eruptions and tsunamis, and forecasts them worldwide.
 - `PLAN.md`: stages, tests and benchmarks.
 - `DATA.md`: sources, complete windows, traps.
 - `BENCHMARKS.md`: scores to beat.
+- `LINKS.md`: tests of couplings, with bounds.
+- `MODEL.md`: our model, step by step, with tests.
 - `LOG.md`: dated record of work and observations.
 
 ## Status
