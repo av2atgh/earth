@@ -45,5 +45,6 @@
   appear within 85 km of a known one; a random-parent rule beats GEAR1 there by
   0.48 bits. Large events explain about 6 in 100 new nodes beyond chance.
 - Prior art on stress memory (`PRIOR_ART.md` 7) and test design fixed before
-  looking (`MEMORY_TEST.md`). Observation: global gap forecasts failed three times,
-  but never with triggering in the null.
+  looking (`MEMORY_TEST.md`). Observation: global gap forecasts failed in three
+  tests. From their abstracts, the null was a constant rate; to confirm in the
+  full papers.
