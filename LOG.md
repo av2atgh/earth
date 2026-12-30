@@ -62,3 +62,6 @@
 - Hidden core fitted to real data, blind to the day length (`CORE_TEST.md`).
   Observation: no shared signal (p = 0.49); above 12-20% excluded. Ridge and continental
   rates are steady; only subduction zones vary beyond aftershocks.
+- Day length compared with earthquakes and eruptions. Observation: not significant
+  (p = 0.15 after correction). Weak hint: 6% fewer earthquakes 6 years after long days.
+  Nothing in eruptions. Core term left out of the forecast.

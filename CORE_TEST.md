@@ -60,3 +60,27 @@ usual rate - 1. Its counting noise is known.
   chi-square over lags. p from 2,000 synthetic data sets of M0 with the real LOD.
 - Corrected p for the best of the three versions. A result counts below 0.05.
 - Years left out: gain of the best version over M0, lag chosen without the block.
+
+# Result 2, day length (`scripts/core_lod.py`, `results/core_lod.json`)
+
+| Version | p | Lag | Strength, earthquakes | Strength, eruptions |
+|---|---|---|---|---|
+| 5-year mean (primary) | 0.10 | 6 y | -0.056 ± 0.021 | -0.006 ± 0.032 |
+| Yearly | 0.24 | 6 y | -0.046 ± 0.020 | -0.017 ± 0.031 |
+| Change per year | 0.60 | 1 y | 0.030 ± 0.020 | 0.019 ± 0.030 |
+
+- Corrected p for the best of three: 0.15. **By the rule, it does not count.**
+- Hint to follow, not evidence: fewer earthquakes about 6 years after long days, by 6%.
+  The lag is the largest one allowed. Years left out: +2.3 in total, but uneven, from
+  -2.1 to +3.1 per block.
+- Eruptions show nothing. An effect that follows the day length is below about 10% for
+  earthquakes and 9% for eruptions (95%, any lag from 0 to 6 years).
+- The errors in the table are for the best lag, so they are too small.
+
+**Decision.** The core term is not in the forecast. It stays in the equations with its
+bound, and is tested again when there is a new observable or a longer record.
+
+**What this does not exclude**
+- A core effect of opposite sign in different regions inside one type.
+- An effect much slower than 20 years: 49 years cannot show it.
+- An effect on sizes or places, not on rates.
