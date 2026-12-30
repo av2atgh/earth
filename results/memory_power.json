@@ -1,0 +1,146 @@
+[
+ {
+  "zone_M": 7.0,
+  "radius_factor": 1.0,
+  "years_since": 10,
+  "ruptures": 1089,
+  "expected_Mw7": 26.5,
+  "deficit_detectable": "46%"
+ },
+ {
+  "zone_M": 7.0,
+  "radius_factor": 1.0,
+  "years_since": 30,
+  "ruptures": 1089,
+  "expected_Mw7": 72.9,
+  "deficit_detectable": "28%"
+ },
+ {
+  "zone_M": 7.0,
+  "radius_factor": 1.0,
+  "years_since": 75,
+  "ruptures": 1089,
+  "expected_Mw7": 128.5,
+  "deficit_detectable": "21%"
+ },
+ {
+  "zone_M": 7.0,
+  "radius_factor": 2.0,
+  "years_since": 10,
+  "ruptures": 1089,
+  "expected_Mw7": 66.1,
+  "deficit_detectable": "29%"
+ },
+ {
+  "zone_M": 7.0,
+  "radius_factor": 2.0,
+  "years_since": 30,
+  "ruptures": 1089,
+  "expected_Mw7": 161.9,
+  "deficit_detectable": "19%"
+ },
+ {
+  "zone_M": 7.0,
+  "radius_factor": 2.0,
+  "years_since": 75,
+  "ruptures": 1089,
+  "expected_Mw7": 252.8,
+  "deficit_detectable": "15%"
+ },
+ {
+  "zone_M": 7.5,
+  "radius_factor": 1.0,
+  "years_since": 10,
+  "ruptures": 379,
+  "expected_Mw7": 18.1,
+  "deficit_detectable": "55%"
+ },
+ {
+  "zone_M": 7.5,
+  "radius_factor": 1.0,
+  "years_since": 30,
+  "ruptures": 379,
+  "expected_Mw7": 52.3,
+  "deficit_detectable": "32%"
+ },
+ {
+  "zone_M": 7.5,
+  "radius_factor": 1.0,
+  "years_since": 75,
+  "ruptures": 379,
+  "expected_Mw7": 100.1,
+  "deficit_detectable": "24%"
+ },
+ {
+  "zone_M": 7.5,
+  "radius_factor": 2.0,
+  "years_since": 10,
+  "ruptures": 379,
+  "expected_Mw7": 45.5,
+  "deficit_detectable": "34%"
+ },
+ {
+  "zone_M": 7.5,
+  "radius_factor": 2.0,
+  "years_since": 30,
+  "ruptures": 379,
+  "expected_Mw7": 119.9,
+  "deficit_detectable": "22%"
+ },
+ {
+  "zone_M": 7.5,
+  "radius_factor": 2.0,
+  "years_since": 75,
+  "ruptures": 379,
+  "expected_Mw7": 209.0,
+  "deficit_detectable": "17%"
+ },
+ {
+  "zone_M": 8.0,
+  "radius_factor": 1.0,
+  "years_since": 10,
+  "ruptures": 85,
+  "expected_Mw7": 8.3,
+  "deficit_detectable": "72%"
+ },
+ {
+  "zone_M": 8.0,
+  "radius_factor": 1.0,
+  "years_since": 30,
+  "ruptures": 85,
+  "expected_Mw7": 26.7,
+  "deficit_detectable": "46%"
+ },
+ {
+  "zone_M": 8.0,
+  "radius_factor": 1.0,
+  "years_since": 75,
+  "ruptures": 85,
+  "expected_Mw7": 56.6,
+  "deficit_detectable": "32%"
+ },
+ {
+  "zone_M": 8.0,
+  "radius_factor": 2.0,
+  "years_since": 10,
+  "ruptures": 85,
+  "expected_Mw7": 20.4,
+  "deficit_detectable": "52%"
+ },
+ {
+  "zone_M": 8.0,
+  "radius_factor": 2.0,
+  "years_since": 30,
+  "ruptures": 85,
+  "expected_Mw7": 61.3,
+  "deficit_detectable": "30%"
+ },
+ {
+  "zone_M": 8.0,
+  "radius_factor": 2.0,
+  "years_since": 75,
+  "ruptures": 85,
+  "expected_Mw7": 121.9,
+  "deficit_detectable": "22%"
+ }
+]

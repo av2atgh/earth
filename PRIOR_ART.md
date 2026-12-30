@@ -120,6 +120,40 @@ DOIs marked with a tick were resolved in Crossref on the search date.
 - Regional simulators (RSQSim, MCQsim) work on mapped fault systems. No
   whole-Earth version found.
 
+## 7. Stress memory (checked 2026-12-30)
+
+**Against, at global scale**
+- McCann et al. (1979): map of seismic gaps, the origin of the global version.
+  https://doi.org/10.1007/978-3-0348-6430-5_2 ✓ **[A]**
+- Kagan & Jackson (1991), JGR 96. https://doi.org/10.1029/91JB02210 ✓ **[A]**
+  Ten years later: places with recent earthquakes were more active, not less.
+- Kagan & Jackson (1995), JGR 100. https://doi.org/10.1029/94JB03014 ✓ **[A]**
+  The version with recurrence times forecast too many earthquakes.
+- Rong, Jackson, Kagan (2003), JGR 108. https://doi.org/10.1029/2002JB002334 ✓ **[A]**
+  Same conclusion with more data. Critics: a uniform rule ignores the slip history
+  of each segment.
+- Nandan, Ouillon, Sornette (2022), JGR 127. https://doi.org/10.1029/2022JB024380 **[T]**
+  In ETAS forecasts, large events preferentially trigger large ones. This pushes the
+  opposite way, and must be in the model we compare with.
+
+**For, close to the rupture or on single faults**
+- van der Elst & Shaw (2015), GRL 42. https://doi.org/10.1002/2015GL064734 ✓ **[A]**
+  Larger aftershocks happen farther away: consistent with a local deficit.
+- Field et al. (2017), BSSA 107 (UCERF3-ETAS). https://doi.org/10.1785/0120160173 ✓ **[A]**
+  ETAS plus elastic rebound for California. Without rebound, about 85% of large
+  triggered events would re-rupture the same fault. **Closest to our idea.**
+- Salditch et al. (2020), Tectonophysics 774.
+  https://doi.org/10.1016/j.tecto.2019.228289 ✓ **[A]** Long-term fault memory: a
+  rupture need not release all the stress.
+- Michel et al., preprint, https://eartharxiv.org/repository/object/12057/download/21639/
+  **[T]** Time-dependent forecast for the Chilean megathrust from slip deficit.
+- Bebbington & Harte (2003), GJI. https://doi.org/10.1046/j.1365-246X.2003.02015.x ✓ **[A]**
+  Linked stress release model: regions with stress, loading and transfer. **The same
+  equations as our area dynamics**, applied to regions, not the globe.
+
+**Not found:** a global model with triggering and stress memory together, loaded by
+measured plate rates and scored against ETAS.
+
 ## Not checked
 
 - Full text of most papers above, GEAR1 and Jenkins et al. first.

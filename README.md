@@ -29,6 +29,7 @@ earthquakes, volcanic eruptions and tsunamis, and forecasts them worldwide.
 - `BENCHMARKS.md`: scores to beat.
 - `LINKS.md`: tests of couplings, with bounds.
 - `MODEL.md`: our model, step by step, with tests.
+- `MEMORY_TEST.md`: stress-memory test, design fixed in advance.
 - `LOG.md`: dated record of work and observations.
 
 ## Status
