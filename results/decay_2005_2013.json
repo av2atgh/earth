@@ -1,0 +1,52 @@
+{
+ "base": {
+  "bits_per_event_over_base": 0.0,
+  "se": 0.0,
+  "years_ahead": "0/9",
+  "expected": 1962,
+  "observed": 1872
+ },
+ "taper": {
+  "bits_per_event_over_base": -0.0,
+  "se": 0.0,
+  "years_ahead": "4/9",
+  "expected": 1959,
+  "observed": 1872
+ },
+ "pm": {
+  "bits_per_event_over_base": 0.003,
+  "se": 0.002,
+  "years_ahead": "6/9",
+  "expected": 1965,
+  "observed": 1872
+ },
+ "mix": {
+  "bits_per_event_over_base": 0.683,
+  "se": 0.055,
+  "years_ahead": "9/9",
+  "expected": 1648,
+  "observed": 1872
+ },
+ "taper+mix": {
+  "bits_per_event_over_base": 0.691,
+  "se": 0.054,
+  "years_ahead": "9/9",
+  "expected": 1645,
+  "observed": 1872,
+  "over_mix": [
+   0.0076,
+   0.0019
+  ]
+ },
+ "taper+pm+mix": {
+  "bits_per_event_over_base": 0.689,
+  "se": 0.052,
+  "years_ahead": "9/9",
+  "expected": 1665,
+  "observed": 1872,
+  "over_mix": [
+   0.0057,
+   0.0054
+  ]
+ }
+}
