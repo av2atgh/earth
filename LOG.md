@@ -36,3 +36,8 @@
 - Distant coupling: none found, bounds in `LINKS.md`.
 - Model proposal recorded in `MODEL.md`. Observation: communities of the
   proximity network are a tiling; a random sphere gives the same reproducibility.
+- Areas rebuilt from interactions (`MODEL.md`). Observation: they beat a tiling on
+  2014-2025 links, by about 5 in 100 beyond 100 km. Shuffling event times gives
+  nearly the same areas' worth, so the information is in the geometry of the belts.
+- Observation: no evidence for large interacting areas. Coarse levels of the block
+  model join unrelated places.

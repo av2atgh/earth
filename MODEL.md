@@ -30,12 +30,41 @@ distance alone hold no information on where one area ends, and the block model
 finds as many levels on a random sphere. The areas are usable as units. Their
 borders carry no physical meaning, so results must not depend on them.
 
-## Proposed change to step 2
+## Step 2 changed: links from interactions (`scripts/interact.py`, `scripts/interact_test.py`)
 
-Link two places by how much their events interact, not only by distance: the
-probability, under the fitted ETAS, that one event triggered the other, plus
-earthquake-eruption pairs. Control: the same with shuffled times. Then an area is
-a set of places that act together, and a place may belong to more than one area.
+Agreed 2026-12-30. Events: 227,396 shallow, M ≥ 4.5, 1973-2025. Each event gets a
+parent, or none, drawn from the ETAS probabilities. A link joins the cells of
+parent and child. Areas from links before 2014. Three draws. Eruptions are not in
+yet: too few pairs to shape the areas.
+
+The network is local: half of the links are shorter than 19 km, and it falls into
+about 970 separate pieces, the largest with 7-9% of the cells.
+
+Held-out test: are 2014-2025 links inside one area more often than other active
+places at the same distance? Excess, for links longer than 100 km (757 links):
+
+| Areas from (finest level) | Excess | 95% interval |
+|---|---|---|
+| Interactions | 0.054 | [0.035, 0.068] |
+| Same, event times shuffled | 0.039 | [0.026, 0.050] |
+| Distance only | 0.014 | [0.001, 0.027] |
+| Plain tiling | 0.002 | [-0.009, 0.013] |
+
+Over all links the order is 0.057, 0.058, 0.032, 0.027. The tiling is not at zero
+there, because distance matching is coarse at the size of a cell.
+
+**Reading**
+- Borders from interactions carry real information, but little: about 5 links in
+  100.
+- Nearly all of it survives shuffling the times. It comes from where earthquakes
+  happen, the shape of the belts, not from which event followed which.
+- Areas are meaningful only when small, about 80 km in radius. At 100 areas or
+  fewer the block model joins places thousands of km apart that do not interact.
+- Overlapping areas (a place in several hyperedges) not tested.
+
+**Decision to take.** Stop refining the areas. Use small areas, split into
+connected pieces, and repeat every result with a second partition. A result that
+depends on the partition is not a result.
 
 ## Dynamics, first form
 
@@ -46,7 +75,8 @@ For area a, with stress s_a and core variable C(t):
 - eruption rate    = n_a [1 + k (recent earthquakes in a)] + e_a C(t)
 
 v_a comes from plate rates, not from a fit. J_ab cannot be free for each pair:
-100 areas give 9,900 pairs for 8,669 earthquakes. It must follow a rule.
+100 areas give 9,900 pairs for 8,669 earthquakes. It must follow a rule: local
+  triggering, as in ETAS.
 
 What the data already say
 - J between distant areas: consistent with zero, bounds in `LINKS.md`.
@@ -57,7 +87,7 @@ What the data already say
 - C needs a measured series: day length first, magnetic field second.
 
 ## Order of tests
-1. Areas from interactions, against shuffled times.
+1. Areas from interactions, against shuffled times. Done.
 2. Stress memory F(s): does the rate fall after release and recover with v_a?
    Scored against ETAS. This is the main bet.
 3. Earthquake to eruption, k.
