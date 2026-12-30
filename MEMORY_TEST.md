@@ -43,3 +43,18 @@ background rate.
 
 **Stop rule.** If A is consistent with zero, we report the bound and the model keeps no
 stress memory.
+
+## Details fixed before the run (2026-12-30, still no observed count seen)
+
+- Primary: constant deficit, A = 1 - observed/expected, no recovery term. Expected =
+  ETAS rate, updated after every event, times the share of Mw ≥ 7 among targets in
+  1977-2013, integrated over the union of zones. A place counts by its latest
+  rupture; if that is under 1 year old it is left out.
+- Known bias, opposite to GEAR1: the strain map does not know which places are more
+  active than their strain rate. Ruptured zones are selected as active, which would
+  hide a deficit (A too low). So we also count Mw 5.77-7 in the same zones. Memory of
+  large ruptures predicts fewer large events than the small ones suggest:
+  A_rel = 1 - (obs/exp for Mw ≥ 7) / (obs/exp for smaller). Secondary, but the one
+  to trust if the smaller events are far from 1.
+- Control zones: each zone moved 500-2000 km to a place with background within 20%.
+- Recovery with plate rates: only if the primary test finds A > 0.
