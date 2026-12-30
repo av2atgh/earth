@@ -47,3 +47,8 @@
 - Prior art on stress memory (`PRIOR_ART.md` 7) and test design fixed before
   looking (`MEMORY_TEST.md`). Observation: global gap forecasts failed in three
   tests. The null was a constant rate, confirmed in the full text of the 2003 one.
+- Stress memory tested as fixed in advance (`MEMORY_TEST.md`). Observation: 51 Mw ≥ 7
+  events in zones ruptured 1-30 years before, 43-52 expected. No deficit; above 23%
+  excluded. Dropped from the model.
+- Observation: ETAS overpredicts smaller events in old rupture zones by 17%. Its
+  aftershock tail is probably too long.

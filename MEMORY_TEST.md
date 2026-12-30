@@ -58,3 +58,45 @@ stress memory.
   to trust if the smaller events are far from 1.
 - Control zones: each zone moved 500-2000 km to a place with background within 20%.
 - Recovery with plate rates: only if the primary test finds A > 0.
+
+# Result (2026-12-30): no deficit
+
+`results/memory_test.json`, `results/memory_check.json`.
+
+| Zones Mw ≥ 7.5, 1-30 years | Expected | Observed Mw ≥ 7 | p for a deficit |
+|---|---|---|---|
+| Primary, 1977-2013 | 28.9 | 39 | 0.97 |
+| 2014-2025 | 14.3 | 12 | 0.33 |
+| Both | 43-48 | 51 | 0.89 |
+| Both, local share of large events | 52 | 51 | 0.51 |
+
+- The deficit fitted before 2014 is negative (more events, not fewer). Used as a
+  forecast for 2014-2025 it loses 0.02 bits per event.
+- Bound: a mean deficit above 23% over 1-30 years is excluded at 95% (one-sided).
+  7-14% with other normalisations.
+- Radius x2, zones of M7 or M8, GEAR1 background: no deficit in any.
+- Weakest window: 1-10 years, 17 observed against 20-22. A deficit up to about 50%
+  is allowed there.
+- Control zones, moved: 361 observed against 315 expected; for the share of large
+  events, -0.02 [-0.14, 0.08]. The ETAS level is good to about 15%, no better.
+
+**The local share was added after seeing the primary result.** It was a check on a
+way to miss a deficit: places that had an Mw ≥ 7.5 produce more large events. It
+raises the expected number and gives the weakest bound, so that is the one quoted.
+
+**No sign of the opposite either.** The excess in the first table disappears with the
+local share.
+
+**Limits**
+- Zones are discs around the epicentre or centroid, not the rupture itself. A deficit
+  confined to the rupture surface is diluted.
+- The first year is left out by design.
+- ETAS was fitted to the same events, so it can absorb part of a deficit.
+- 1-75 years: the expected number varies from 81 to 114 between runs. Not used.
+
+**Side finding.** Smaller events (Mw 5.77-7) in these zones are 17% fewer than ETAS
+expects, 31% fewer in 2014-2025. The aftershock tail (p = 0.87) seems too long. Worth
+fixing: it is a defect of our best forecast.
+
+**Decision, by the stop rule.** The model keeps no stress memory. Recovery with plate
+rates is not fitted.

@@ -1,0 +1,107 @@
+{
+ "calibration_of_local_share": 0.903,
+ "local_share_at_large": 0.0602,
+ "local_share_at_small": 0.0538,
+ "strain M7.5 1-30y": {
+  "observed": 51,
+  "expected_global_share": 45.3,
+  "runs": [
+   43.2,
+   45.2,
+   47.5
+  ],
+  "expected_local_share": 51.6,
+  "A_local": 0.01,
+  "deficit_upper95_local": 0.23,
+  "deficit_upper95_global": 0.12,
+  "p_deficit_local": 0.506,
+  "small_obs_over_exp": 0.83,
+  "A_local_scaled_by_small": -0.19,
+  "deficit_upper95_scaled": 0.07
+ },
+ "gear1 M7.5 1-30y": {
+  "observed": 51,
+  "expected_global_share": 40.8,
+  "runs": [
+   39.1,
+   41.4,
+   42.0
+  ],
+  "expected_local_share": 46.5,
+  "A_local": -0.1,
+  "deficit_upper95_local": 0.14,
+  "deficit_upper95_global": 0.02,
+  "p_deficit_local": 0.772,
+  "small_obs_over_exp": 0.93,
+  "A_local_scaled_by_small": -0.18,
+  "deficit_upper95_scaled": 0.07
+ },
+ "strain M7.5 1-10y": {
+  "observed": 17,
+  "expected_global_share": 19.5,
+  "runs": [
+   19.3,
+   19.5,
+   19.8
+  ],
+  "expected_local_share": 22.2,
+  "A_local": 0.23,
+  "deficit_upper95_local": 0.51,
+  "deficit_upper95_global": 0.45,
+  "p_deficit_local": 0.159,
+  "small_obs_over_exp": 0.77,
+  "A_local_scaled_by_small": 0.01,
+  "deficit_upper95_scaled": 0.37
+ },
+ "strain M7.5 1-75y": {
+  "observed": 107,
+  "expected_global_share": 97.9,
+  "runs": [
+   98.1,
+   81.2,
+   114.3
+  ],
+  "expected_local_share": 111.5,
+  "A_local": 0.04,
+  "deficit_upper95_local": 0.19,
+  "deficit_upper95_global": 0.07,
+  "p_deficit_local": 0.358,
+  "small_obs_over_exp": 0.8,
+  "A_local_scaled_by_small": -0.2,
+  "deficit_upper95_scaled": -0.02
+ },
+ "strain M8.0 1-30y": {
+  "observed": 30,
+  "expected_global_share": 24.4,
+  "runs": [
+   24.9,
+   24.5,
+   23.9
+  ],
+  "expected_local_share": 28.1,
+  "A_local": -0.07,
+  "deficit_upper95_local": 0.23,
+  "deficit_upper95_global": 0.12,
+  "p_deficit_local": 0.683,
+  "small_obs_over_exp": 0.8,
+  "A_local_scaled_by_small": -0.33,
+  "deficit_upper95_scaled": 0.04
+ },
+ "strain M7.0 1-30y": {
+  "observed": 77,
+  "expected_global_share": 59.2,
+  "runs": [
+   57.9,
+   57.2,
+   62.6
+  ],
+  "expected_local_share": 66.8,
+  "A_local": -0.15,
+  "deficit_upper95_local": 0.06,
+  "deficit_upper95_global": -0.07,
+  "p_deficit_local": 0.902,
+  "small_obs_over_exp": 0.91,
+  "A_local_scaled_by_small": -0.26,
+  "deficit_upper95_scaled": -0.03
+ }
+}
