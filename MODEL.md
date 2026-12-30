@@ -96,29 +96,84 @@ events (M 6) as openers are not tested.
 (1 - e) sum over nodes of f(r) + e (uniform), and join the area of the parent node.
 Forecasts are made on the whole surface, never only on known nodes.
 
-## Dynamics, first form
+## The coupled system (2026-12-30, replaces the first form)
 
-For area a, with stress s_a and core variable C(t):
+Aim, set by A. Vazquez: a coupled dynamical system in daily steps, for long-term
+forecasts, that infers the coupling through the core and between eruptions and
+earthquakes. Eruptions may reflect core shifts. ETAS is one component, not the model.
 
-- ds_a/dt = v_a - (release by events in a) + sum_b J_ab (events in b) + g_a C(t)
-- earthquake rate  = m_a F(s_a) + local triggering
-- eruption rate    = n_a [1 + k (recent earthquakes in a)] + e_a C(t)
+**States**
+- C(t): the core. One or two slow global variables, never seen directly.
+- X_i(t): earthquake activity of area i. V_i(t): volcanic activity of area i,
+  underwater areas included.
 
-v_a comes from plate rates, not from a fit. J_ab cannot be free for each pair:
-100 areas give 9,900 pairs for 8,669 earthquakes. It must follow a rule: local
-  triggering, as in ETAS.
+**Dynamics, per day**
+- dC   = -C / tau_C + noise
+- dX_i = -X_i / tau_X + noise
+- dV_i = -V_i / tau_V + noise
 
-What the data already say
-- J between distant areas: consistent with zero, bounds in `LINKS.md`.
-- C(t): yearly counts of Mw ≥ 7 have variance/mean = 1.0 over 50 years. A shared
-  modulation that changes from year to year is then below about 16% (rough
-  estimate, one standard deviation of the rate, 95%). Slow modulation over decades
-  is not covered.
-- C needs a measured series: day length first, magnetic field second.
+**Events**
+- earthquakes in i: m_i exp(g_i C + X_i) + aftershocks (ETAS, neighbours included)
+  + q (recent eruptions in i)
+- eruptions in i: n_i exp(h_i C + V_i) + k (recent large earthquakes in i)
+- tsunamis: drawn from underwater events, given size and depth.
 
-## Order of tests
-1. Areas from interactions, against shuffled times. Done.
-2. Stress memory F(s): does the rate fall after release and recover with v_a?
-   Scored against ETAS. This is the main bet.
-3. Earthquake to eruption, k.
-4. Core term, g and e, with day length.
+m_i from the GEAR1 map, n_i from the eruption record. g and h depend on the type of
+area (subduction, ridge, continent), not on each area. A lag between C and the
+events is allowed.
+
+**What separates the core from direct links.** Direct coupling is local and ordered:
+one event, then the other. The core acts on distant areas together, with no decay with
+distance. C inferred from eruptions alone must match the day length and help forecast
+earthquakes.
+
+**Fixed by the data so far.** No stress release term (`MEMORY_TEST.md`). No direct
+coupling beyond 1,000 km (`LINKS.md`).
+
+## Order of work
+1. Simulate with a known core effect: what is the weakest one our data could show?
+   (`scripts/coresim.py`)
+2. Fit with and without the core, compare on years left out.
+3. Infer C from eruptions alone, compare with the day length.
+4. Forecast 2027 from the version that wins.
+
+Prior work is consulted for methods to fit dynamic models only. Published claims about
+the core are not used to shape the model or the tests (decision of A. Vazquez,
+2026-12-30, to avoid bias). They are read before a paper is written.
+
+## Step 1 result: what can 49 years show? (`scripts/coresim.py`, `results/coresim.json`)
+
+Synthetic Earth, 1977-2025, daily steps, 329 areas of about 7.5 degrees with the real
+rates: 8,669 earthquakes Mw ≥ 5.77, 1,643 eruptions with a start date known within 45
+days. The core acts with the same strength on both (g = h: relative change of the rate
+for one standard deviation of C). 120 synthetic Earths per case, 5% false alarms.
+
+Share of synthetic Earths in which the core effect is found:
+
+| Strength | Core time | Hidden core, events only | Core seen through day length |
+|---|---|---|---|
+| 5% | 10 years | 0.08 | 0.19 |
+| 10% | 10 years | 0.31 | 0.67 |
+| 15% | 10 years | 0.64 | 0.85 |
+| 20% | 10 years | 0.82 | 0.93 |
+| 10% | 3 years | 0.57 | 0.94 |
+| 20% | 3 years | 0.97 | 1.00 |
+
+- Weakest effect found 4 times in 5: about 13% with the day length, 20% without it, for
+  a core time of 10 years. A faster core is easier.
+- Strong effect on eruptions (30%), weak on earthquakes (10%): hidden core found in
+  0.78, against 0.31 when both are 10%.
+- Direct link only, no core (eruption rate up to 4 times higher after an Mw ≥ 7 in the
+  same area): false alarms stay at 1-6%. The two couplings can be told apart.
+
+**Optimistic assumptions**
+- Aftershocks removed with the true parameters; statistical noise known.
+- Same sign of the effect everywhere. Opposite signs in different areas would cancel.
+- The day length follows C, with noise of 0.3 standard deviations. In reality the
+  atmosphere and tides must be removed first.
+- Eruption reports are complete and steady. Real 7-year counts go from 206 to 270.
+- Assumed, not fitted: local noise of 30% (earthquakes) and 50% (eruptions).
+
+**Observation.** Half-year counts of real earthquakes vary more than in a synthetic
+Earth without core: variance/mean 3.3 against 2.4. Stronger aftershock sequences or a
+common driver could both do it. Step 2 must decide.
