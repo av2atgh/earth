@@ -25,8 +25,9 @@ earthquakes, volcanic eruptions and tsunamis, and forecasts them worldwide.
 
 - `PRIOR_ART.md`: what exists, what is open, what was not checked.
 - `PLAN.md`: stages, tests and benchmarks.
+- `DATA.md`: sources, complete windows, traps.
 - `LOG.md`: dated record of work and observations.
 
 ## Status
 
-2026-12-30: prior-art search done. Next: catalogues and completeness.
+2026-12-30: prior-art search and stage 0 (data) done. Next: benchmarks and scoring.

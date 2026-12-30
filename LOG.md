@@ -10,3 +10,12 @@
   core coupling were not found.
 - Observation: published tests of global clustering have low power, about 40% in
   one example (arXiv:1204.1131). Report upper bounds, not only p-values.
+- Stage 0 done: catalogues frozen (`DATA.md`), completeness estimated.
+- Observation: CMT Mw ≥ 7, 1976-2025: no change point, yearly counts have
+  variance/mean = 1.0. Consistent with a constant-rate Poisson process at the
+  yearly scale. Weak test; says nothing yet about bounds.
+- Observation: ComCat M ≥ 7 shows a step in 1990 that CMT does not. Studies of
+  day length against M ≥ 7 counts since 1900 are exposed to this artefact.
+- Observation: year-only eruption dates are coded as 2 July.
+- Observation: CMT Mw ≥ 7.5 rises from 3.2 to 5.4 per year in 2000 (p = 0.005),
+  one of many tests. Not claimed.
