@@ -10,6 +10,18 @@
    "bytes": 8824182,
    "sha256": "facec450b0bcff943c11f6d7e41420ab5add75b72c35bfd09feeba5feaa14839"
   },
+  "gear1/GCMT_shallow_5p767_1977-2013.eqc.txt": {
+   "bytes": 524556,
+   "sha256": "c85c9e2acd6c02dee85e0814bdb1d88f1fce598fc1b61e52448f3b1f299177f9"
+  },
+  "gear1/GEAR1_5p767_2014plus_from_XML.grd.txt": {
+   "bytes": 66096338,
+   "sha256": "590ffd8f3f03bda43bb075b387a431819fa490099b45caead18bb2dc9d97240f"
+  },
+  "gear1/GEAR1_7p00_2014plus_from_XML.grd.txt": {
+   "bytes": 66096338,
+   "sha256": "7876d49ad4d0e5104464a867cb99a84c8d64b3c3058ecd001044cff781858d70"
+  },
   "gear1/GEAR1_for_CSEP.f90.txt": {
    "bytes": 193642,
    "sha256": "d8df858eb7ac94ebb5f97a0f1a9f4947125f0edc356d85cd16d4d46f57c94349"
@@ -21,6 +33,10 @@
   "gear1/GL_HAZTBLT_M5_B2_2013.zip": {
    "bytes": 58309381,
    "sha256": "3a6a0f0bda8e43fd35aa410961f25d4f5e7cbb3c7832b901190032fc6d6f34b7"
+  },
+  "iscgem/isc-gem-cat.csv": {
+   "bytes": 2888536,
+   "sha256": "86aaa896fdadd18eb71422916d5b4d7a658c277ca2a39a7be532063622941aeb"
   },
   "lod/eopc01.1900-now.dat": {
    "bytes": 332742,

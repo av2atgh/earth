@@ -22,3 +22,9 @@
 - Observation: year-only eruption dates are coded as 2 July.
 - Observation: CMT Mw ≥ 7.5 rises from 3.2 to 5.4 per year in 2000 (p = 0.005),
   one of many tests. Not claimed.
+- GEAR1 scored on 2014-2025 (`BENCHMARKS.md`): 4.40 bits per earthquake, 0.19
+  over smoothed seismicity, ahead in all 12 years.
+- Correction: the `GL_HAZTBLT` file is GEAR1's smoothed-seismicity parent, not
+  the forecast. The finished grids are on Bird's site and are now used.
+- Bug found by comparing with Bird's table: CMT longitudes were cut to one
+  decimal, which cost up to 0.11 bits in a year. Fixed, with a check in the code.

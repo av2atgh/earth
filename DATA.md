@@ -12,13 +12,14 @@ Frozen on 2026-12-30. `python3 scripts/download.py` fetches everything to
 | `tsunami` | NOAA NCEI | 3,146 events, 1,706 with validity ≥ 3 |
 | `lod` | IERS / Paris Observatory | Daily from 1962; combined from 1830; two other long series |
 | `plates` | Bird (2003) PB2002 | Boundaries, plates, poles, 5,819 steps with plate rates |
-| `gear1` | Bird et al. (2015) | GEAR1 forecast grid, parameters, code |
+| `gear1` | Bird et al. (2015) | GEAR1 finished grids (Mw ≥ 5.767, Mw ≥ 7), smoothed-seismicity parent, code |
 
 Licences: to be checked source by source before any redistribution. ISC-GEM is
 CC BY-SA 3.0.
 
 Not downloaded: ISC-GEM version 13. Its form asks for name, email and a captcha.
-ComCat already carries many ISC-GEM events before 1976.
+ComCat already carries many ISC-GEM events before 1976. The copy in
+`iscgem` is the old version 1.05 (2014, events to 2009).
 
 ## Windows to use
 

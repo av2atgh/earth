@@ -26,6 +26,12 @@ FILES = {
     "gear1/GL_HAZTBLT_M5_B2_2013.zip": "http://peterbird.name/oldFTP/GEAR1_forecast/GL_HAZTBLT_M5_B2_2013.zip",
     "gear1/GEAR1_parameters.dat.txt": "http://peterbird.name/oldFTP/GEAR1_forecast/GEAR1_parameters.dat.txt",
     "gear1/GEAR1_for_CSEP.f90.txt": "http://peterbird.name/oldFTP/GEAR1_forecast/GEAR1_for_CSEP.f90.txt",
+    # finished GEAR1 grids, exported by the authors from their XML forecast
+    **{f"gear1/{n}": "http://peterbird.name/oldFTP/temporary/" + n for n in (
+       "GEAR1_5p767_2014plus_from_XML.grd.txt", "GEAR1_7p00_2014plus_from_XML.grd.txt")},
+    "gear1/GCMT_shallow_5p767_1977-2013.eqc.txt":
+       "http://peterbird.name/oldFTP/SHIFT_GSRM2_forecast/GCMT_shallow_5p767_1977-2013.eqc.txt",
+    "iscgem/isc-gem-cat.csv": "http://peterbird.name/oldFTP/Seismicity/isc-gem-cat.csv",
     **{f"lod/{n}": "https://hpiers.obspm.fr/eoppc/series/longterm/" + n for n in (
        "eopc02.1830-now", "eopc02.txt", "hmnao_a_2021.eop", "hmnao_a_2021.txt", "jpl_c.eop", "jpl_c.txt")},
     **{f"plates/{n}": PB + n for n in ("2001GC000252_readme.txt", "PB2002_boundaries.dig.txt",
