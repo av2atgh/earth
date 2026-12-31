@@ -76,3 +76,20 @@ Volcano memory helps little at this range: +0.03 per eruption over past counts.
 2027 earthquakes enter only on average.
 Tsunamis may be overestimated: 3.5 expected, against 2.4 per year seen since 1977.
 Alaska and Aleutians: none of 1 m or more is paired there since 1977, the model expects one in 6 years.
+
+## Note of 2026-12-31, after the issue and before 2027 began
+
+The archived files are not changed. Three points:
+
+1. **Eruptions, with against without core.** The numbers per volcano in `volcanoes.csv` are means of
+   2,000 simulated years. Their scatter gives the score a spread of 1.1, five times that of the core effect
+   (0.2), and 28 volcanoes are zero in at least one version. So the with-core rate of each volcano is taken
+   as its without-core rate times exp(h P), with h and the shift d from `summary.json`. This factor is exact.
+   A volcano with zero in the without-core column adds log(factor) if it erupts and nothing to the expected
+   numbers. Limits of +3 and -3 as before.
+2. **Error in the water depths.** The relief grid stores half metres and `scripts/tsunami.py` read them as
+   metres, so depths are doubled in the fit and in the forecast. With the right depths the tsunamis expected
+   from earthquakes are 3.15 instead of 3.17, and no region changes by more than one percentage point. The
+   issued numbers are the ones scored.
+3. **Past tsunami rate.** The 2.4 per year above counts only those paired with an earthquake of the target
+   set. By the scoring rule (earthquake or volcano as cause) it is 2.8 per year, 139 since 1977.

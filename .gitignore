@@ -2,3 +2,13 @@
 __pycache__/
 data/raw/
 data/cache/
+*.aux
+*.log
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.toc
+*.out
+book/data/maps.npz
