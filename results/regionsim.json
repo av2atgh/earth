@@ -1,0 +1,198 @@
+{
+ "thresholds": [
+  5.28,
+  5.08,
+  0.61
+ ],
+ "cases": [
+  {
+   "k": 0.0,
+   "q": 0.0,
+   "own": 0.0,
+   "neighbours": 0.0,
+   "shared": 0.0,
+   "aligned": 1.0,
+   "earths": 200,
+   "found": {
+    "k": 0.05,
+    "q": 0.05,
+    "regional": 0.05
+   },
+   "median": {
+    "k": -0.03,
+    "q": 0.3,
+    "own": 0.17,
+    "neighbours": 0.12,
+    "regional": 0.03
+   }
+  },
+  {
+   "k": 0.0,
+   "q": 0.0,
+   "own": 0.0,
+   "neighbours": 0.0,
+   "shared": 0.25,
+   "aligned": 1.0,
+   "earths": 75,
+   "found": {
+    "k": 0.07,
+    "q": 0.04,
+    "regional": 1.0
+   },
+   "median": {
+    "k": 0.04,
+    "q": 0.52,
+    "own": 0.2,
+    "neighbours": 0.11,
+    "regional": 0.18
+   }
+  },
+  {
+   "k": 0.0,
+   "q": 0.0,
+   "own": 0.0,
+   "neighbours": 0.0,
+   "shared": 0.5,
+   "aligned": 0.0,
+   "earths": 100,
+   "found": {
+    "k": 0.09,
+    "q": 0.23,
+    "regional": 1.0
+   },
+   "median": {
+    "k": 0.09,
+    "q": 0.65,
+    "own": 0.28,
+    "neighbours": 0.23,
+    "regional": 0.36
+   }
+  },
+  {
+   "k": 0.0,
+   "q": 0.0,
+   "own": 0.0,
+   "neighbours": 0.0,
+   "shared": 0.5,
+   "aligned": 1.0,
+   "earths": 100,
+   "found": {
+    "k": 0.07,
+    "q": 0.07,
+    "regional": 1.0
+   },
+   "median": {
+    "k": 0.06,
+    "q": 0.34,
+    "own": 0.21,
+    "neighbours": 0.15,
+    "regional": 0.42
+   }
+  },
+  {
+   "k": 0.0,
+   "q": 0.0,
+   "own": 2.0,
+   "neighbours": 1.0,
+   "shared": 0.0,
+   "aligned": 1.0,
+   "earths": 75,
+   "found": {
+    "k": 0.05,
+    "q": 0.04,
+    "regional": 0.15
+   },
+   "median": {
+    "k": -0.03,
+    "q": 0.35,
+    "own": 1.85,
+    "neighbours": 1.05,
+    "regional": 0.03
+   }
+  },
+  {
+   "k": 0.0,
+   "q": 2.0,
+   "own": 0.0,
+   "neighbours": 0.0,
+   "shared": 0.5,
+   "aligned": 1.0,
+   "earths": 75,
+   "found": {
+    "k": 0.04,
+    "q": 0.69,
+    "regional": 1.0
+   },
+   "median": {
+    "k": 0.14,
+    "q": 2.22,
+    "own": 0.2,
+    "neighbours": 0.11,
+    "regional": 0.42
+   }
+  },
+  {
+   "k": 0.0,
+   "q": 4.0,
+   "own": 0.0,
+   "neighbours": 0.0,
+   "shared": 0.5,
+   "aligned": 1.0,
+   "earths": 75,
+   "found": {
+    "k": 0.04,
+    "q": 0.96,
+    "regional": 1.0
+   },
+   "median": {
+    "k": 0.02,
+    "q": 4.16,
+    "own": 0.21,
+    "neighbours": 0.09,
+    "regional": 0.43
+   }
+  },
+  {
+   "k": 1.0,
+   "q": 0.0,
+   "own": 0.0,
+   "neighbours": 0.0,
+   "shared": 0.5,
+   "aligned": 1.0,
+   "earths": 75,
+   "found": {
+    "k": 0.65,
+    "q": 0.07,
+    "regional": 1.0
+   },
+   "median": {
+    "k": 1.0,
+    "q": 0.42,
+    "own": 0.21,
+    "neighbours": 0.1,
+    "regional": 0.43
+   }
+  },
+  {
+   "k": 2.0,
+   "q": 0.0,
+   "own": 0.0,
+   "neighbours": 0.0,
+   "shared": 0.5,
+   "aligned": 1.0,
+   "earths": 75,
+   "found": {
+    "k": 1.0,
+    "q": 0.09,
+    "regional": 1.0
+   },
+   "median": {
+    "k": 1.87,
+    "q": 0.27,
+    "own": 0.27,
+    "neighbours": 0.15,
+    "regional": 0.43
+   }
+  }
+ ]
+}

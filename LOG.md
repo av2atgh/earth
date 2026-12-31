@@ -69,3 +69,14 @@
   Observation: a 14% effect would be found 4 times in 5, against about 1 in 5 with global
   counts. Noise shared across 30 degrees imitated a shift; chance level now uses 30 degree
   blocks. Not yet run on real data.
+- Shifting core fitted to real data (`MODEL.md`, Results). Observation: not found (p = 0.33),
+  bound 10-15%. A false 8% shift came from my weighting of years; corrected after seeing
+  real data and declared.
+- Scope restated by A. Vazquez: one model of seismic and volcanic activity. Joint model
+  written, simulated twice, fitted. Observation: the first version took shared regional
+  change for a direct link in 55% of runs; a hidden regional level cures it.
+- Joint fit. Observation: a volcano's own past improves the forecast in 27 of 28 years.
+  Shared level and direct links between earthquakes and eruptions do not.
+- Underwater volcanism and tsunamis (points by A. Vazquez). Observation: underwater
+  eruptions are quiet, 1 tsunami in 118. Tsunami >= 1 m follows magnitude, depth, vertical
+  movement and distance to the sea.

@@ -274,3 +274,238 @@ assumed, not fitted.
 - Years left out, seven blocks: does the shift predict better than no shift?
 - Supported only if p < 0.05 and left-out years improve. Otherwise a bound is given.
 - d(t) is committed before it is compared with any measurement of the Earth's centre.
+
+# The joint model of earthquakes and eruptions (2026-12-31)
+
+Scope, restated by A. Vazquez: one model that integrates seismic and volcanic activity.
+Every event, of either kind, can change the rate of both kinds. The core is an optional
+extra term. Daily steps.
+
+**Earthquakes** (shallow, Mw >= 5.77), at place x and day t:
+
+  rate(x,t) = mu u(x) [1 + q E(x,t)] + aftershocks(x,t)
+
+**Eruption starts** at volcano v, only on days when v is not already erupting:
+
+  rate(v,t) = n_v [1 + k Q(v,t)] [1 + s O(v,t)] [1 + w W(v,t)]
+
+with Q, O, W capped at 1. (First written as one sum; changed before any result, because
+negative links could push a rate below zero and break the likelihood.)
+
+| Term | Source | Fades with |
+|---|---|---|
+| E, link q | eruptions before t, VEI >= 2 or >= 3 | distance R = 30, 100 km; time 30 d, 1 y |
+| Q, link k | earthquakes before t | distance / (rho L), rho = 1, 3; time 30 d, 1 y, 5 y |
+| O, link s | the volcano's own last eruptions, from their end | time 1 y |
+| W, link w | eruptions of other volcanoes | distance 100 km; time 1 y |
+
+- All decays are exponential. Sums over past events. L = 10^(0.59 M - 2.44) km is the
+  rupture length: 49 km for M 7, 190 km for M 8.
+- k = 1 means: the eruption rate doubles right beside an earthquake, just after it.
+  Links can be negative (events that calm the other system).
+- A link multiplies the usual local rate: an earthquake cannot make a dead place erupt.
+
+**Fit.** Given the past, the two rates have separate likelihoods, so each is maximised
+with all its terms in. n_v is removed by conditioning on the number of eruptions of each
+volcano: only their timing counts.
+
+**What could imitate a link, and the control**
+- A slow local change that raises both kinds of event. Control: the same link with time
+  reversed (eruptions before earthquakes, in the k test). A true effect of one on the
+  other is stronger forwards. Statistic: forward minus reversed.
+- Eruptions of one volcano that cluster in time: terms s and w are in the null model.
+- Aftershocks: in the null model.
+
+**Simulation, fixed before running** (`scripts/jointsim.py`)
+- Real volcanoes, their real rates, durations, VEI and date errors; earthquakes at the
+  real places, with aftershocks; 1977-2025.
+- Cases: no link; k alone; q alone; both; own memory only; shared slow local change.
+- Two results per link: the forward test (best over its variants) and the directional
+  one (forward minus reversed). 5% false alarms, from Earths without links.
+- Reported: weakest k and q found 4 times in 5, and how many extra events they mean.
+
+## Underwater volcanism (2026-12-31)
+
+Record since 1977: 120 of 1,672 dated eruptions are under water, from 36 volcanoes; 14 on
+oceanic ridges and rifts. Observation by A. Vazquez: underwater events that lead to
+tsunamis are recorded. So the hidden ones are the quiet ones.
+
+**1. Own group.** Underwater volcanoes get their own links k_u and q_u. All their
+eruptions count as sources, whatever the VEI: water suppresses explosions, so VEI does
+not measure size there.
+
+**2. Hidden eruptions on ridges.** Ridge segment j, spreading rate v_j, length l_j:
+
+  rate_j = c v_j l_j      (c: eruptions per area of new sea floor, one unknown)
+
+Each eruption is seen through three channels:
+
+| Channel | Chance |
+|---|---|
+| Listed as an eruption | p, small, unknown |
+| Earthquake swarm: 3 or more M >= 4.5 in 15 days within 30 km, first not the largest | sigma, unknown |
+| Tsunami | 1 if it makes one: always recorded (NCEI, 672 reliable since 1977, 29 volcanic) |
+
+An underwater eruption without a tsunami record made no notable tsunami. That is
+information, not a gap.
+
+**3. Tsunamis as an output.** Every underwater earthquake or eruption gets a chance to
+make a tsunami, by size and depth, fitted on the record. Causes in the record: earthquake,
+volcano, landslide. Not simulated here.
+
+**How the hidden number could be found.** Two channels that see the same events: among
+the listed eruptions, the share with a swarm gives sigma. Then
+
+  N = (swarms - tectonic swarms) / sigma
+
+**Simulation, fixed before running** (`scripts/hiddensim.py`)
+- N = 100, 300, 1000 ridge eruptions in 49 years; sigma = 0.1, 0.3, 0.6; 14 listed.
+- Tectonic swarms known within 30%.
+- Hard case: eruptions are listed because a swarm was noticed, three times more often.
+- Reported: error of N, and how often its 95% interval holds the truth.
+- Useful if N comes within a factor of 2. Otherwise hidden eruptions stay out of the
+  forecast and are given as a range only.
+
+## Joint model, first simulation and what it changed (`results/jointsim.json`, 2026-12-31)
+
+240 Earths without links, 80-120 per other case. 5% false alarms aimed at. "Directional":
+forward minus time-reversed.
+
+| Case | k found | k directional | q found | q directional |
+|---|---|---|---|---|
+| k = 0.5 / 1 / 2 / 4 | 0.28 / 0.64 / 1.00 / 1.00 | 0.26 / 0.62 / 0.95 / 1.00 | - | - |
+| q = 0.5 / 1 / 2 / 4 | - | - | 0.02 / 0.11 / 0.42 / 0.95 | 0.09 / 0.18 / 0.44 / 0.90 |
+| Own memory 2, neighbours 1 | 0.08 | 0.05 | 0.01 | 0.00 |
+| **Shared slow regional change, 50%** | **0.55** | **0.27** | **0.38** | **0.21** |
+
+- Weakest link found 4 times in 5: k about 1.4, q about 3.4.
+- **Failed control:** a region that slowly gets more active in both kinds imitates a
+  direct link, and time reversal does not cure it.
+- Own memory is underestimated: 1.4 for a true 2. Cause: conditioning on the number of
+  eruptions of each volcano, which depends on the memory itself.
+
+### Second version, fixed before running (`scripts/regionsim.py`)
+
+- **Regional level** Z_r(t), one per area of 7.5 degrees, slow and random (size S_Z, time
+  tau_Z, both fitted). It multiplies both kinds of event: exp(Z_r). Aftershocks excluded.
+- **Base rate of each volcano:** drawn from one gamma distribution, fitted, instead of
+  conditioned away. Integrated out exactly.
+- Z is integrated out by the Laplace approximation, in steps of half a year.
+- Links tested on top of the fitted regional level, forward only. Variants: k with rho = 1
+  and 30 d, 1 y, 5 y, or rho = 3 and 1 y; q with R = 30, 100 km and 30 d, 1 y.
+- Hard case: the true regions are not the regions of the fit.
+- Asked: false alarms with a shared change; strength of k and q still found; size of the
+  regional level found; memory without bias.
+
+### Second simulation: result (`results/regionsim.json`, 2026-12-31)
+
+75 to 200 Earths per case. Share found, 5% false alarms aimed at:
+
+| Case | k | q | Regional level | Median estimates |
+|---|---|---|---|---|
+| No links, no regional change | 0.05 | 0.05 | 0.05 | - |
+| Regional 25% | 0.07 | 0.04 | 1.00 | level 18% |
+| Regional 50% | 0.07 | 0.07 | 1.00 | level 42% |
+| Regional 50%, wrong regions | 0.09 | **0.23** | 1.00 | level 36% |
+| k = 1 / 2 on regional 50% | 0.65 / 1.00 | - | 1.00 | 1.0 / 1.9 |
+| q = 2 / 4 on regional 50% | - | 0.69 / 0.96 | 1.00 | 2.2 / 4.2 |
+| Own memory 2, neighbours 1 | 0.05 | 0.04 | 0.15 | 1.85 / 1.05 |
+
+### Fit to the real data: rules fixed before running (`scripts/regionfit.py`)
+
+- Earthquakes: CMT, 1977-2025; share of aftershocks from the fitted ETAS, base rate from
+  GEAR1. Eruptions: confirmed, start known within 45 days. All Holocene volcanoes, also
+  those without eruptions. A volcano already erupting in 1977 counts as busy.
+- Eruptions as sources for q: VEI >= 2, and all underwater ones.
+- **Shared level.** The regional level acts on earthquakes with a loading g: g = 1 same
+  effect on both, g = 0 no sharing. Compared with separate levels for the two.
+- **Links accepted** only if p < 0.05 in both sets of regions. p from 100+ synthetic Earths
+  with the regional size, time and memory fitted to the real data, with wrong regions.
+- **Forecast test**, decides whether integration is worth it: parameters fitted on the
+  past only (refitted in 1998, 2005, 2012, 2019), each year 1998-2025 scored given all
+  events before each day. Compared: base rates; + memory and neighbours; + separate
+  regional levels; + shared regional level; + links.
+- Repeats: VEI >= 2 eruptions only (reporting); links of underwater volcanoes only.
+
+## Tsunamis: rules fixed before fitting (`scripts/tsunami.py`, 2026-12-31)
+
+An output of the model: tsunamis do not act back on earthquakes or eruptions.
+
+- Record: NCEI, validity >= 3, 1977-2025. Relief: 15-minute global grid.
+- Each earthquake tsunami is paired with the CMT earthquake within 300 km and 30 minutes.
+- **Earthquakes** (Mw >= 5.77, depth <= 70 km). Chance of a tsunami, logistic in:
+  magnitude; depth; vertical part of the movement |M_rr|/M0; water depth, mean within
+  about 40 km; distance to the sea (added after the first fit, which gave inland
+  earthquakes the chance of coastal ones). Two targets: any tsunami recorded; highest water >= 1 m.
+- Compared with magnitude alone, on years left out (seven blocks of 7 years).
+- Calibration: expected against observed, by chance level.
+- Steadiness: a time trend is added; if it matters, that target is not used to forecast.
+- **Rate forecast.** Each past earthquake place, with its depth, movement and water,
+  gets magnitudes from the tapered Gutenberg-Richter law. Rate = background and
+  aftershocks x chance. Test: places up to year Y give the expected number and the map of
+  the following 7 years.
+- **Eruptions.** Tsunamis with a volcanic cause (codes 4-7), paired with the nearest
+  volcano. Rates per eruption by setting: underwater; coast or island (sea within about
+  40 km); inland. Intervals, no fine fit: too few.
+- Not covered: landslides alone, weather.
+
+# Results on real data (2026-12-31)
+
+## Shifting core (`scripts/shiftfit.py`, `results/shiftfit.json`)
+
+| Check | Result |
+|---|---|
+| Chance test, 30 degree blocks | p = 0.33; 0.22-0.66 in the variants |
+| Likelihood ratio 4.7 against blocks moved in time | p = 0.76 |
+| Left-out years, shift minus none | -2.6; negative in all variants |
+| Best strength, earthquakes / eruptions | 0.4% / -15% |
+| Eruptions alone, years 1997-2025 from the past | +1.1, chance does as well in 52% |
+
+- **No shift found.** 95% bound, equal strength in both: about 10% (tau_C 3 y), 12% (10 y),
+  15% (20 y).
+- **Correction made after seeing real data.** The first fit gave a slow 8% shift that
+  predicted left-out years. It was a constant offset: residuals were weighted by year but
+  the usual rate was a plain mean. Fixed; simulations repeated. Main test p = 0.33 before
+  and after. With the corrected code a 15% effect is found in 72% (not 84%), 20% in 91%.
+- Not covered: slower than 20 years, a constant offset, other pressure patterns.
+
+## Joint model (`scripts/regionfit.py`, `results/regionfit.json`)
+
+1,643 eruptions, 6,058 background earthquakes. Forecast test: each year 1998-2025,
+parameters from the past only, 1,010 eruptions. Gain in natural-log likelihood.
+
+| Added | Gain (95%) | Years better |
+|---|---|---|
+| Volcano memory and neighbours | **+91.6 (73, 112)** | 27 of 28 |
+| Regional level shared with earthquakes | +1.5 (-0.7, 4.0) | 20 |
+| Link k, earthquake to eruption | +0.5 (-2.7, 4.0) | 11 |
+| Link q, eruption to earthquake | +1.1 (-1.7, 3.9) | 12 |
+
+- **Own memory 2.3:** a new eruption is 3.3 times as likely just after one ends, fading
+  over a year. 3.0 for VEI >= 2. Part may be long eruptions split in the catalogue.
+- **No sharing:** loading of the regional level on earthquakes 0.01 (-0.17 with the other
+  regions); chance spread 0.23.
+- **k:** p = 0.29. **q:** p = 0.12 (VEI >= 2: 0.08), from about 8 earthquakes within a month
+  and near an eruption. Neither accepted. 150 synthetic Earths for the chance level.
+- Power, 30 Earths each: k = 1 found in 60%, q = 2 in 63%.
+- Bug fixed on the way: 32 eruptions with uncertain dates were marked as under way from
+  day 0. First results discarded.
+- Open: only earthquakes of Mw >= 5.77 were used. Magma mostly makes smaller ones.
+
+## Hidden ridge eruptions (`scripts/hiddensim.py`, `results/hiddensim.json`)
+
+Their number is found within a factor of 2 in 82% of runs if 30% come with a swarm, 40% if
+10% do (300 eruptions, 14 listed). If swarms are why eruptions get listed, the number is
+biased low (56%, 17%). Use as a lower limit only.
+
+## Tsunamis (`scripts/tsunami.py`, `results/tsunami.json`)
+
+448 earthquake tsunamis paired, 119 of them >= 1 m.
+
+- Chance of >= 1 m, thrust at sea: 10% at Mw 7, 46% at 7.5, 87% at 8. Strike-slip: 4%, 23%,
+  70%. Inland Mw 8 (300 km): 21%, still too high.
+- Better than magnitude alone in all 7 left-out blocks. Highest class: 61 expected, 56 seen.
+- Number: 2.4 per year seen, about 2.9 from the model. 7-year tests: 16 expected / 30 seen
+  (1991), 22/18, 20/19, 20/20, 20/8 (2019). Yearly variance/mean 1.7.
+- "Any tsunami" grows with time (better detection): not used to forecast.
+- Eruptions, any tsunami: underwater 1 of 118, coast or island 19 of 932, inland 4 of 593.

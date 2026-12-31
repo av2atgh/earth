@@ -34,9 +34,14 @@ def simulate(tau, g, h, k, glob, wide, R, rng):
             big = mag >= 7; np.maximum.at(L, (r[big], j[big]), 1.0)
     return NQ, AF, NE, D / np.bincount(yr)[:, None, None]
 DT = np.abs(np.arange(NY)[:, None] - np.arange(NY)[None]); KK = np.array([np.exp(-DT / t) for t in TAUS])
+def usual(N, A, s):
+    """Usual rate of each area: mean with the same weights as the score, so that no constant offset is left."""
+    m = (N - A).mean(0)
+    for _ in range(30): q = np.maximum(m, .3 / len(N)); w = q / (q + A + (q * s) ** 2); m = (w * (N - A)).sum(0) / w.sum(0)
+    return m, w
 def scores(N, A, s, n, block):
     """Block x year x 4: the shift score (3) and the global-count score (1). Also the information on d per year."""
-    r = N - A; m = r.mean(0); r = r - m; m = np.maximum(m, .3 / NY); w = m / (m + A + (m * s) ** 2); f = (w * m).mean(0); c = n - f @ n / f.sum(); B = np.zeros((block.max() + 1, NY, 4)); np.add.at(B, block, np.einsum("ti,ij->itj", w * r, np.c_[c, np.ones(len(n))])); return B, np.einsum("ti,ij,ik->tjk", w * m, c, c)
+    m, w = usual(N, A, s); r = N - A - m; m = np.maximum(m, .3 / NY); f = (w * m).mean(0); c = n - f @ n / f.sum(); B = np.zeros((block.max() + 1, NY, 4)); np.add.at(B, block, np.einsum("ti,ij->itj", w * r, np.c_[c, np.ones(len(n))])); return B, np.einsum("ti,ij,ik->tjk", w * m, c, c)
 def power(U, V):
     """U, V: (..., year, comp). Quadratic form for each tau and each ratio of strengths."""
     a, b, x = (np.einsum("...ti,kts,...si->...k", p, KK, q, optimize=True) for p, q in ((U, U), (V, V), (U, V))); return a[..., None] * np.cos(TH) ** 2 + b[..., None] * np.sin(TH) ** 2 + 2 * x[..., None] * np.cos(TH) * np.sin(TH)

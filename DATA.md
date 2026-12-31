@@ -52,3 +52,5 @@ cannot be told apart from better recording.
    although the download goes down to M4.
 6. **Long day-length series are smoothed** and errors are about 0.5 ms in the
    1830s. The combined series is labelled experimental by its authors.
+
+Added 2026-12-31: `relief/earth_relief_15m_p.grd`, global relief at 15 minutes (GMT data server), used for water depth and distance to the sea.

@@ -1,0 +1,456 @@
+{
+ "any": {
+  "events": 448,
+  "coefficients": {
+   "constant": [
+    -0.75,
+    0.18
+   ],
+   "magnitude": [
+    4.61,
+    0.16
+   ],
+   "depth_10km": [
+    -0.5,
+    0.06
+   ],
+   "vertical": [
+    1.95,
+    0.23
+   ],
+   "water": [
+    -0.51,
+    0.07
+   ],
+   "distance_to_sea": [
+    -2.57,
+    0.29
+   ]
+  },
+  "left_out_gain": {
+   "magnitude_over_constant": [
+    84.5,
+    87.4,
+    117.5,
+    63.4,
+    155.8,
+    152.0,
+    143.8
+   ],
+   "full_over_magnitude": [
+    11.6,
+    6.4,
+    24.1,
+    0.0,
+    18.1,
+    33.1,
+    22.4
+   ]
+  },
+  "seen_minus_expected_by_block": [
+   -11.0,
+   -9.7,
+   5.1,
+   -21.3,
+   -5.3,
+   26.7,
+   16.1
+  ],
+  "trend_per_decade": [
+   0.22,
+   0.05
+  ],
+  "calibration": [
+   {
+    "range": [
+     0,
+     0.003
+    ],
+    "quakes": 3244,
+    "expected": 4.5,
+    "seen": 1
+   },
+   {
+    "range": [
+     0.003,
+     0.01
+    ],
+    "quakes": 2447,
+    "expected": 13.8,
+    "seen": 8
+   },
+   {
+    "range": [
+     0.01,
+     0.03
+    ],
+    "quakes": 1287,
+    "expected": 22.3,
+    "seen": 24
+   },
+   {
+    "range": [
+     0.03,
+     0.1
+    ],
+    "quakes": 792,
+    "expected": 42.3,
+    "seen": 42
+   },
+   {
+    "range": [
+     0.1,
+     0.3
+    ],
+    "quakes": 449,
+    "expected": 78.7,
+    "seen": 95
+   },
+   {
+    "range": [
+     0.3,
+     1
+    ],
+    "quakes": 448,
+    "expected": 286.0,
+    "seen": 278
+   }
+  ],
+  "examples": {
+   "M6.5": {
+    "thrust_at_sea": 0.098,
+    "strike_slip_at_sea": 0.034,
+    "thrust_300km_inland": 0.001
+   },
+   "M7": {
+    "thrust_at_sea": 0.522,
+    "strike_slip_at_sea": 0.263,
+    "thrust_300km_inland": 0.013
+   },
+   "M7.5": {
+    "thrust_at_sea": 0.916,
+    "strike_slip_at_sea": 0.781,
+    "thrust_300km_inland": 0.116
+   },
+   "M8": {
+    "thrust_at_sea": 0.991,
+    "strike_slip_at_sea": 0.973,
+    "thrust_300km_inland": 0.567
+   },
+   "M8.5": {
+    "thrust_at_sea": 0.999,
+    "strike_slip_at_sea": 0.997,
+    "thrust_300km_inland": 0.929
+   }
+  }
+ },
+ "1m": {
+  "events": 119,
+  "coefficients": {
+   "constant": [
+    -2.71,
+    0.28
+   ],
+   "magnitude": [
+    4.14,
+    0.23
+   ],
+   "depth_10km": [
+    -0.85,
+    0.13
+   ],
+   "vertical": [
+    2.1,
+    0.41
+   ],
+   "water": [
+    -0.84,
+    0.11
+   ],
+   "distance_to_sea": [
+    -2.56,
+    0.44
+   ]
+  },
+  "left_out_gain": {
+   "magnitude_over_constant": [
+    25.3,
+    29.9,
+    68.4,
+    38.4,
+    49.8,
+    42.5,
+    17.4
+   ],
+   "full_over_magnitude": [
+    15.5,
+    8.6,
+    9.1,
+    1.0,
+    4.1,
+    16.5,
+    4.0
+   ]
+  },
+  "seen_minus_expected_by_block": [
+   -0.1,
+   -0.9,
+   16.8,
+   -2.2,
+   -6.7,
+   1.0,
+   -8.6
+  ],
+  "trend_per_decade": [
+   -0.18,
+   0.09
+  ],
+  "calibration": [
+   {
+    "range": [
+     0,
+     0.003
+    ],
+    "quakes": 6750,
+    "expected": 4.4,
+    "seen": 4
+   },
+   {
+    "range": [
+     0.003,
+     0.01
+    ],
+    "quakes": 923,
+    "expected": 5.0,
+    "seen": 3
+   },
+   {
+    "range": [
+     0.01,
+     0.03
+    ],
+    "quakes": 473,
+    "expected": 8.2,
+    "seen": 9
+   },
+   {
+    "range": [
+     0.03,
+     0.1
+    ],
+    "quakes": 257,
+    "expected": 13.4,
+    "seen": 17
+   },
+   {
+    "range": [
+     0.1,
+     0.3
+    ],
+    "quakes": 158,
+    "expected": 27.4,
+    "seen": 30
+   },
+   {
+    "range": [
+     0.3,
+     1
+    ],
+    "quakes": 106,
+    "expected": 61.2,
+    "seen": 56
+   }
+  ],
+  "examples": {
+   "M6.5": {
+    "thrust_at_sea": 0.013,
+    "strike_slip_at_sea": 0.005,
+    "thrust_300km_inland": 0.001
+   },
+   "M7": {
+    "thrust_at_sea": 0.096,
+    "strike_slip_at_sea": 0.036,
+    "thrust_300km_inland": 0.004
+   },
+   "M7.5": {
+    "thrust_at_sea": 0.457,
+    "strike_slip_at_sea": 0.229,
+    "thrust_300km_inland": 0.032
+   },
+   "M8": {
+    "thrust_at_sea": 0.869,
+    "strike_slip_at_sea": 0.701,
+    "thrust_300km_inland": 0.207
+   },
+   "M8.5": {
+    "thrust_at_sea": 0.981,
+    "strike_slip_at_sea": 0.949,
+    "thrust_300km_inland": 0.673
+   }
+  }
+ },
+ "rate_forecast_1m": [
+  {
+   "corner": 8.5,
+   "start": 1991,
+   "expected": 15.8,
+   "seen": 30,
+   "p_low": 1.0,
+   "p_high": 0.0,
+   "map_gain_over_earthquake_map": 2.5
+  },
+  {
+   "corner": 8.5,
+   "start": 1998,
+   "expected": 21.9,
+   "seen": 18,
+   "p_low": 0.24,
+   "p_high": 0.83,
+   "map_gain_over_earthquake_map": 0.9
+  },
+  {
+   "corner": 8.5,
+   "start": 2005,
+   "expected": 20.0,
+   "seen": 19,
+   "p_low": 0.47,
+   "p_high": 0.62,
+   "map_gain_over_earthquake_map": -0.2
+  },
+  {
+   "corner": 8.5,
+   "start": 2012,
+   "expected": 20.0,
+   "seen": 20,
+   "p_low": 0.56,
+   "p_high": 0.53,
+   "map_gain_over_earthquake_map": 2.0
+  },
+  {
+   "corner": 8.5,
+   "start": 2019,
+   "expected": 20.3,
+   "seen": 8,
+   "p_low": 0.0,
+   "p_high": 1.0,
+   "map_gain_over_earthquake_map": 1.0
+  },
+  {
+   "corner": 9.0,
+   "start": 1991,
+   "expected": 16.5,
+   "seen": 30,
+   "p_low": 1.0,
+   "p_high": 0.0,
+   "map_gain_over_earthquake_map": 2.5
+  },
+  {
+   "corner": 9.0,
+   "start": 1998,
+   "expected": 22.6,
+   "seen": 18,
+   "p_low": 0.2,
+   "p_high": 0.86,
+   "map_gain_over_earthquake_map": 0.9
+  },
+  {
+   "corner": 9.0,
+   "start": 2005,
+   "expected": 20.7,
+   "seen": 19,
+   "p_low": 0.41,
+   "p_high": 0.68,
+   "map_gain_over_earthquake_map": -0.2
+  },
+  {
+   "corner": 9.0,
+   "start": 2012,
+   "expected": 20.8,
+   "seen": 20,
+   "p_low": 0.49,
+   "p_high": 0.6,
+   "map_gain_over_earthquake_map": 2.0
+  },
+  {
+   "corner": 9.0,
+   "start": 2019,
+   "expected": 21.0,
+   "seen": 8,
+   "p_low": 0.0,
+   "p_high": 1.0,
+   "map_gain_over_earthquake_map": 1.0
+  }
+ ],
+ "yearly_1m": {
+  "mean": 2.43,
+  "var_over_mean": 1.72
+ },
+ "eruptions": {
+  "underwater": {
+   "eruptions": 118,
+   "VEI2plus": 14,
+   "any": {
+    "tsunami_years": 1,
+    "per_eruption": 0.0085,
+    "interval": [
+     0.0009,
+     0.0389
+    ],
+    "volcanoes": 1
+   },
+   "1m": {
+    "tsunami_years": 0,
+    "per_eruption": 0.0,
+    "interval": [
+     0.0,
+     0.021
+    ],
+    "volcanoes": 0
+   }
+  },
+  "coast_or_island": {
+   "eruptions": 932,
+   "VEI2plus": 522,
+   "any": {
+    "tsunami_years": 19,
+    "per_eruption": 0.0204,
+    "interval": [
+     0.0127,
+     0.031
+    ],
+    "volcanoes": 11
+   },
+   "1m": {
+    "tsunami_years": 12,
+    "per_eruption": 0.0129,
+    "interval": [
+     0.0071,
+     0.0217
+    ],
+    "volcanoes": 7
+   }
+  },
+  "inland": {
+   "eruptions": 593,
+   "VEI2plus": 331,
+   "any": {
+    "tsunami_years": 4,
+    "per_eruption": 0.0067,
+    "interval": [
+     0.0023,
+     0.016
+    ],
+    "volcanoes": 4
+   },
+   "1m": {
+    "tsunami_years": 3,
+    "per_eruption": 0.0051,
+    "interval": [
+     0.0014,
+     0.0134
+    ],
+    "volcanoes": 3
+   }
+  }
+ }
+}
