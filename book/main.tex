@@ -84,6 +84,15 @@
 \include{chapters/ch_fit}
 \include{chapters/ch_repo}
 \include{chapters/ch_forecast}
+\appendix
+\makeatletter
+% compact appendix headings, so that each region fits on its page
+\renewcommand{\@makechapterhead}[1]{{\parindent0pt\raggedright\normalfont\Large\bfseries \appendixname\ \thechapter\quad #1\par\nobreak\vskip 8pt}}
+\@openrightfalse
+\makeatother
+\renewcommand{\levelbox}[3]{{\setlength{\fboxsep}{0pt}\colorbox{#1}{\makebox[2.7em]{\rule[-0.45ex]{0pt}{2.0ex}\textcolor{#2}{#3}}}}}  % one line high, so that a region fits on its page
+\input{data/tab-weekly}
+\makeatletter\@openrighttrue\makeatother
 \backmatter
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{Bibliography}
 \bibliography{references}

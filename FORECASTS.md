@@ -74,7 +74,8 @@ are missing and this is stated with the result). Final score of each half-year o
 2. Places of earthquakes: bits per event over GEAR1, by cell, with GEAR1 scaled to the same total, Mw >= 5.77 and >= 7.
 3. Volcanoes: log likelihood over the count of past starts of each volcano (plus 0.1), scaled to the same total.
 4. Regions: Brier score of the chances of Mw >= 7 and of a tsunami in the 14 regions, against constant rates since 1977.
-5. The table of events in the book: number of rows that happened against the sum of their chances, by colour.
+5. Half-year chances of 20% or more in the archive (regions and volcanoes): number that happened against the sum of the
+   chances, in the classes 20-40, 40-70 and above 70%.
 6. With against without core: sum over events of log(rate ratio) minus the difference in expected numbers, earthquakes
    by cell and eruptions by volcano. Above +3 favours the core, below -3 counts against it, added up over years.
 7. Value of the update: July-December 2027 is forecast twice, on 1 January and on 1 July. Both are scored on the

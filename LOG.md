@@ -97,3 +97,6 @@
 - Half-year schedule proposed by A. Vazquez: issue by 1 January and 1 July, evaluation of January-June 2027
   with the update at the end of June. Observation: on 2014-2025 a July update helps eruptions (+0.22 each,
   11 of 12 years) and hardly helps earthquakes (+0.02 bits).
+- Weekly supplement of the 2027 forecast (`scripts/forecast_weekly.py`, `forecasts/2027-01-01-weekly/`, 52 weeks, 14 regions, each
+  volcano), pushed before the year began. The book shows it to the end of August, one appendix per region. Observation: the
+  weekly chances of a region are almost flat; only fading aftershocks and recently stopped volcanoes move them.

@@ -2,31 +2,32 @@
 \label{ch:2027}
 \index{forecast!2027}
 
-Table~\ref{tab:2027-events} is the forecast for 2027 in one list. The rest of the chapter breaks it down by kind of event and by region.
-The model gives chances. It cannot name the day of an earthquake or of an eruption.
+Table~\ref{tab:2027-events} gives the forecast for each region of the Earth. The weekly tables of each region are in the appendices. The rest of the chapter
+takes the kinds of event one by one.
 
-\section{The events of 2027}\label{sec:2027-events}\index{forecast!table of events}
+\begin{center}\footnotesize
+\renewcommand{\levelbox}[3]{{\setlength{\fboxsep}{1pt}\colorbox{#1}{\makebox[2.3em]{\strut\textcolor{#2}{#3}}}}}
+\captionof{table}{\textbf{The forecast for 2027.} Chance of at least one event in the region. Jan--Jun, 1 January to 30 June; Jul--Dec, 1 July to 31 December. Red, $70\%$ or
+more; amber, $40$ to $70\%$; yellow, $20$ to $40\%$. Last column, appendix and page of the weekly tables.}
+\label{tab:2027-events}
+\setlength{\tabcolsep}{1.6pt}
+\input{data/tab-index}
+\end{center}
 
-{\small
-\setlength{\tabcolsep}{2.9pt}
-\input{data/tab-events}
-}
+\section{What the chances mean}\label{sec:2027-events}\index{forecast!table by region}
 
-\emph{The dates.} Each row gives the first and the last day to which its chance applies. The model cannot say when, between the two, the event
-would come. An event can appear twice, once in each half of the year. The chances of all regions are in Table~\ref{tab:2027-regions}.
+\emph{Weeks.} Appendices~\ref{app:A} to~\ref{app:N} give the chances week by week, from 1 January to the end of August. For large events the chance of one week is small, and it changes little from
+one week to the next. The model knows how often events come in a region. It does not know in which week. Two things move the weekly numbers. Aftershocks of past earthquakes fade, and
+volcanoes that stopped recently become free to start again.
 
-\emph{The size.} An earthquake row counts every earthquake of magnitude $7$ or more, so an earthquake of magnitude $8$ counts too. The size of
-an eruption is not forecast.
+\emph{Size.} The earthquake columns count every earthquake of that magnitude or more, so an earthquake of magnitude $8$ counts too. The size of an eruption is not forecast.
 
-\emph{The colour.} It says how likely the event is, not how much damage it would do. An earthquake of magnitude $7$ under a city is far worse
-and far less likely (Figure~\ref{fig:2027-cities}). A large region reaches a high chance more easily than a small one. One earthquake can
-fill two rows, the one for the whole Earth and the one for its region.
+\emph{Colour.} It says how likely the event is, not how much damage it would do. An earthquake of magnitude $7$ under a city is far worse
+and far less likely (Figure~\ref{fig:2027-cities}). A large region reaches a high chance more easily than a small one.
 
-\emph{July to December.} These rows are an outlook. They will be replaced by a new forecast at the end of June, issued together with the evaluation of
+\emph{Update.} July to December is an outlook. It will be replaced by a new forecast at the end of June, issued together with the evaluation of
 January to June. In the years 2014--2025 such an update would have raised the probability given to the eruptions that came by about a quarter
 (Section~\ref{sec:fit-ahead}).
-
-Among single volcanoes, chances above $70\%$ for a year were somewhat too high in the past (Section~\ref{sec:fit-ahead}).
 
 The forecast was issued on 31 December 2026, before the year began, and it is in the archive of Chapter~\ref{ch:repo}. Two earlier forecasts, issued
 the same day, were withdrawn before the year began because of errors in the code (Section~\ref{sec:fit-errors}). This is a research model and not a warning
@@ -41,28 +42,19 @@ from the Macquarie Ridge, south of New Zealand.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig-2027-regionmap.pdf}
-\caption{\textbf{The regions.} Numbers as in Table~\ref{tab:2027-limits}. Region 14 is everything outside the rectangles.}
+\caption{\textbf{The regions.} Letters as in Table~\ref{tab:2027-limits}, the same as the appendices. Region K is everything outside the rectangles.}
 \label{fig:2027-regionmap}
 \end{figure}
 
 \begin{table}[htbp]
 \centering\small
-\caption{\textbf{Limits of the regions.} Where two rectangles overlap, the one with the lower number counts.}
+\caption{\textbf{Limits of the regions.} Where two rectangles overlap, the one listed first counts.}
 \label{tab:2027-limits}
 \input{data/tab-limits}
 \end{table}
 
-New Guinea, the Solomon Islands and Vanuatu lead in earthquakes and tsunamis (Figure~\ref{fig:2027-regions}, Table~\ref{tab:2027-regions}). Kamchatka, the Kurils
+New Guinea, the Solomon Islands and Vanuatu lead in earthquakes and tsunamis (Figure~\ref{fig:2027-regions}, Table~\ref{tab:2027-events}). Kamchatka, the Kurils
 and Japan lead in eruptions and come second in the other two. Central and South Asia has large earthquakes, almost no eruptions and almost no tsunamis.
-
-\begin{table}[htbp]
-\centering\footnotesize
-\caption{\textbf{The forecast by region.} Chance of at least one earthquake of magnitude $7$ or more; expected eruption starts; chance of at least one tsunami
-of $1$~m or more that starts in the region.}
-\label{tab:2027-regions}
-\setlength{\tabcolsep}{2.6pt}
-\input{data/tab-regions}
-\end{table}
 
 \begin{figure}[tbp]
 \centering
@@ -312,7 +304,8 @@ in twenty of falling outside.
 \item \emph{Volcanoes.} The gain in log likelihood over the number of past eruptions of each volcano, with the same total.
 \item \emph{Regions.} The mean squared error of the chances (Brier score) for large earthquakes and for tsunamis in the fourteen regions, against constant
 rates since 1977.
-\item \emph{The table of events.} The number of rows of Table~\ref{tab:2027-events} that happened, against the sum of their chances, by colour.
+\item \emph{Half-year chances.} Among all chances of $20\%$ or more, of regions and of volcanoes, the number that happened against the sum of the chances, by colour. The weekly chances are
+checked in the same way.
 \item \emph{With against without the core.} The sum over the events of the logarithm of the ratio of the two rates, minus the difference in expected numbers.
 Above $+3$ favours the core and below $-3$ counts against it, added up over the years.
 \item \emph{The value of an update.} July to December is forecast twice, now and at the end of June. Both are scored on the same events.
@@ -322,7 +315,7 @@ The first evaluation comes at the end of June 2027, together with the new foreca
 final score of each half-year follows one year after it ends. All of them will be published in the repository, good or bad.
 
 Table~\ref{tab:2027-sha} gives the SHA-256 codes of the archived files. They are also in the file \file{summary.json} of the same folder, which holds the totals, the
-regions and the parameters. A file that gives the same code is the file that was issued on 31 December 2026.
+regions and the parameters. The weekly numbers are in the folder \file{forecasts/2027-01-01-weekly/}, with their own codes. A file that gives the same code is the file that was issued on 31 December 2026.
 
 \begin{table}[htbp]
 \centering\footnotesize

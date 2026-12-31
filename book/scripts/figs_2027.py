@@ -64,14 +64,14 @@ def core():
     d = np.array(S["core"]["shift"]); h = S["core"]["h"]; la = np.radians(90 - .5 * (np.arange(360) + .5))[:, None]; lo = np.radians(-180 + .5 * (np.arange(720) + .5))[None]; P = np.cos(la) * np.cos(lo) * d[0] + np.cos(la) * np.sin(lo) * d[1] + np.sin(la) * d[2]; v = 100 * (np.exp(h * P) - 1); print("tilt", v.min(), v.max())
     fig, ax = one(2.3); world(ax, land=False); im = cells(ax, v, "PuOr_r", TwoSlopeNorm(0, -7.2, 7.2), alpha=.8); m = maps(); zz = m["relief"]; x = lon(float(m["lon0"]) + .5 * np.arange(zz.shape[1])); o = np.argsort(x); ax.contour(x[o], np.linspace(-90, 90, zz.shape[0]), zz[:, o], levels=[0], colors="#555555", linewidths=.4); k = vx > .02; ax.scatter(lon(vlo[k]), vla[k], s=3 + 30 * np.minimum(vx[k], 1), marker="^", color=INK, lw=0, zorder=4); T = [-6, -3, 0, 3, 6]; bar(fig, im, ax, "change of the eruption rate with the core (%)", T, [f"{t:+d}" if t else "0" for t in T]); out(fig, "fig-2027-core")
 def regionmap():
-    """Limits of the regions, from the code of the forecast. Where two overlap, the lower number counts."""
+    """Limits of the regions, from the code of the forecast. Where two overlap, the first in the list counts."""
     L = REGIONS(); fig, ax = one(2.3); world(ax); col = [QUAKE, ERUPT, TSUN, CORE]
     for i, (n, a, b, c, d) in enumerate(L):
         x0 = c % 360 if c % 360 >= 20 else c % 360 + 360; k = col[i % 4]
         for s in ((x0, x0 + d - c), (x0 - 360, x0 + d - c - 360)):
             u, v = max(s[0], 20), min(s[1], 380)
             if v > u: ax.fill([u, v, v, u], [a, a, b, b], fc=k, alpha=.16, lw=0, zorder=2); ax.plot([u, v, v, u, u], [a, a, b, b, a], color=k, lw=.8, zorder=3)
-        ux, vx_ = max(x0, 20), min(x0 + d - c, 380); ax.text((ux + vx_) / 2, (a + b) / 2, str(i + 1), ha="center", va="center", fontsize=8.5, weight="bold", color=INK, path_effects=HALO, zorder=6)
+        ux, vx_ = max(x0, 20), min(x0 + d - c, 380); ax.text((ux + vx_) / 2, (a + b) / 2, LET[n], ha="center", va="center", fontsize=8.5, weight="bold", color=INK, path_effects=HALO, zorder=6)
     out(fig, "fig-2027-regionmap")
 def REGIONS():
     import ast
@@ -79,26 +79,29 @@ def REGIONS():
 def tables():
     """Body of the tables of regions and of file codes."""
     L = REGIONS(); ew = lambda x: (lambda y: f"${abs(y)}^\\circ$" + ("E" if y > 0 else "W"))((x + 180) % 360 - 180); ns = lambda y: f"${abs(y)}^\\circ$" + ("N" if y > 0 else "S")
-    P1, P2 = (S["periods"][k]["without_core"]["regions"] for k in ("jan_jun", "jul_dec")); R = A["regions"]; ix = {r[0]: i + 1 for i, r in enumerate(L)}; o = []
-    for n in sorted(R, key=lambda k: -R[k]["chance_M7"]):
-        a, b = P1[n], P2[n]; o.append(f"{'Ocean ridges and remote areas' if n not in ix else n} & " + " & ".join([f"${100 * a['chance_M7']:.0f}$", f"${100 * b['chance_M7']:.0f}$", f"${a['eruption_starts']:.1f}$", f"${b['eruption_starts']:.1f}$", f"${100 * a['chance_tsunami_1m']:.0f}$", f"${100 * b['chance_tsunami_1m']:.0f}$"]) + r" \\")
-    tab("tab-regions.tex", "\n".join([r"\begin{tabular}{@{}lcccccc@{}}", r"\toprule", r" & \multicolumn{2}{c}{$\Mw\ge7$ (\%)} & \multicolumn{2}{c}{Eruptions} & \multicolumn{2}{c}{Tsunami (\%)} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}", r"Region & Jan--Jun & Jul--Dec & Jan--Jun & Jul--Dec & Jan--Jun & Jul--Dec \\", r"\midrule"] + o + [r"\bottomrule", r"\end{tabular}", ""]))
-    tab("tab-limits.tex", "\n".join([r"\begin{tabular}{@{}rlll@{}}", r"\toprule", r" & Region & Latitude & Longitude \\", r"\midrule"] + [f"{i + 1} & {n} & {ns(a)} to {ns(b)} & {ew(c)} to {ew(d)} \\\\" for i, (n, a, b, c, d) in enumerate(L)] + [r"14 & Ocean ridges and remote areas & \multicolumn{2}{l}{all the rest} \\", r"\bottomrule", r"\end{tabular}", ""]))
+    tab("tab-limits.tex", "\n".join([r"\begin{tabular}{@{}rlll@{}}", r"\toprule", r" & Region & Latitude & Longitude \\", r"\midrule"] + [f"{LET[n]} & {n} & {ns(a)} to {ns(b)} & {ew(c)} to {ew(d)} \\\\" for i, (n, a, b, c, d) in enumerate(L)] + [LET["Ocean ridges and elsewhere"] + r" & Ocean ridges and remote areas & \multicolumn{2}{l}{all the rest} \\", r"\bottomrule", r"\end{tabular}", ""]))
     q = lambda n: n.replace("_", r"\_"); h = S["sha256"]; tab("tab-codes.tex", "\n".join([r"\begin{tabular}{@{}ll@{}}", r"\toprule", r"File & SHA-256 \\", r"\midrule"] + [f"\\texttt{{{q(n)}}} & \\texttt{{{c[:32]}}} \\\\*\n & \\texttt{{{c[32:]}}} \\\\" for n, c in h.items()] + [r"\bottomrule", r"\end{tabular}", ""]))
-def events():
-    """The table that opens the chapter: one row per event and period, with the first and last day to which the chance applies. January-June, then July-December."""
-    TEX = {"Fournaise, Piton de la": "Piton de la Fournaise, Réunion", "Lengai, Ol Doinyo": "Ol Doinyo Lengai, Tanzania", "Poas": "Poás, Costa Rica", "Lascar": "Láscar, Chile", "Whakaari/White Island": "Whakaari, New Zealand", "Saunders": "Saunders, South Sandwich Islands", "Chikurachki": "Chikurachki, Kuril Islands", "Klyuchevskoy": "Klyuchevskoy, Kamchatka", "Karymsky": "Karymsky, Kamchatka", "Atka Volcanic Complex": "Atka, Aleutians", "Ahyi": "Ahyi, Mariana Islands", "San Cristobal": "San Cristóbal, Nicaragua"}
-    raw = list(csv.DictReader(open(ROOT / "data/raw/volcano/volcanoes.csv", encoding="utf-8-sig", newline=""))); assert [r["Volcano_Name"] for r in raw] == NM; place = lambda i: TEX.get(NM[i], f"{NM[i]}, {raw[i]['Country']}")
-    RIDGE = "Ocean ridges and elsewhere"; reg = lambda n: "Ocean ridges and remote areas" if n == RIDGE else n; level = lambda c: "high" if c >= .7 else "medium" if c >= .4 else "low"; num = lambda c: ">99" if c > .99 else f"{100 * c:.0f}"
-    KIND = dict(earthquake=("Earthquake", r"$\ge7$", "earthquakes_7", "M7"), tsunami=("Tsunami", r"$\ge1$~m", "tsunamis_1m", "tsunami_1m")); body = []
-    for per, a, b, title in (("jan_jun", "1 Jan", "30 Jun", "January to June"), ("jul_dec", "1 Jul", "31 Dec", "July to December, to be updated by 1 July")):
-        B = S["periods"][per]["without_core"]; rows = []
-        for k, (name, size, tot, key) in KIND.items():
-            e = {n: r[f"expected_{key}"] for n, r in B["regions"].items()}; s = sum(e.values()); L = sorted(e.items(), key=lambda x: -x[1])[:6]; c = B[tot]["at_least_one"]; sub = [(reg(n), v / s) for n, v in L]; sub.append(("All other regions", 1 - sum(v for _, v in sub))); rows.append((2 + c, name, size, "At least one, in one of:" if per == "jan_jun" else "At least one, places as above", c, "" if per != "jan_jun" else "".join(f"\\\\*[-1pt] & & & \\footnotesize {n} (${100 * v:.0f}\\%$)" for n, v in sub)))
-            rows += [(r[f"chance_{key}"], name, size, reg(n), r[f"chance_{key}"], "") for n, r in B["regions"].items() if r[f"chance_{key}"] >= .2]
-        rows += [(float(v[f"{per}_chance_without_core"]), "Eruption", "any", place(i), float(v[f"{per}_chance_without_core"]), "") for i, v in enumerate(V) if float(v[f"{per}_chance_without_core"]) >= .2]; rows.sort(key=lambda r: -r[0]); print(per, len(rows), "rows")
-        body += [("\\addlinespace[4pt]\\midrule\n" if body else "") + f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\*[2pt]"] + [f"{a} -- {b} & {n} & {z} & {w} & \\level{level(c)}{{${num(c)}\\%$}} {x}\\\\" for _, n, z, w, c, x in rows]
-    head = "\\toprule\nStart -- end & Event & Size & Where & Chance \\\\\n\\midrule\n"
-    tab("tab-events.tex", "\n".join([r"\begin{longtable}{@{}lll>{\raggedright\arraybackslash}p{0.452\linewidth}c@{}}", r"\caption{\textbf{Events of 2027.} Each chance is for at least one event between the two dates, both included. Size, moment magnitude of an earthquake or highest water of a tsunami. Red, $70\%$ or more; amber, $40$ to $70\%$; yellow, $20$ to $40\%$. In brackets, the share of each region.}\label{tab:2027-events}\\", head + "\\endfirsthead", head + "\\endhead", "\\midrule\n\\multicolumn{5}{r@{}}{\\emph{continued}} \\\\\n\\endfoot", "\\bottomrule\n\\endlastfoot"] + body + ["\\end{longtable}", ""]))
+reg = lambda n: "Ocean ridges and remote areas" if n == "Ocean ridges and elsewhere" else n
+APP = sorted(S["periods"]["year"]["without_core"]["regions"], key=lambda n: n.replace("Ocean ridges and elsewhere", "Ocean ridges")); LET = {n: "ABCDEFGHIJKLMN"[i] for i, n in enumerate(APP)}      # appendices: regions in alphabetic order
+level = lambda c: "high" if round(c, 2) >= .7 else "medium" if round(c, 2) >= .4 else "low" if round(c, 2) >= .2 else ""
+def pct(c, one=False):
+    s = ">99" if c > .99 else "<0.1" if one and c < .0005 else f"{100 * c:.1f}" if one and c < .0995 else "<1" if not one and c < .005 else f"{100 * c:.0f}"; s = f"${s}\\%$"; return f"\\level{level(c)}{{{s}}}" if level(c) else s
+def index():
+    """The table that opens the chapter: regions in alphabetic order, chance per half-year, page of the weekly appendix."""
+    H = [S["periods"][p]["without_core"]["regions"] for p in ("jan_jun", "jul_dec")]; rows = []
+    for n in APP: c = [x for q in (lambda r: r["chance_M7"], lambda r: r["chance_tsunami_1m"], lambda r: 1 - np.exp(-r["eruption_starts"])) for x in (q(H[0][n]), q(H[1][n]))]; rows.append(f"{reg(n)} & " + " & ".join(pct(x) for x in c) + f" & \\ref{{app:{LET[n]}}}, \\pageref{{app:{LET[n]}}} \\\\")
+    tab("tab-index.tex", "\n".join([r"\begin{tabular}{@{}l*{6}{c}r@{}}", r"\toprule", r" & \multicolumn{2}{c}{$\Mw\ge7$} & \multicolumn{2}{c}{Tsunami, $\ge1$~m} & \multicolumn{2}{c}{Eruption} & Weekly \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}", r" & Jan-- & Jul--" * 3 + r" & tables, \\", "Region" + r" & Jun & Dec" * 3 + r" & page \\", r"\midrule"] + rows + [r"\bottomrule", r"\end{tabular}", ""]))
+def weekly():
+    """One appendix per region, one row per week, 1 January to the week that holds 31 August."""
+    from datetime import date
+    TEX = {"Fournaise, Piton de la": "Piton de la Fournaise", "Lengai, Ol Doinyo": "Ol Doinyo Lengai", "Poas": "Poás", "Lascar": "Láscar", "Whakaari/White Island": "Whakaari", "Atka Volcanic Complex": "Atka", "San Cristobal": "San Cristóbal", "Nevado del Ruiz": "Nevado del Ruiz"}; nm = lambda s: TEX.get(s, " ".join(reversed(s.split(", "))) if ", " in s else s).replace("&", r"\\&")
+    D = YEAR.parent / "2027-01-01-weekly"; R = list(csv.DictReader(open(D / "regions.csv"))); W = list(csv.reader(open(D / "volcanoes.csv")))[1:]; out_ = []; f = lambda a: f"{(d := date.fromisoformat(a)).day} {d:%b}"
+    for n in APP:
+        T = [r for r in R if r["region"] == n and r["start"] <= "2027-08-31"]; v = [w for w in W if w[3] == n]; rows = []; now = [nm(x["volcano"]) for x, w in zip(V, W) if x["erupting_at_issue"] == "1" and w[3] == n]
+        for k, r in enumerate(T):
+            b = max(v, key=lambda w: float(w[4 + k])) if v else None; c = float(b[4 + k]) if b else 0; rows.append(f"{f(r['start'])} -- {f(r['end'])} & " + " & ".join(pct(float(r[f"chance_{q}"]), True) for q in ("quakes_577", "quakes_7", "tsunamis_1m", "eruption_starts")) + " & " + (f"{nm(b[0])} ({pct(c, True)})" if c >= .0005 else "--") + r" \\")
+        L = LET[n]; er = "Erupting at the issue: " + ", ".join(sorted(now)) + "." if now else "No volcano of the region was erupting at the issue."
+        out_ += [f"\\chapter{{{reg(n)}}}\\label{{app:{L}}}", "", er, "", r"\begin{center}\footnotesize\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{2pt}", f"\\captionof{{table}}{{\\textbf{{{reg(n)}, week by week.}} Chance of at least one event of each kind between the two dates, both included.}}", r"\begin{tabular}{@{}lccccl@{}}", r"\toprule", r"Start -- end & Earthquake & Earthquake & Tsunami & Eruption & Most likely \\", r" 2027 & $\Mw\ge5.77$ & $\Mw\ge7$ & $\ge1$~m & any size & volcano \\", r"\midrule"] + rows + [r"\bottomrule", r"\end{tabular}\end{center}", ""]; print(L, reg(n), len(rows))
+    tab("tab-weekly.tex", "\n".join(out_))
 if __name__ == "__main__":
-    for f in (totals, m7, zoom, ratio, eruptions, tsunamis, regions, volcanoes, cities, core, regionmap, tables, events): f(); print(f.__name__)
+    for f in (totals, m7, zoom, ratio, eruptions, tsunamis, regions, volcanoes, cities, core, regionmap, tables, index, weekly): f(); print(f.__name__)
