@@ -509,3 +509,38 @@ biased low (56%, 17%). Use as a lower limit only.
   (1991), 22/18, 20/19, 20/20, 20/8 (2019). Yearly variance/mean 1.7.
 - "Any tsunami" grows with time (better detection): not used to forecast.
 - Eruptions, any tsunami: underwater 1 of 118, coast or island 19 of 932, inland 4 of 593.
+
+# Smaller earthquakes near volcanoes: test fixed before running (2026-12-31)
+
+Magma mostly makes earthquakes too small for the Mw >= 5.77 set. Question: do they carry
+the link between the two systems?
+
+**Data.** ComCat, depth <= 70 km, magnitude below 5.77, two sets: M >= 4.5 from 1995
+(complete from about then) and M >= 5 from 1977. Each counts with u = its chance of not
+being an aftershock of an M >= 5.77 earthquake.
+
+**Before.** Eruption starts at volcano v, only when it is not erupting:
+
+  rate = n_v [1 + k min(S,1)] [1 + s O] [1 + w W] [1 + z Z]
+
+- S(v,t) = sum over past small earthquakes of u exp(-r/R) exp(-dt/tau).
+  R = 15, 50 km; tau = 7, 30, 180 days: six variants.
+- O, W: own memory and neighbours, as in the joint model.
+- Z: local earthquake activity over two years against its usual level, capped at 1. In the
+  null model, so that a slow shared change is not taken for a warning.
+
+**After.** Earthquakes near a volcano after an eruption starts, same six kernels:
+q = weighted count after starts / count expected from the volcano's own average - 1.
+
+**Judgement**
+- Chance level: synthetic eruptions, drawn from the null model, on the real earthquakes.
+  This keeps swarms, aftershocks and changes in detection.
+- Main test on real data: gain of the eruption forecast on years not used in the fit
+  (M >= 5: 1998-2025; M >= 4.5: 2005-2025), given all earthquakes before each day.
+- Accepted: p < 0.05 for the best of six variants, and a forecast gain with a 95% range
+  above zero. Underwater volcanoes reported apart.
+- Finding nothing means "not visible at M >= 4.5", not "no link".
+
+**Simulation** (`scripts/smallsim.py`): real earthquakes, synthetic eruptions. Cases: no
+link; k = 3, 10, 30; q = 1, 3, 10; eruption rates that follow slow local earthquake
+activity (hard case). The real eruptions are not compared with the earthquakes.
