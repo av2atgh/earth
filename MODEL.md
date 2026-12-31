@@ -177,3 +177,55 @@ Share of synthetic Earths in which the core effect is found:
 **Observation.** Half-year counts of real earthquakes vary more than in a synthetic
 Earth without core: variance/mean 3.3 against 2.4. Stronger aftershock sequences or a
 common driver could both do it. Step 2 must decide.
+
+## The core as a shifting point (proposed by A. Vazquez, 2026-12-31)
+
+Replaces the single global number C(t). The core is a point that moves away from the
+centre of the Earth. It presses more on the areas it gets closer to.
+
+**State.** Shift d(t) = (d_x, d_y, d_z). Each component is slow and random, with the same
+size and the same memory time tau_C:
+- dd = -d / tau_C + noise
+
+**Pressure on area i.** n_i is the direction from the centre to the area. For a point
+source at distance R_i the pressure depends on |R n_i - d|. For d much smaller than R
+only the first term is left:
+- P_i(t) = d(t) . n_i
+
+Highest on the side the core moves to, zero at 90 degrees, negative on the far side.
+
+**Events**
+- earthquakes in i: m_i exp(g P_i + X_i) + aftershocks + q (recent eruptions in i)
+- eruptions in i: n_i exp(h P_i + V_i) + k (recent large earthquakes in i)
+
+Two strengths only, g and h, each of either sign. d has unit size, so g is the usual
+relative change of the rate in any one area. The event data alone give g d, not metres.
+
+**Pressure or its rate of change.** Faults may answer to dP/dt. The map is then the same,
+with the velocity of the core in place of d. Events alone cannot tell the two apart, so
+one test covers both. The difference matters when d is compared with other measurements.
+
+**Why the earlier test missed this.** It used global counts by type. A shift raises one
+side and lowers the other, so most of it cancels there.
+
+**Rough size, not used in the fit.** Inner core as a point with its excess mass (density
+step about 600 kg/m3, 4.6e21 kg): about 250 Pa at the base of the mantle, and 0.8 mm of
+shift of the Earth's centre of mass, per metre of core shift. The answer of the mantle
+is ignored.
+
+### Test, fixed before running (`scripts/shiftsim.py`)
+
+- Yearly residual of each 7.5 degree area: count - expected aftershocks - mean.
+- Score for a shift: residuals summed over areas, weighted by inverse noise and by n_i,
+  after removing the part common to all areas. A global rise or a drift of the whole
+  catalogue does not enter.
+- Statistic: power of that vector series, for tau_C = 1, 3, 10, 30 years and all ratios
+  g : h of either sign. The largest standardised value is kept.
+- Chance level: each 15 degree block of areas gets its own random circular shift in time,
+  199 times. This keeps local bursts and the local link, and breaks what distant blocks
+  share. Earthquakes and eruptions of a block move together.
+- Simulated cases: no core; shift with g = h from 5% to 30% and tau_C = 3, 10, 20 years;
+  one series only; opposite signs; local link only; same-sign global core;
+  local noise shared across 30 degrees (hardest false alarm).
+- For comparison, the same test on global counts.
+- Also: how well d(t) is recovered.
