@@ -44,10 +44,10 @@ def build(case, k):
     keep = Ve >= 2 if case == "vei2" else np.ones(len(Et), bool); before = before + [(int(t), int(t + d), int(v)) for t, d, v in zip(Et[~keep], Ed[~keep], Ev[~keep])]; Et, Ev, Ed, src = Et[keep], Ev[keep], Ed[keep], src[keep]; nr = len(z[f"base{k}"]); G = {30.: z[f"G{k}_30"], 100.: z[f"G{k}_100"]}
     at, I = R.terms(z["Qt"], z["Qx"], z["Qm"], Et, Ev, Ed, vx, before); nk = len(R.KV)
     if case == "underwater": at[:, :nk] *= sea[Ev][:, None]; I[4:] *= sea
-    qt = R.quake_terms(z["Qt"], z["Qx"], z["pb"], Et, Ev, src, vx, None, None, None, nr, G); return dict(at=at, I=I, Et=Et, Ev=Ev, Qt=z["Qt"], pb=z["pb"], qr=z[f"qr{k}"], qt=qt, base=z[f"base{k}"][:, None] * R.DAYS[None] + 1e-12, rv=z[f"rv{k}"], nr=nr, sea=sea)
+    qt = R.quake_terms(z["Qt"], z["Qx"], z["pb"], Et, Ev, src, vx, None, None, None, nr, G); return dict(at=at, I=I, Et=Et, Ev=Ev, Ed=Ed, Qt=z["Qt"], pb=z["pb"], qr=z[f"qr{k}"], qt=qt, base=z[f"base{k}"][:, None] * R.DAYS[None] + 1e-12, rv=z[f"rv{k}"], nr=nr, sea=sea)
 def model(d, part="both", cut=None):
     """part: both, er (eruptions), eq (earthquakes). cut: only data before this half-year."""
-    d = dict(d); d.pop("sea", None); c = np.arange(R.NB) < (cut if cut is not None else R.NB); e = c[R.BIN[d["Et"]]]; q = c[R.BIN[d["Qt"]]]; I = d["I"] * c[None, :, None]; base = d["base"] * c; qt = [(s[q], g * c) for s, g in d["qt"]]
+    d = dict(d); d.pop("sea", None); d.pop("Ed", None); c = np.arange(R.NB) < (cut if cut is not None else R.NB); e = c[R.BIN[d["Et"]]]; q = c[R.BIN[d["Qt"]]]; I = d["I"] * c[None, :, None]; base = d["base"] * c; qt = [(s[q], g * c) for s, g in d["qt"]]
     if part == "er": q0 = np.zeros(q.sum(), bool); d["qr"] = np.full(len(d["qr"]), -1); base = base * 0
     if part == "eq": e = e & False; I = I * 0
     F = R.Fit(d["at"][e], I, d["Et"][e], d["Ev"][e], d["Qt"][q], d["pb"][q], d["qr"][q], qt, base, d["rv"], d["nr"]); return F

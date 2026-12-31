@@ -1,0 +1,20 @@
+{
+ "years": "2014-2025",
+ "quakes": {
+  "expected": 2329,
+  "seen": 2198,
+  "spread": 3.98,
+  "bits_per_event_over_GEAR1": 0.154
+ },
+ "m7": {
+  "expected": 129.2,
+  "seen": 119,
+  "spread": 1.42
+ },
+ "eruptions": {
+  "expected": 384,
+  "seen": 404,
+  "spread": 0.71,
+  "gain_per_event_over_past_counts": 0.03
+ }
+}

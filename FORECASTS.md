@@ -34,3 +34,38 @@ push to GitHub, so each forecast should be pushed when issued.
 Twelve 30-day windows in 2026, never used for fitting: 196 expected, 175 observed
 (ComCat M ≥ 5.8, a slightly higher threshold than the target, so fewer are due).
 Mw ≥ 7: 10.9 expected, 10 observed. Cells agree with the exact formula within 3%.
+
+# The 2027 experiment: full year, two versions (issued 2026-12-31)
+
+Folder `forecasts/year-2027/`, made by `scripts/forecast_year.py`. Window: 2027-01-01 to
+2028-01-01, 00:00 UTC. Never edited after issue.
+
+- **without_core:** GEAR1 map plus aftershocks of known earthquakes; eruptions from each
+  volcano's past rate, its own memory and who is erupting now; tsunamis >= 1 m from both.
+- **with_core:** the same, rates multiplied by exp(g P) and exp(h P), P = d.n, with the
+  shift d and strengths of `results/shiftfit.json`, decayed to 2027. The core effect was
+  **not** significant in past data. This version is an experiment proposed by A. Vazquez.
+
+**Content.** Expected numbers per 0.5 degree cell (Mw >= 5.77, Mw >= 7, tsunami >= 1 m),
+expected eruption starts per volcano, totals with 95% ranges, 14 regions.
+
+**Counted events**
+- Earthquakes: Global CMT, depth <= 70 km, Mw >= 5.77 and Mw >= 7.
+- Eruptions: GVP, confirmed, start in 2027 known within 45 days, volcano in the list.
+- Tsunamis: NCEI, validity >= 3, cause earthquake or volcano, highest water >= 1 m.
+- Preliminary score in January 2028; final score a year later, when catalogues settle.
+
+**Scores**
+- Totals inside the 95% range or not, for each kind.
+- With against without core: difference in log likelihood, sum over events of
+  log(rate ratio) minus the difference in expected numbers. Earthquakes by cell,
+  eruptions by volcano, reported apart. Above +3 favours the core, below -3 counts
+  against it, between them 2027 does not decide.
+
+**Test before issue** (2014-2025, one year ahead, `results/forecast_year_check.json`):
+earthquakes 2,329 expected, 2,198 seen; Mw >= 7 129 and 119; eruptions 384 and 404.
+Yearly earthquake numbers spread 4 times more than Poisson, so ranges are wide.
+Volcano memory helps little at this range: +0.03 per eruption over past counts.
+
+**Known limits.** Eruptions of late 2026 may be missing from the record. Aftershocks of
+2027 earthquakes enter only on average.
