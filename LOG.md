@@ -65,3 +65,7 @@
 - Day length compared with earthquakes and eruptions. Observation: not significant
   (p = 0.15 after correction). Weak hint: 6% fewer earthquakes 6 years after long days.
   Nothing in eruptions. Core term left out of the forecast.
+- Core as a shifting point (idea of A. Vazquez), written in `MODEL.md` and simulated.
+  Observation: a 14% effect would be found 4 times in 5, against about 1 in 5 with global
+  counts. Noise shared across 30 degrees imitated a shift; chance level now uses 30 degree
+  blocks. Not yet run on real data.

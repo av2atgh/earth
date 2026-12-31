@@ -206,7 +206,8 @@ with the velocity of the core in place of d. Events alone cannot tell the two ap
 one test covers both. The difference matters when d is compared with other measurements.
 
 **Why the earlier test missed this.** It used global counts by type. A shift raises one
-side and lowers the other, so most of it cancels there.
+side and lowers the other, so much of it cancels there. (Measured after writing this:
+about 40% survives, because the areas are not spread evenly.)
 
 **Rough size, not used in the fit.** Inner core as a point with its excess mass (density
 step about 600 kg/m3, 4.6e21 kg): about 250 Pa at the base of the mantle, and 0.8 mm of
@@ -229,3 +230,47 @@ is ignored.
   local noise shared across 30 degrees (hardest false alarm).
 - For comparison, the same test on global counts.
 - Also: how well d(t) is recovered.
+
+### Result: what can 49 years show? (`results/shiftsim.json`, 2026-12-31)
+
+329 areas with the real rates, 200 to 800 synthetic Earths per case, 5% false alarms aimed
+at. Share in which the shift is found, g = h, 15 degree blocks:
+
+| Strength | tau_C 3 y | 10 y | 20 y | Global counts, 10 y | Recovery of d(t), 10 y |
+|---|---|---|---|---|---|
+| 5% | 0.19 | 0.14 | - | 0.05 | 0.45 |
+| 10% | 0.59 | 0.56 | 0.44 | 0.13 | 0.67 |
+| 15% | 0.96 | 0.86 | 0.82 | 0.23 | 0.78 |
+| 20% | 0.99 | 0.99 | 0.92 | 0.30 | 0.82 |
+
+Recovery: correlation of the inferred path with the true one, strengths known.
+
+- A shift effect of about 14% is found 4 times in 5. Global counts would miss it most of
+  the time.
+- Earthquakes carry the signal. At 15%: quakes only 0.81, eruptions only 0.33, opposite
+  signs 0.85.
+- False alarms: no core 5%, local link only 6%, same-sign global core 2%.
+- **One control failed.** Slow local noise shared across 30 degrees gives 31% false
+  alarms. Changed because of this, before any real data: the chance level now shifts
+  blocks of 30 degrees.
+
+| 30 degree blocks, 10 y | Found |
+|---|---|
+| No core | 0.06 |
+| Shared noise, tiles equal to the blocks | 0.06 |
+| Shared noise, tiles not aligned with the blocks | 0.07 |
+| Shift 10% / 15% / 20% | 0.54 / 0.84 / 0.99 |
+
+**Still optimistic.** Aftershocks are removed with the true parameters and stay inside
+their area. Noise shared beyond 30 degrees is not covered. The local noise level is
+assumed, not fitted.
+
+### Real data: fixed before running
+- Same test, 30 degree blocks, 1,999 shifts, one p value. All eruptions first; VEI >= 2
+  as a sensitivity run.
+- Aftershocks from the ETAS fit of `CORE_TEST.md`, spread over the areas around each
+  trigger.
+- Repeat without 2004-2005 and without 2011-2012, and with a second partition into areas.
+- Years left out, seven blocks: does the shift predict better than no shift?
+- Supported only if p < 0.05 and left-out years improve. Otherwise a bound is given.
+- d(t) is committed before it is compared with any measurement of the Earth's centre.
