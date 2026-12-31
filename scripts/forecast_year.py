@@ -40,9 +40,12 @@ def core(year):
     f = json.loads((etas.ROOT / "results/shiftfit.json").read_text())["fit"]["primary"]; return np.array(f["d"][-1]) * math.exp(-(year - 2025) / f["tau"]), f
 def tsunami_cells():
     """Chance of >= 1 m for one Mw >= 5.77 earthquake in each cell: mean of the 5 nearest past earthquakes, magnitudes from the tapered law."""
-    z, lon0 = TS.relief(); C, V, hit, H, _, _ = TS.load(); ok = (C[:, 0] >= etas.T0) & (C[:, 0] < etas.T2) & (C[:, 3] <= 70) & (C[:, 4] >= 5.7667); C, V, H = C[ok], V[ok], H[ok]; X = TS.design(C, V, TS.around(z, lon0, C[:, 1], C[:, 2])[0], TS.to_sea(z, lon0, C[:, 1], C[:, 2])); b = TS.logit(X, (H >= 1) * 1.0)[0]; mb, sh = TS.tapered(8.5); p = TS.sig((X @ b - X[:, 1] * b[1])[:, None] + b[1] * (mb - 7)) @ sh; return p[cKDTree(etas.xyz(C)).query(F.X, 5)[1]].mean(1), C
+    z, lon0 = TS.relief(); C, V, hit, H, _, _ = TS.load(); ok = (C[:, 0] >= etas.T0) & (C[:, 0] < etas.T2) & (C[:, 3] <= 70) & (C[:, 4] >= 5.7667); C, V, H = C[ok], V[ok], H[ok]; X = TS.design(C, V, TS.around(z, lon0, C[:, 1], C[:, 2])[0], TS.to_sea(z, lon0, C[:, 1], C[:, 2])); b = TS.logit(X, (H >= 1) * 1.0)[0]; bs = np.linspace(.5, 2.6, 43); L = [TS.tapered(8.5, b_) for b_ in bs]; mb = L[0][0]; q7 = np.array([sh[mb >= 7].sum() for _, sh in L]); eta = TS.sig((X @ b - X[:, 1] * b[1])[:, None] + b[1] * (mb - 7)); Pb = eta @ np.array([sh for _, sh in L]).T     # earthquakes x slopes: the slope of each cell gives its own share of Mw >= 7 (GEAR1)
+    k = np.clip(np.interp(-F.SHARE, -q7, np.arange(len(bs))), 0, len(bs) - 1.001); lo = k.astype(int); fr = k - lo; nn = cKDTree(etas.xyz(C)).query(F.X, 5)[1]; g = lambda c: Pb[nn, c[:, None]].mean(1); return (1 - fr) * g(lo) + fr * g(lo + 1), C
 if __name__ == "__main__":
-    if sys.argv[1] == "check":
+    if sys.argv[1] == "tsunamis":
+        p, C = tsunami_cells(); c = np.clip(((90 - C[:, 1]) / .5).astype(int), 0, 359) * 720 + ((C[:, 2] + 180) / .5).astype(int) % 720; r = region(C[:, 1], C[:, 2]); print("expected per year at past earthquake places", round(float(p[c].sum() / 49), 2), "seen 2.43 |", {n: round(float(p[c][r == i].sum() / 49), 2) for i, n in enumerate(NAMES)})
+    elif sys.argv[1] == "check":
         rng = np.random.default_rng(1); mu = F.mu(365); C, _ = etas.setup("aux"); R = []; par, d = params(2 * 37); iv, vl, sea = intervals(); vx = J.pts(vl); cell = lambda e: np.clip(((90 - e[:, 1]) / .5).astype(int), 0, 359) * 720 + ((e[:, 2] + 180) / .5).astype(int) % 720
         for y in range(2014, 2026):
             t = etas.day(y); w = etas.day(y + 1) - t; f, _ = F.make(F.P.TRIG[F.P.TRIG[:, 0] < t], t, w, mu); o = C[(C[:, 0] >= t) & (C[:, 0] < t + w)]; g = F.BG * f.sum(); c = cell(o); E, go = eruption_year(y, par, d, iv, vx, rng, n=300); a = d["Et"] >= (t - etas.T0); a &= d["Et"] < t + w - etas.T0; k = np.bincount(d["Ev"][a], minlength=len(vx)); p = E.mean(0) + 1e-6; N = np.bincount(d["Ev"][d["Et"] < t - etas.T0], minlength=len(vx)) + .1; b = N / N.sum() * p.sum()
