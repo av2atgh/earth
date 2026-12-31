@@ -22,21 +22,24 @@ def intervals():
         y, m = num(r["StartDateYear"]), num(r["StartDateMonth"]); t = date(y, m or 7, max(num(r["StartDateDay"]), 1)).toordinal() - RF.O0; e = date(num(r["EndDateYear"]), num(r["EndDateMonth"]) or 7, max(num(r["EndDateDay"]), 1)).toordinal() - RF.O0 if r["EndDateYear"] else (np.inf if y >= 2024 else t + 30)
         o.append((t, np.inf if go else max(e, t + 1), ix[r["Volcano_Number"]], y >= 1977 and m > 0 and float(r["StartDateDayUncertainty"] or 0) <= 45))
     return np.array(o, float), vl, sea
-def eruption_year(y, par, d, iv, vx, rng, tilt=None, n=1000, half=None, july=False):
+def eruption_year(y, par, d, iv, vx, rng, tilt=None, n=1000, half=None, july=False, marks=None):
     """Starts in year y per volcano: n possible years, 5-day steps. Known at the start of y: past counts, who is erupting, recent ends.
-    half: also return the starts in the first half days. july: begin on 1 July of y and end with the year."""
+    half: also return the starts in the first half days. july: begin on 1 July of y and end with the year.
+    marks: days, ending with the last; returns only the mean number of starts of each volcano and the share of years with one, between marks."""
     al, be, s, w = math.exp(par[0]), math.exp(par[1]), par[2], par[3]; cut = min(2 * (y - 1977) + july, RS.NB); I = d["I"][:4, :cut].sum(1); a0 = date(y, 7 if july else 1, 1).toordinal(); t0 = a0 - RF.O0; days = date(y + 1, 1, 1).toordinal() - a0; q1 = None; N = np.bincount(d["Ev"][d["Et"] < min(t0, J.T)], minlength=len(vx)); B = be + I[0] + s * I[1] + w * I[2] + s * w * I[3]
     past = iv[iv[:, 0] < t0]; on = past[past[:, 1] >= t0]; go = np.unique(on[:, 2].astype(int)); O = np.zeros(len(vx)); W = np.zeros(len(vx)); done = past[(past[:, 1] < t0) & (past[:, 1] > t0 - 2500)]; np.add.at(O, done[:, 2].astype(int), np.exp((done[:, 1] - t0) / J.TS)); K = np.exp(-J.km(vx, vx) / J.RW); np.fill_diagonal(K, 0); st = past[past[:, 0] > t0 - 2500]; W = K[:, st[:, 2].astype(int)] @ np.exp((st[:, 0] - t0) / J.TW)
     act = np.where((N > 0) | (O > 0))[0]; act = np.union1d(act, go); E = np.zeros((n, len(vx)), np.int16); lam = rng.gamma(N[act] + al, 1 / B[act], (n, len(act))) * (1 if tilt is None else tilt[act]); dur = [d["Ed"][(d["Ev"] == v) & (d["Et"] < t0)] for v in act]; alld = d["Ed"][d["Et"] < t0]; busy = np.zeros((n, len(act))); rest = np.zeros((n, len(act))); last = np.full(len(vx), -1e9); np.maximum.at(last, done[:, 2].astype(int), done[:, 1]); rest[:] = np.maximum(RF.QUIET - (t0 - last[act]), 0); o = np.repeat(O[act][None], n, 0); q = np.zeros((n, len(act)), np.int16); step = 5.0
     for i, v in enumerate(act):                                                  # how much longer the present eruptions last: durations of all eruptions that lasted at least as long
         if v in go: el = t0 - on[on[:, 2] == v, 0].max(); c = alld[alld > el]; busy[:, i] = (rng.choice(c, n) - el) if len(c) >= 5 else rng.exponential(max(el, 30), n)
-    pool = [x if len(x) >= 3 else alld for x in dur]; t = 0.0
+    pool = [x if len(x) >= 3 else alld for x in dur]; t = 0.0; M = []; qm = q.copy()
     while t < days:
         if t == half: q1 = q.copy()
-        h = min(step, days - t, half - t if half and t < half else step); free = (busy <= 0) & (rest <= 0); r = lam * (1 + s * np.minimum(o, 1)) * (1 + w * np.minimum(W[act] * math.exp(-t / J.TW), 1)) * free; hit = rng.random(r.shape) < 1 - np.exp(-r * h); q += hit; o *= math.exp(-h / J.TS); ending = (busy > 0) & (busy <= h); o += ending; busy = np.maximum(busy - h, 0); rest = np.where(ending, RF.QUIET, np.maximum(rest - h, 0))
+        if marks and t in marks: M.append(((q - qm).mean(0), (q > qm).mean(0))); qm = q.copy()
+        h = min(step, days - t, half - t if half and t < half else step, min((m - t for m in marks if m > t), default=step) if marks else step); free = (busy <= 0) & (rest <= 0); r = lam * (1 + s * np.minimum(o, 1)) * (1 + w * np.minimum(W[act] * math.exp(-t / J.TW), 1)) * free; hit = rng.random(r.shape) < 1 - np.exp(-r * h); q += hit; o *= math.exp(-h / J.TS); ending = (busy > 0) & (busy <= h); o += ending; busy = np.maximum(busy - h, 0); rest = np.where(ending, RF.QUIET, np.maximum(rest - h, 0))
         for i in np.where(hit.any(0))[0]: k = hit[:, i]; busy[k, i] = rng.choice(pool[i], k.sum())
         t += h
     E[:, act] = q; quiet = np.ones(len(vx), bool); quiet[act] = False; lam0 = al / B * days * (1 if tilt is None else tilt); E[:, quiet] = rng.poisson(lam0[quiet], (n, quiet.sum())); m0 = np.where(quiet, lam0, np.nan)
+    if marks: M.append(((q - qm).mean(0), (q > qm).mean(0))); L = np.diff([0, *marks]) / days; o1, o2 = (np.outer(L, lam0) for _ in range(2)); o2 = 1 - np.exp(-o2); o1[:, act] = [a for a, _ in M]; o2[:, act] = [b for _, b in M]; return o1, o2
     if half is None: return E, go, m0
     E1 = np.zeros_like(E); E1[:, act] = q1; E1[:, quiet] = rng.binomial(E[:, quiet], half / days); return E, go, m0, E1
 def params(cut): d = RF.build("all", 1); return RF.fit(RF.model(d, "both", cut), [0, 1, 2, 3], np.r_[RF.X0[:4], RF.X0[4:]], False)[0], d

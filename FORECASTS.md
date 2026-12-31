@@ -91,3 +91,12 @@ are missing and this is stated with the result). Final score of each half-year o
 only on average. Tsunamis may be overestimated: about 3.5 expected in the year, against 2.8 per year since 1977, and in 2019-2025
 the model expected 20 from earthquakes where 8 were seen. 2027 cannot decide on the core: it changes eruption rates by at
 most 7.4% and earthquake rates by 0.2%.
+
+## Weekly supplement (2026-12-31, before the window began)
+
+`forecasts/2027-01-01-weekly/`, made by `scripts/forecast_weekly.py`: the issued forecast without core, divided into 52 weeks
+from 1 January (the last has 8 days), for the 14 regions and for each volcano. Same model, same recent earthquakes. The
+sums over the year are those of the issued forecast. A region's chance is 1 - exp(-expected number).
+Score, added to the seven above: for each kind of event, number of region-weeks with an event against the sum of their chances,
+by class of chance, and the log likelihood over the same yearly numbers spread evenly over the weeks. The second tells whether
+the weeks carry any information of their own.
