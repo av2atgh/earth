@@ -10,13 +10,14 @@ NB = 98; BIN = np.arange(T) * NB // T; DAYS = np.bincount(BIN).astype(float); ED
 KV = [(1., 30.), (1., 365.), (1., 1825.), (3., 365.)]; QV = [(30., 30.), (30., 365.), (100., 30.), (100., 365.)]
 def region(x, aligned=True):
     x = x if aligned else x[:, [1, 2, 0]]; return tile(np.degrees(np.arcsin(np.clip(x[:, 2], -1, 1))), np.degrees(np.arctan2(x[:, 1], x[:, 0])))
-def terms(Qt, Qx, Qm, Et, Ev, Ed, vx, before=()):
-    """Q, O, W (capped at 1) at each eruption, and their integrals by half-year and volcano over free days. before: (start, end, volcano) of eruptions begun before day 0."""
+def terms(Qt, Qx, Qm, Et, Ev, Ed, vx, before=(), quiet=0):
+    """Q, O, W (capped at 1) at each eruption, and their integrals by half-year and volcano over free days. before: (start, end, volcano) of eruptions begun before day 0. quiet: days after an end in which the catalogue lists no new start."""
     nv = len(vx); D = J.km(vx, Qx); w = np.stack([np.exp(-D / (r * J.L_(Qm))) for r, _ in KV]); Wv = np.exp(-J.km(vx, vx) / J.RW); np.fill_diagonal(Wv, 0); free = np.ones((T, nv)); nk = len(KV)
-    for t, v, d in zip(Et, Ev, Ed): free[t + 1:min(t + d, T) + 1, v] = 0
+    for t, v, d in zip(Et, Ev, Ed): free[t + 1:min(t + d + quiet, T) + 1, v] = 0
     I = np.zeros((4 + 4 * nk, NB, nv)); at = np.zeros((len(Et), nk + 2)); qd = [[] for _ in range(T)]; ed = [[] for _ in range(T)]; en = [[] for _ in range(T + 1)]; dc = np.array([math.exp(-1 / b) for _, b in KV])[:, None]; do, dw = math.exp(-1 / J.TS), math.exp(-1 / J.TW); X, o, x = np.zeros((nk, nv)), np.zeros(nv), np.zeros(nv)
     for t, e, v in before:
-        if e >= 0: free[max(t + 1, 0):min(e, T) + 1, v] = 0; en[min(e, T)].append(v)
+        if e + quiet >= 0: free[max(t + 1, 0):min(e + quiet, T) + 1, v] = 0
+        if e >= 0: en[min(e, T)].append(v)
         else: o[v] += math.exp(e / J.TS)
     for a, t in enumerate(Qt): qd[t].append(a)
     for a, t in enumerate(Et): ed[t].append(a); en[min(t + Ed[a], T)].append(Ev[a])

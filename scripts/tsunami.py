@@ -8,7 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent)); import etas
 RELIEF = etas.RAW / "relief/earth_relief_15m_p.grd"; YB = etas.day; out = {}
 def relief():
     import h5py
-    with h5py.File(RELIEF) as f: z, la, lo = np.array(f["z"], float), np.array(f["lat"]), np.array(f["lon"])
+    with h5py.File(RELIEF) as f: z, la, lo = np.array(f["z"], float) * float(np.ravel(f["z"].attrs.get("scale_factor", 1))[0]), np.array(f["lat"]), np.array(f["lon"])
     return (z if la[0] < la[-1] else z[::-1]), lo[0]
 def around(z, lon0, la, lo, km=40.):
     """Mean water depth (m, land = 0) and share of sea within km."""

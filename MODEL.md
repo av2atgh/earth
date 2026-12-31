@@ -544,3 +544,19 @@ q = weighted count after starts / count expected from the volcano's own average 
 **Simulation** (`scripts/smallsim.py`): real earthquakes, synthetic eruptions. Cases: no
 link; k = 3, 10, 30; q = 1, 3, 10; eruption rates that follow slow local earthquake
 activity (hard case). The real eruptions are not compared with the earthquakes.
+
+# Second version for 2027: two corrections, written before the refit (2026-12-31)
+
+1. **Water depth.** `tsunami.py` now applies the scale of the relief file (half metres). The sea begins at 50 m,
+   as first intended.
+2. **Three quiet months.** The catalogue files a restart within about three months as the same eruption. So a
+   volcano cannot start for 90 days after an eruption ends, in the fit and in the forecast. The memory still
+   fades from the end of the eruption, with one year. 90 days is the rule of the catalogue, seen in the gaps
+   (8 of 1,357 are shorter), not fitted.
+
+Also: the expected starts with the core are now the without-core numbers times exp(h P), and the simulated
+years go from 2,000 to 20,000, so that no volcano is zero.
+
+Checks: refit; forward test 1998-2025; year-ahead check 2014-2025; links k and q again, against the chance level of
+the first version. The second version is issued whatever the change in these scores, because both corrections
+remove errors. Earthquake numbers do not depend on either.

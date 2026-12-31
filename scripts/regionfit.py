@@ -7,7 +7,7 @@ from datetime import date
 from scipy.optimize import minimize, minimize_scalar
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import etas, jointsim as J, regionsim as R
 from coresim import CA, T
-FILE = CA / "regionfit.npz"; BD = [(-6, 4), (0, 14), (-.9, 30), (-.9, 30), (math.log(.03), .7), (math.log(.3), math.log(15)), (-2, 3)]; O0 = date(1977, 1, 1).toordinal(); num = lambda x: int(float(x)) if x else 0
+QUIET = 90; FILE = CA / "regionfit.npz"; BD = [(-6, 4), (0, 14), (-.9, 30), (-.9, 30), (math.log(.03), .7), (math.log(.3), math.log(15)), (-2, 3)]; O0 = date(1977, 1, 1).toordinal(); num = lambda x: int(float(x)) if x else 0
 def volcanoes(): V = list(csv.DictReader(open(etas.RAW / "volcano/volcanoes.csv", encoding="utf-8-sig", newline=""))); return [v["Volcano_Number"] for v in V], np.array([(float(v["Latitude"]), float(v["Longitude"])) for v in V]), np.array([float(v["Elevation"] or 0) < 0 for v in V])
 def eruptions():
     ids, vl, sea = volcanoes(); ix = {v: i for i, v in enumerate(ids)}; E, before = [], []
@@ -42,7 +42,7 @@ def build(case, k):
     z = dict(np.load(FILE)); Et, Ev, Ed, Ve, before, vl, sea = eruptions(); vx = J.pts(vl); src = (Ve >= 2) | sea[Ev]
     if case == "underwater": src = sea[Ev]
     keep = Ve >= 2 if case == "vei2" else np.ones(len(Et), bool); before = before + [(int(t), int(t + d), int(v)) for t, d, v in zip(Et[~keep], Ed[~keep], Ev[~keep])]; Et, Ev, Ed, src = Et[keep], Ev[keep], Ed[keep], src[keep]; nr = len(z[f"base{k}"]); G = {30.: z[f"G{k}_30"], 100.: z[f"G{k}_100"]}
-    at, I = R.terms(z["Qt"], z["Qx"], z["Qm"], Et, Ev, Ed, vx, before); nk = len(R.KV)
+    at, I = R.terms(z["Qt"], z["Qx"], z["Qm"], Et, Ev, Ed, vx, before, QUIET); nk = len(R.KV)
     if case == "underwater": at[:, :nk] *= sea[Ev][:, None]; I[4:] *= sea
     qt = R.quake_terms(z["Qt"], z["Qx"], z["pb"], Et, Ev, src, vx, None, None, None, nr, G); return dict(at=at, I=I, Et=Et, Ev=Ev, Ed=Ed, Qt=z["Qt"], pb=z["pb"], qr=z[f"qr{k}"], qt=qt, base=z[f"base{k}"][:, None] * R.DAYS[None] + 1e-12, rv=z[f"rv{k}"], nr=nr, sea=sea)
 def model(d, part="both", cut=None):
