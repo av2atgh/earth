@@ -35,7 +35,7 @@ An earthquake is either usual or an aftershock. The rate at place $x$ and time $
 The first term is the usual rate. The map $u(x)$ says where earthquakes happen and sums to one over
 the Earth. The number $\mu$ says how many of them happen per day without a trigger. The map is GEAR1
 (Section~\ref{sec:model-where}). The three factors that follow are the link from eruptions, the
-regional level and the core. Each has its own section below. In the forecast all three equal one,
+regional level and the core. Each has its own section below. In the main forecast all three equal one,
 and Equation~\eqref{eq:quakes} becomes $\lambda=\mu u+A$.
 
 \subsection*{Aftershocks}\index{aftershocks}
@@ -50,8 +50,8 @@ A(x,t)=\sum_{t_i<t}\frac{K\,10^{a(m_i-5)}}{(t-t_i+c)^{p}}\;
 \end{equation}
 The first factor is the number of aftershocks and their decay in time. The second spreads
 them around the epicentre. The area they cover grows with the magnitude,
-$D_m=d_0^2\,10^{\gamma(m-5)}$. The spatial factor is cut at a distance of about a hundred rupture
-lengths, at most 4000~km, and rescaled so that nothing is lost.
+$D_m=d_0^2\,10^{\gamma(m-5)}$. The spatial factor is cut at 300~km for magnitude 5 and
+3000~km for magnitude 7, at most 4000~km, and rescaled so that nothing is lost.
 
 An aftershock can be larger than the earthquake that caused it, and it has aftershocks of its own. The
 model makes no difference between a mainshock and an aftershock. Every earthquake of
@@ -90,7 +90,7 @@ ten days earlier.}
 \subsection*{Large earthquakes}\index{magnitude}
 
 The model gives the rate of $\Mw\geq5.77$. The rate of $\Mw\geq7$ is that rate times a local share,
-which GEAR1 also provides: subduction zones have a larger share than ocean ridges. The magnitude of
+which GEAR1 also provides: subduction zones have a larger share than ocean ridges. The shares of GEAR1 are multiplied by one factor, $0.90$, which gives the number of $\Mw\geq7$ seen in 1977--2013. The magnitude of
 an earthquake does not depend on what came before it. This is an assumption. There is evidence that
 large earthquakes trigger large ones more often than the assumption
 allows~\citep{nandan2022}, and it is not in the model.
@@ -120,21 +120,21 @@ recorded since 1973. Location errors of 10 to 20~km make some cells look new whe
 \end{figure}
 
 A rule built on this alone, a step from an existing node to a place nearby, predicts new cells
-better than GEAR1 does. GEAR1 was not made for that task, and the rule was not made for the rate of
+better than GEAR1 does, by about half a bit per new cell in 2014--2025. GEAR1 was not made for that task, and the rule was not made for the rate of
 all earthquakes. The forecast uses GEAR1. Joining the two is open work.
 
 \section{Eruptions}\label{sec:model-eruptions}\index{eruptions!rate}
 
 The model gives the rate at which an eruption \emph{starts}. A volcano that is already erupting cannot
-start again, so its rate is zero until the eruption ends. At all other times the rate of volcano $v$
-is
+start again. Its rate is zero until the eruption ends, and for 90 days after that. At all other times the
+rate of volcano $v$ is
 \begin{equation}
 \Lambda_v(t)=n_v\,\bigl[1+s\,O_v(t)\bigr]\bigl[1+w\,W_v(t)\bigr]\bigl[1+k\,Q_v(t)\bigr]\,
 e^{Z_r(t)}\,e^{hP(x_v,t)} .
 \label{eq:eruptions}
 \end{equation}
 
-The usual rate $n_v$ belongs to the volcano. The three brackets carry the effect of past events: the
+The usual rate $n_v$ belongs to the volcano. It is the rate without recent events, and lies below the average rate, which contains the memory. The three brackets carry the effect of past events: the
 volcano's own eruptions, the eruptions of its neighbours and the earthquakes near it. The last
 two factors are the regional level and the core. In the forecast the brackets with $s$ and $w$ remain, and
 the other factors equal one.
@@ -155,7 +155,7 @@ Equation~\eqref{eq:eruptions}, the best estimate of its rate is
 A volcano with many eruptions is judged by its own record. A volcano with none gets a small rate, not zero.
 In the fit $n_v$ is never fixed at one value: the likelihood is averaged over all its values.
 
-This choice corrected an error. The first version compared only the timing of the eruptions of each
+This choice corrected an error. An early form of the model compared only the timing of the eruptions of each
 volcano, given their number. The number depends on the memory itself, and in simulations the memory came
 out too weak.
 
@@ -163,7 +163,7 @@ out too weak.
 
 A volcano that has just erupted is more likely to erupt again. The term $O_v$ carries this. Each past
 eruption of $v$ that ended a time $\Delta$ ago adds $e^{-\Delta/\tau}$, with $\tau$ one
-year. The sum is capped at one. The strength is $s$: just after an eruption ends, the rate is $1+s$ times the usual.
+year. The sum is capped at one. The strength is $s$: at the cap the rate is $1+s$ times the usual, about seven times. After the quiet days it is almost six times the usual. Against the average rate of the volcano it is about twice.
 
 The term $W_v$ carries the neighbours. Each eruption at another volcano, at distance $r$ and started a
 time $\Delta$ ago, adds $e^{-r/100\,\mathrm{km}}\,e^{-\Delta/\tau}$. It too is capped at one.
@@ -172,27 +172,27 @@ time $\Delta$ ago, adds $e^{-r/100\,\mathrm{km}}\,e^{-\Delta/\tau}$. It too is c
 \centering
 \includegraphics[width=\linewidth]{figs/fig-volcano-rate.pdf}
 \caption{\textbf{The rate of one volcano.} Ulawun, Papua New Guinea: the rate at which a new eruption starts,
-relative to its usual rate, from its own memory and its neighbours. Shaded, eruptions under way,
-during which no new one can start. The flat stretches are the cap: several recent eruptions do not add
-up to more than one. The small steps up are eruptions of neighbours.}
+relative to its usual rate, from its own memory and its neighbours. Red bands, eruptions under way. Grey bands, the
+90 quiet days that follow. In both no new eruption can start. The flat
+stretches are the cap on the memory. The small steps up are eruptions of neighbours.}
 \label{fig:volcano-rate}
 \end{figure}
 
-Figure~\ref{fig:volcano-rate} shows both terms for one volcano. The rate jumps when an eruption ends and falls back over the
-following years, unless another eruption comes first.
+Figure~\ref{fig:volcano-rate} shows both terms for one volcano. The rate is high when the quiet days are over and falls back
+over the following years, unless another eruption comes first.
 
-\paragraph{A known defect.} The model puts the highest rate in the first weeks after an eruption ends. The
-catalogue does not. When a volcano restarts within about three months, the catalogue files it as the
-same eruption. The shape of $O_v$ is therefore wrong for the first three months. The effect on a forecast
-of a year is small, because most of the year lies beyond them. A forecast of a month would
-need the correction.
+\paragraph{The quiet days.} When a volcano restarts within about three months, the catalogue files it as the
+same eruption. The list therefore has almost no start in the first 90 days after an end. A memory
+without quiet days puts its highest rate in just those days. The 90 days are a rule of the catalogue, not a
+property of volcanoes. They are fixed, not fitted. The memory fades from the end of the eruption, so the quiet days
+use up part of it.
 
 \subsection*{Why a product}\index{product form}
 
-The first version of Equation~\eqref{eq:eruptions} was a sum: usual rate, plus memory, plus links. It broke. A
+Equation~\eqref{eq:eruptions} was at first a sum: usual rate, plus memory, plus links. It broke. A
 link may be negative, for events that calm a volcano. In a sum, two negative links can push
-the rate below zero, and the fit then returns nonsense. In a product with terms between zero and one the rate stays
-positive for every strength above $-1$. The change was made on simulated data, before any
+the rate below zero, and the fit then returns nonsense. In a product, with terms between zero and one, the rate stays
+positive for every strength above $-1$. The term $E$ of the link to earthquakes is not capped, and there the strength is limited in the fit instead. The change was made on simulated data, before any
 result on the real record.
 
 The product also says something about the Earth. A large earthquake multiplies the rate of a volcano that
@@ -246,8 +246,8 @@ B from A.}
 \label{fig:regional}
 \end{figure}
 
-This is not a remote danger. In simulated Earths with a slow shared change and no link, the first version of the model
-found a link in up to half of them. The second version has a level $Z_r(t)$ for each region $r$ of 7.5 degrees:
+This is not a remote danger. In simulated Earths with a slow shared change and no link, a model without a regional level
+found a link in about half of them. The model therefore has a level $Z_r(t)$ for each region $r$ of 7.5 degrees:
 \begin{equation}
 \langle Z_r(t)\rangle=0,\qquad
 \langle Z_r(t)\,Z_r(t')\rangle=\sigma_Z^2\,e^{-|t-t'|/\tau_Z}.
@@ -258,18 +258,19 @@ $e^{Z_r}$ and the rate of usual earthquakes as $e^{\ell Z_r}$. With $\ell=1$ the
 $\ell=0$ they share nothing.
 
 The level is never observed. The fit averages over all its possible paths, in steps of half a year. With the level in
-the model, most of the false links go away (Chapter~\ref{ch:fit}).
+the model, most of the false links go away. More of them stay when the true regions differ from those of the fit (Chapter~\ref{ch:fit}).
 
 \section{The core}\label{sec:model-core}\index{core}
 
-The core acts on the whole Earth at once. The first version described it by one number, the same for every place, which
-rose and fell with time. The present version is geometric. The core is a point that moves away from the centre of the
-Earth, and it presses more on the side it moves to (Figure~\ref{fig:core}).
+The core acts on the whole Earth at once. It was first described by one number, the same for every place, which
+rose and fell with time. That was replaced by a geometric form. The moving body is the inner core, described as a point. It moves away from the centre of the
+Earth and presses more on the side it moves to (Figure~\ref{fig:core}). No mechanism from pressure to rate is assumed. The two
+strengths, $g$ for earthquakes and $h$ for eruptions, are free in size and sign.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig-core.pdf}
-\caption{\textbf{A shift of the core.} (A) The core moves by $\shift$ from the centre of the Earth. The drawing is not to scale: a
+\caption{\textbf{A shift of the core.} (A) The inner core moves by $\shift$ from the centre of the Earth. The drawing is not to scale: a
 real shift would be far too small to see. (B) The pressure term $P$ for a shift of unit size. It is
 highest where the core comes nearest, zero 90 degrees away and lowest on the far side. The direction is the one used
 in the experimental forecast of Chapter~\ref{ch:2027}. Triangles, volcanoes with an eruption since 1977.}
@@ -290,7 +291,7 @@ Each of the three components of $\shift$ follows its own random path, with unit 
 \end{equation}
 with $B_j$ independent Brownian motions. The rates of earthquakes and eruptions are multiplied by $e^{gP}$ and $e^{hP}$. Because the shift has unit size,
 $g$ and $h$ are the usual relative change of a rate. Either can have either sign. In the fit the factor $e^{gP}$ acts on
-the usual earthquakes. The experimental forecast applies it to the aftershocks as well. With the fitted $g$ the
+the usual earthquakes. The fit uses yearly counts by area and keeps the first power of $gP$ and $hP$, which are small. The experimental forecast applies the factor to the aftershocks as well. With the fitted $g$ the
 difference is negligible.
 
 One pattern on the globe thus has to explain changes at hundreds of places. This makes the term easy to
@@ -327,16 +328,15 @@ The chance depends on five properties of the earthquake:
 \item Vertical part $V$ of the movement, $|M_{rr}|/M_0$ in the moment tensor. A thrust lifts the water. A
 strike-slip earthquake moves sideways.
 \item Water depth $H$, the mean within about 40~km, with land as zero.
-\item Distance $y$ to the sea, the nearest water deeper than 25~m. An inland earthquake makes no wave.
+\item Distance $y$ to the sea, the nearest water deeper than 50~m, less 15~km for the size of the grid cells and never below zero. An inland earthquake makes no wave.
 \end{itemize}
 
-The distance to the sea was not in the first version. That version gave inland earthquakes the chance of coastal
+The distance to the sea was not in the formula at first. Without it the formula gave inland earthquakes the chance of coastal
 ones, and the error was visible at once.
 
-\paragraph{An error in the issued version.} The relief grid stores depths in half metres, and the code
-read them as metres. The forecast issued for 2027 therefore used water depths $H$ twice the true ones, both in the fit
-and in the forecast, and its limit for the sea, written as 50~m, is 25~m. The measured effect is small
-(Chapter~\ref{ch:fit}).
+The coefficient $b_4$ is negative. A tsunami is more likely to reach 1~m when the earthquake lies under shallow water, for the
+same magnitude, depth and movement. We have no tested explanation. Equation~\eqref{eq:full-tsunami} gives the same formula with the reference values used in
+the fit.
 
 \subsection*{From the chance to a rate}
 
@@ -349,13 +349,14 @@ earthquake rate is the tsunami rate.
 \subsection*{Eruptions that make tsunamis}
 
 There are too few of them for a formula. The model uses three classes: volcanoes under water, on a coast or
-island, and inland. Each class has one chance per eruption, its count of tsunamis over its count of eruptions.
+island, and inland. Each class has one chance per eruption, its count of tsunamis over its count of eruptions. Half a tsunami is added to
+the count, because no eruption under water in the list made a tsunami of 1~m, and that is not proof that none can.
 Tsunamis from landslides alone, or from weather, are not covered.
 
 \section{Eruptions under the sea}\label{sec:model-hidden}\index{eruptions!underwater}
 
-Most of the volcanism of the Earth is on the ocean ridges, and almost none of it is in the record. Since 1977 the record has 120 dated
-eruptions under water, from 36 volcanoes. Only 14 of the eruptions are on ridges and rifts.
+Most of the volcanism of the Earth is on the ocean ridges, and almost none of it is in the record. The fit has 118 dated
+eruptions under water since 1977, from 34 volcanoes. Only about 15 of them are on ridges and rifts.
 
 The hidden eruptions are the quiet ones. An underwater eruption that makes a notable tsunami is recorded. So a hidden eruption is one
 that made none. For the tsunami forecast the gap does little harm.
@@ -372,17 +373,19 @@ of the list, those under water included. It does not cover the hidden eruptions.
 \section{From rates to a year}\label{sec:model-year}\index{forecast!construction}
 
 The rates change with every event. A forecast issued on 31 December cannot know the events of the coming year. It
-averages over them, and it does so differently for the two kinds.
+averages over them, and it does so differently for the two kinds. The year is cut in two: January to June, and July to December. The second half is an
+outlook, to be replaced by a new forecast at the end of June.
 
 \emph{Earthquakes.} The aftershocks of all earthquakes known at the issue time are added up over the year, cell by cell. The
 aftershocks of earthquakes still to come are included only on average: $\mu$ is raised until the model, run in the same way over past
 years, gives the number that was seen. The map of the forecast is therefore right about the past and
 smooth about the future.
 
-\emph{Eruptions.} The computer plays out the year 2000 times, in steps of five days. It starts from the state at the issue time: which
-volcanoes are erupting, and which have stopped recently. In each run every volcano gets a usual rate drawn from its range, eruptions
+\emph{Eruptions.} The computer plays out the year 20\,000 times, in steps of five days. It starts from the state at the issue time: which
+volcanoes are erupting, and which have stopped recently. The catalogue marks the eruptions that continue, and the end date it gives for them is only the last report. In each run every volcano with a record gets a usual rate drawn from its range, eruptions
 start by chance, last as long as eruptions of that volcano last, and leave their memory behind. The mean of the runs is the expected number. The share of
-runs with an eruption is the chance. The neighbour term counts only eruptions before the year began.
+runs with an eruption is the chance. The neighbour term counts only eruptions before the year began. A volcano
+without a dated eruption is not played out: its number is the mean of Equation~\eqref{eq:gamma} times the length of the period.
 
 \emph{Tsunamis.} The rate follows from the other two.
 
@@ -390,8 +393,10 @@ runs with an eruption is the chance. The neighbour term counts only eruptions be
 
 The expected number is not the number that will come. If events were independent, the spread of the yearly number would be the square
 root of its mean. The spread of earthquakes is larger, because of the aftershocks of earthquakes that nobody could foresee. The ranges use a
-negative binomial distribution. Its mean is the forecast. The ratio of its variance to its mean is the one seen when
-the model forecast the past years, one year ahead. For earthquakes of $\Mw\geq5.77$ the ratio is close to four.
+negative binomial distribution. Its mean is the forecast. For earthquakes the ratio of its variance to its mean is the one
+seen when the model forecast the past years. For $\Mw\geq5.77$ it is close to four for a year and $3.5$ for a half-year. For
+tsunamis it is the ratio of the yearly counts since 1977. Eruptions scatter no more than independent events do,
+and a floor of $1.05$ is used.
 
 \section{What was dropped}\label{sec:model-dropped}
 
@@ -409,55 +414,6 @@ link, except through the core.
 
 \emph{One number for the core.} It was replaced by the shift.
 
-\section{All the parameters}\label{sec:model-parameters}\index{parameters}
-
-Table~\ref{tab:parameters} lists every parameter, its value and its place in the forecast. Some were fitted. Others were
-fixed beforehand, and these are the soft spots of the model: the one-year memory and the 100~km between neighbours are choices, not
-measurements.
-
-{\footnotesize
-\begin{longtable}{@{}p{0.13\linewidth}p{0.41\linewidth}p{0.38\linewidth}@{}}
-\caption{\textbf{Parameters of the model.} Values are those of the forecast for 2027, where the parameter is in it.}\label{tab:parameters}\\
-\toprule
-Symbol & Meaning & Value and origin \\
-\midrule
-\endfirsthead
-\toprule
-Symbol & Meaning & Value and origin \\
-\midrule
-\endhead
-\multicolumn{3}{@{}l}{\emph{In the forecast}}\\[2pt]
-$u(x)$ & map of usual earthquakes & GEAR1, data to 2013 \\
-$\mu$ & usual earthquakes per day & set to match 1995--2013 \\
-$K$ & aftershocks, number & $0.0022$, fitted \\
-$a$ & aftershocks, growth with magnitude & $0.61$, fitted \\
-$c$ & aftershocks, delay & $0.0044$ days, fitted \\
-$p$ & aftershocks, decay in time & $0.93$, fitted \\
-$d_0$, $\gamma$ & aftershocks, reach & $37$ km, $0.31$, fitted \\
-$\nu$ & aftershocks, decay with distance & $3.7$, fitted \\
-$\alpha$, $\beta$ & usual rates of the volcanoes, their distribution & $0.115$, $1870$ days, fitted \\
-$s$ & own memory & $2.6$, fitted without the regional level; $2.3$ with it \\
-$w$ & neighbours & $0.33$, fitted without the regional level; $0.16$ with it \\
-$\tau$ & duration of memory and neighbours & 1 year, fixed \\
-100 km & reach of the neighbours & fixed \\
-$b_0,\dots,b_5$ & chance of a tsunami & $-2.7$, $4.1$, $-0.85$ per 10 km, $2.1$, $-0.84$, $-2.6$, fitted with doubled $H$ \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Tested and left out}}\\[2pt]
-$k$; $\rho$, $\tau_k$ & link from earthquakes to eruptions & not significant; four versions \\
-$q$; $R$, $\tau_q$ & link from eruptions to earthquakes & not significant; four versions \\
-$\sigma_Z$, $\tau_Z$ & regional level & $0.24$, 15 years (the longest allowed); no reliable gain \\
-$\ell$ & share of it that acts on earthquakes & $0.01$, not different from zero \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{In the experimental version only}}\\[2pt]
-$g$, $h$ & strength of the core, earthquakes and eruptions & $0.004$, $-0.145$; not significant \\
-$\tau_C$ & memory time of the shift & 20 years (the longest allowed) \\
-$\shift$ in 2027 & shift of the core & from the fit to 1977--2025, faded to 2027 \\
-\bottomrule
-\end{longtable}}
-
-In Equation~\eqref{eq:tsunami} the depth $z$ is counted in units of 10~km from 20~km, and the logarithm of the water depth from 2. This
-sets $b_0$ and changes nothing else.
-
 \section{What the model does not say}\label{sec:model-limits}\index{limits of the model}
 
 The model gives rates. It does not say when, and it does not say that an event will come. Four limits follow from its form.
@@ -469,3 +425,119 @@ around the epicentre.
 \item The record is 49 years long. A change slower than about 20 years cannot be seen in it.
 \item The mechanics are missing. The model has no stress, no magma and no friction. It states which events change the rate of which others, and by how much. An explanation has to start from there.
 \end{itemize}
+
+\section{The full model}\label{sec:model-full}\label{sec:model-parameters}\index{model!all equations}\index{parameters}
+
+This section collects the equations. The sections above explain them. A star on a square bracket, as in
+$[\,1+qE\,]^{*}$, marks a factor that was tested and equals one in the forecast. A dagger, as in $[\,e^{gP}\,]^{\dagger}$, marks a factor that
+enters only the version with the core.
+
+\subsection*{Earthquakes}
+Usual rate, times the links, plus aftershocks:
+\begin{align}
+\lambda(x,t)&=\mu\,u(x)\,\bigl[(1+qE)\,e^{\ell Z_r}\bigr]^{*}\bigl[e^{gP}\bigr]^{\dagger}+A(x,t),
+\label{eq:full-quakes}\\
+A(x,t)&=\sum_{t_i<t}\frac{K\,10^{a(m_i-5)}}{(t-t_i+c)^{p}}\;f_{m_i}(r_i),\\
+f_m(r)&=\frac{\nu-1}{\pi D_m}\,\frac{(1+r^2/D_m)^{-\nu}}{1-(1+R_m^2/D_m)^{1-\nu}}\quad(r\le R_m),\\
+D_m&=d_0^2\,10^{\gamma(m-5)},\\
+R_m&=\min\bigl(300\cdot10^{(m-5)/2},\,4000\bigr)\ \mathrm{km},\\
+\lambda_{\Mw\geq7}(x,t)&=c_7\,G(x)\,\lambda(x,t).
+\end{align}
+$G(x)$ is the local share of $\Mw\geq7$ in GEAR1. In the forecast with the core, $e^{gP}$ multiplies the aftershocks $A$ as well.
+
+\subsection*{Eruptions}
+Usual rate of the volcano, times memory and neighbours, times the links:
+\begin{align}
+\Lambda_v(t)&=F_v\,n_v\,(1+sO_v)(1+wW_v)\,\bigl[(1+kQ_v)\,e^{Z_r}\bigr]^{*}\bigl[e^{hP}\bigr]^{\dagger},
+\label{eq:full-eruptions}\\
+n_v&\sim\mathrm{Gamma}(\alpha,\beta),\\
+O_v(t)&=\min\Bigl\{1,\sum_{\text{ends }t_j<t\text{ at }v}e^{-(t-t_j)/\tau}\Bigr\},\\
+W_v(t)&=\min\Bigl\{1,\sum_{\text{starts }t_j<t\text{ at }v'\neq v}e^{-r_{vv'}/R_w}\,e^{-(t-t_j)/\tau}\Bigr\}.
+\end{align}
+$F_v$ is zero during an eruption of $v$ and for $T_q$ after it, and one otherwise.
+
+\subsection*{Links between the two}
+Earthquakes acting on a volcano, and eruptions acting on a place:
+\begin{align}
+Q_v(t)&=\min\Bigl\{1,\sum_{t_i<t}e^{-r_i/\rho L(m_i)}\,e^{-(t-t_i)/\tau_k}\Bigr\},\\
+L(m)&=10^{\,0.59m-2.44}\ \mathrm{km},\\
+E(x,t)&=\sum_{t_j<t}e^{-r_j/R}\,e^{-(t-t_j)/\tau_q}.
+\end{align}
+
+\subsection*{Regional level and core}
+Slow changes shared by a region, and by the whole Earth:
+\begin{align}
+\langle Z_r(t)\,Z_r(t')\rangle&=\sigma_Z^2\,e^{-|t-t'|/\tau_Z},\qquad\langle Z_r\rangle=0,\\
+P(x,t)&=\shift(t)\cdot\dir(x),\qquad
+\langle d_i(t)\,d_j(t')\rangle=\delta_{ij}\,e^{-|t-t'|/\tau_C}.
+\end{align}
+
+\subsection*{Tsunamis}
+The chance for one earthquake, and the rate from both kinds of event:
+\begin{align}
+\ln\frac{\pi_T}{1-\pi_T}&=b_0+b_1(\Mw-7)+b_2\Bigl(\frac{z}{10\,\mathrm{km}}-2\Bigr)+b_3V\notag\\
+&\quad+b_4\Bigl[\ln\Bigl(1+\frac{H}{100\,\mathrm m}\Bigr)-2\Bigr]+b_5\ln\Bigl(1+\frac{y}{30\,\mathrm{km}}\Bigr),
+\label{eq:full-tsunami}\\
+\lambda_T(x,t)&=\lambda(x,t)\,\bar\pi_T(x)+\sum_v\Lambda_v(t)\,\epsilon_v\,\delta(x-x_v).
+\end{align}
+$\bar\pi_T(x)$ is the mean of $\pi_T$ over magnitude and over the five nearest past earthquakes.
+$\epsilon_v$ is the chance for an eruption, one value for each class of volcano.
+
+\subsection*{A year or half a year}
+The expected number in an area or on the whole Earth, and the spread around it:
+\begin{align}
+\mathcal N&=\Bigl\langle\int_{\text{period}}\!\dd t\int_{\text{area}}\!\dd x\;\text{rate}\Bigr\rangle,\qquad
+\mathrm{Var}=\varphi\,\mathcal N,\\
+\Prob(\text{none})&=\varphi^{-\mathcal N/(\varphi-1)}\ \text{(Earth)},\qquad
+\Prob(\text{none})=e^{-\mathcal N}\ \text{(region)}.
+\label{eq:full-year}
+\end{align}
+The average is over the events still to come. The distribution on the whole Earth is negative binomial. The regions use the simpler
+form for independent events, because their own scatter was not measured. Clustered events would give slightly lower chances.
+
+\subsection*{Symbols and values}
+Table~\ref{tab:parameters} lists every parameter, its value and its place in the forecast. Some were fitted. Others were
+fixed beforehand, and these are the soft spots of the model: the one-year memory and the 100~km between neighbours are
+choices, not measurements.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.13\linewidth}p{0.36\linewidth}p{0.43\linewidth}@{}}
+\caption{\textbf{Parameters of the model.} Values used for the 2027 forecast. The core values come
+from their own fit.}\label{tab:parameters}\\
+\toprule
+Symbol & Meaning & Value and origin \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Value and origin \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\emph{Used in the 2027 forecast}}\\*[2pt]
+$u(x)$ & map of usual earthquakes & GEAR1, data to 2013 \\
+$\mu$ & usual earthquakes & $142$ a year, set to match 1995--2013 \\
+$K$, $a$ & aftershocks, number and growth with magnitude & $0.0022$, $0.61$, fitted \\
+$c$, $p$ & aftershocks, delay and decay in time & $0.0044$ days, $0.93$, fitted \\
+$d_0$, $\gamma$, $\nu$ & aftershocks, reach and decay with distance & $37$ km, $0.31$, $3.7$, fitted. All seven were fitted with a map of the past, not with GEAR1 \\
+$c_7$ & correction of the share of $\Mw\geq7$ & $0.903$, set on 1977--2013 \\
+$\alpha$, $\beta$ & usual rates of the volcanoes & $0.125$, $2320$ days, fitted \\
+$s$ & own memory & $6.1$, fitted ($5.7$ with the regional level) \\
+$w$ & neighbours & $0.32$, fitted ($0.16$ with the regional level) \\
+$\tau$, $R_w$ & duration of both; reach of the neighbours & 1 year, 100 km, fixed \\
+$T_q$ & quiet days after an eruption & 90 days, rule of the catalogue \\
+$b_0$, $b_1$, $b_2$ & tsunami: constant, magnitude, depth & $-3.15$, $4.12$, $-0.86$, fitted \\
+$b_3$, $b_4$, $b_5$ & tsunami: vertical part, water, distance to the sea & $2.07$, $-0.93$, $-2.25$, fitted \\
+$\epsilon_v$ & tsunami for an eruption & under water $0.004$, coast or island $0.013$, inland $0.006$, counted \\
+$\varphi$ & spread of the number, year (half-year) & $4.0$ ($3.5$) for $\Mw\geq5.77$, $1.4$ ($1.3$) for $\Mw\geq7$, $1.7$ for tsunamis, $1.05$ for eruptions, a floor \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Tested, not found, left out}}\\*[2pt]
+$k$; $\rho$, $\tau_k$ & link from earthquakes to eruptions & not significant in four versions: $\rho=1$ with 30, 365 and 1825 days, $\rho=3$ with 365 \\
+$q$; $R$, $\tau_q$ & link from eruptions to earthquakes & not significant in four versions: 30 and 100 km, 30 and 365 days \\
+$\sigma_Z$, $\tau_Z$ & regional level & $0.24$, 15 years (the longest allowed); no reliable gain \\
+$\ell$ & share of it that acts on earthquakes & $-0.01$, not different from zero \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Only in the separate version with the core}}\\*[2pt]
+$g$, $h$ & strength on earthquakes and eruptions & $0.004$, $-0.145$; not significant \\
+$\tau_C$ & memory time of the shift & 20 years (the longest allowed) \\
+$\shift$ in 2027 & shift of the core & $(-0.19,-0.39,-0.26)$, from the fit to 1977--2025, faded to 2027 \\
+\bottomrule
+\end{longtable}}

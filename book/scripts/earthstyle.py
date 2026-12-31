@@ -4,7 +4,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, LogNorm
 from bookstyle import *
 bigger()
-ROOT = pathlib.Path(__file__).resolve().parents[2]; DATA = ROOT / "book/data"; RES = ROOT / "results"; YEAR = ROOT / "forecasts/year-2027"
+ROOT = pathlib.Path(__file__).resolve().parents[2]; DATA = ROOT / "book/data"; RES = ROOT / "results"; YEAR = ROOT / "forecasts/2027-01-01"
 QUAKE, ERUPT, TSUN, CORE = "#6b3fa0", "#e4572e", "#1f77c9", "#1b8a5a"          # one colour per kind, everywhere
 LAND, SEA = "#e9e6df", "#ffffff"
 ramp = lambda c, dark: LinearSegmentedColormap.from_list("r", ["#ffffff", c, dark])

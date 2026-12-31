@@ -7,11 +7,11 @@ def prep():
     """Rates that need the model code: the Kamchatka earthquake of July 2025, and one volcano through time."""
     import etas, forecast as F, regionfit as RF, jointsim as J
     T = F.P.TRIG; m = np.where((T[:, 4] >= 8.5) & (T[:, 0] > etas.day(2025)))[0][0]; print("mainshock", T[m]); t = T[m, 0]; mu = F.mu(30); a = F.make(T[:m], t - .01, 30, mu)[0]; b = F.make(T[:m + 1], t + .01, 30, mu)[0]; print("expected Mw>=5.77 in 30 days before/after", a.sum(), b.sum())
-    Et, Ev, Ed, Ve, before, vl, sea = RF.eruptions(); vx = J.pts(vl); import csv; names = [r["Volcano_Name"] for r in csv.DictReader(open(etas.RAW / "volcano/volcanoes.csv", encoding="utf-8-sig", newline=""))]; v = names.index("Ulawun"); s, w = 2.635, .327; o = np.zeros(J.T); x = np.zeros(J.T); D = J.km(vx[v:v + 1], vx)[0]; free = np.ones(J.T, bool)
+    Et, Ev, Ed, Ve, before, vl, sea = RF.eruptions(); vx = J.pts(vl); import csv; names = [r["Volcano_Name"] for r in csv.DictReader(open(etas.RAW / "volcano/volcanoes.csv", encoding="utf-8-sig", newline=""))]; v = names.index("Ulawun"); e_ = json.loads((YEAR / "summary.json").read_text())["eruption_parameters"]; s, w = e_["own_memory"], e_["neighbours"]; quiet = RF.QUIET; o = np.zeros(J.T); x = np.zeros(J.T); D = J.km(vx[v:v + 1], vx)[0]; free = np.ones(J.T, bool)
     for e, u, d in zip(Et, Ev, Ed):
-        if u == v: free[e + 1:min(e + d, J.T) + 1] = False; k = np.arange(e + d + 1, J.T); o[k] += np.exp(-(k - e - d) / J.TS)
+        if u == v: free[e + 1:min(e + d + quiet, J.T) + 1] = False; k = np.arange(e + d + 1, J.T); o[k] += np.exp(-(k - e - d) / J.TS)
         elif D[u] < 1000: k = np.arange(e + 1, J.T); x[k] += math.exp(-D[u] / J.RW) * np.exp(-(k - e) / J.TW)
-    r = (1 + s * np.minimum(o, 1)) * (1 + w * np.minimum(x, 1)); print("volcanoes", len(vl), "starts there", (Ev == v).sum(), "regions", RF.build("all", 1)["nr"]); np.savez_compressed(DATA / "model.npz", before=a.reshape(360, 720), after=b.reshape(360, 720), rate=r, free=free, starts=Et[Ev == v], ends=(Et + Ed)[Ev == v], epi=T[m, 1:3])
+    r = (1 + s * np.minimum(o, 1)) * (1 + w * np.minimum(x, 1)); print("volcanoes", len(vl), "starts there", (Ev == v).sum(), "regions", RF.build("all", 1)["nr"]); np.savez_compressed(DATA / "model.npz", before=a.reshape(360, 720), after=b.reshape(360, 720), rate=r, free=free, starts=Et[Ev == v], ends=(Et + Ed)[Ev == v], epi=T[m, 1:3], quiet=quiet); print("rate relative to usual, highest", r[free].max())
 def box(ax, x, y, w, h, title, text="", c="#444444", fill="#ffffff", ls="-"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=.12", fc=fill, ec=c, lw=1.1, ls=ls, zorder=3)); n = text.count("\n") + 1 if text else 0
     ax.text(x + w / 2, y + h / 2 + (.17 * n if text else 0), title, ha="center", va="center", fontsize=9, fontweight="bold", color=c, zorder=4)
@@ -50,8 +50,8 @@ def fade():
 def volcano():
     z = np.load(DATA / "model.npz"); fig, ax = grid(1, 1, h=2.2); y0 = 2005; i0 = int((y0 - 1977) * 365.25); t = 1977 + np.arange(len(z["rate"])) / 365.25; r = np.where(z["free"], z["rate"], np.nan); ax.plot(t[i0:], r[i0:], color=ERUPT, lw=1.6)
     for s, e in zip(z["starts"], z["ends"]):
-        if 1977 + e / 365.25 > y0: ax.axvspan(max(1977 + s / 365.25, y0), min(max(1977 + e / 365.25, 1977 + s / 365.25 + .03), 2026), color=ERUPT, alpha=.28, lw=0)
-    ax.axhline(1, color=MUTED, lw=.8, ls=":"); ax.set_xlim(y0, 2026); ax.set_ylim(.8, 5); ax.set_xticks(range(2005, 2027, 3)); ax.set_ylabel("Rate of a new eruption,\ntimes the usual"); ax.set_xlabel("Year"); ax.no_fit = True; fig.savefig(f"{FIGS}/fig-volcano-rate.pdf"); plt.close(fig)
+        if 1977 + e / 365.25 > y0: ax.axvspan(max(1977 + s / 365.25, y0), min(max(1977 + e / 365.25, 1977 + s / 365.25 + .03), 2026), color=ERUPT, alpha=.28, lw=0); ax.axvspan(max(1977 + e / 365.25, y0), min(1977 + (e + z["quiet"]) / 365.25, 2026), color=MUTED, alpha=.22, lw=0)
+    ax.axhline(1, color=MUTED, lw=.8, ls=":"); ax.set_xlim(y0, 2026); ax.set_ylim(.6, 1.06 * np.nanmax(r[i0:])); ax.set_xticks(range(2005, 2027, 3)); ax.set_ylabel("Rate of a new eruption,\ntimes the usual"); ax.set_xlabel("Year"); ax.no_fit = True; fig.savefig(f"{FIGS}/fig-volcano-rate.pdf"); plt.close(fig)
 def regional():
     rng = np.random.default_rng(5); fig, axs = grid(2, 1, h=3.5, sharex=True); t = np.linspace(0, 49, 981)
     Z = 1 + 2.2 * np.exp(-((t - 31) / 6) ** 2); q = t[rng.random(len(t)) < .012 * Z]; e = t[rng.random(len(t)) < .02 * Z]; q2 = np.array([6., 17., 29, 41]); r = 1 + 2.2 * sum(np.where(t >= x, np.exp(-(t - x) / 2.2), 0) for x in q2); e2 = t[rng.random(len(t)) < .02 * r]

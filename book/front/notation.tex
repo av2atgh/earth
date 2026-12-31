@@ -1,6 +1,6 @@
 \chapter{Notation}
 
-{\footnotesize\renewcommand{\arraystretch}{0.94}
+{\footnotesize\renewcommand{\arraystretch}{0.90}
 \begin{longtable}{@{}p{0.15\linewidth}p{0.81\linewidth}@{}}
 \toprule
 Symbol & Quantity \\
@@ -8,20 +8,21 @@ Symbol & Quantity \\
 \endhead
 $x$, $t$ & place on the surface of the Earth; time in days \\
 $\Mw$ & moment magnitude \\
-$v$, $r$ & a volcano; a region, $7.5$ degrees wide \\
+$v$, $r$ & a volcano; a region, $7.5$ degrees wide (in the spatial terms $r$ is a distance) \\
 $\lambda(x,t)$ & rate of earthquakes, per day and unit area \\
 $\Lambda_v(t)$ & rate of eruption starts at volcano $v$, per day \\
 $\mu$, $u(x)$ & usual number of earthquakes per day that are not aftershocks; their map, which sums to one \\
 $A(x,t)$ & rate of aftershocks of all earthquakes before $t$ \\
 $K$, $a$, $c$, $p$ & aftershocks: number, growth with magnitude, delay, decay in time \\
-$D_m$, $\nu$ & aftershocks: area reached by an earthquake of magnitude $m$; decay with distance \\
+$D_m$, $\nu$, $R_m$ & aftershocks: area reached at magnitude $m$; decay with distance; largest distance \\
 $d_0$, $\gamma$ & aftershocks: reach at magnitude $5$; its growth with magnitude \\
 $L(\Mw)$ & rupture length, $49$~km at magnitude $7$ \\
-$n_v$ & usual rate of eruption starts at volcano $v$ \\
+$n_v$; $N$, $B$ & usual rate of $v$, without recent events; its eruption starts; its free time \\
 $\alpha$, $\beta$ & shape and rate of the distribution of $n_v$ among volcanoes \\
 $O_v$, $s$ & recent eruptions of $v$ itself; their strength (own memory) \\
 $W_v$, $w$ & recent eruptions of the volcanoes nearby; their strength (neighbours) \\
-$\tau$ & duration of memory and neighbours, one year \\
+$\tau$, $R_w$ & duration of memory and neighbours; reach of the neighbours \\
+$F_v$, $T_q$ & one when $v$ can start an eruption, zero if not; quiet days after an eruption, $90$ \\
 $Q_v$, $k$ & recent earthquakes near $v$; strength of the link from earthquakes to eruptions \\
 $E(x,t)$, $q$ & recent eruptions near $x$; strength of the link from eruptions to earthquakes \\
 $\rho$, $\tau_k$; $R$, $\tau_q$ & reach and duration of the links $k$ and $q$ \\
@@ -30,9 +31,13 @@ $\sigma_Z$, $\tau_Z$ & size and memory time of $Z_r$ \\
 $\shift(t)$, $\tau_C$ & shift of the core, in units of its usual size; its memory time \\
 $\dir(x)$, $P(x,t)$ & direction from the centre to place $x$; pressure term, $\shift\cdot\dir$ \\
 $g$, $h$ & strength of the core on earthquakes and on eruptions \\
-$\pi_T$ & chance that an earthquake makes a tsunami of $1$~m or more \\
-$b_0,\dots,b_5$ & its coefficients \\
-$z$, $V$, $H$, $y$ & depth of the earthquake; vertical part of its movement; water depth; distance to the sea \\
+$\pi_T$, $\bar\pi_T$ & chance of a tsunami of $1$~m or more from an earthquake; its mean at a place \\
+$b_0,\dots,b_5$ & coefficients of $\pi_T$ \\
+$\lambda_T(x,t)$ & rate of tsunamis \\
+$G(x)$, $c_7$ & share of $\Mw\geq7$ in GEAR1; its correction factor \\
+$\epsilon_v$ & chance that an eruption of $v$ makes a tsunami of $1$~m or more \\
+$\mathcal N$, $\varphi$ & expected number in a period; ratio of variance to mean \\
+$z$, $V$, $H$, $y$ & depth and vertical part of the earthquake; water depth; distance to the sea \\
 $\sigma$ & share of ridge eruptions that come with a swarm of earthquakes \\
 \bottomrule
 \end{longtable}}

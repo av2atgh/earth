@@ -83,3 +83,17 @@
 - Full-year 2027 forecast issued on 2026-12-31 in two versions, without and with the
   shifting core (`FORECASTS.md`). Observation: they differ by at most 7% in eruption rates,
   so 2027 alone cannot tell them apart.
+- Two errors found and corrected the same day (`MODEL.md`, second version): water depths doubled,
+  and volcano memory highest in the three months in which the catalogue lists no restart.
+  Observation: with 90 quiet days the own memory rises from 2.6 to 6.1, and the year-ahead gain
+  from 0.03 to 0.18 per eruption. Part of it is the rule of the catalogue. Left over: too few starts
+  expected 2 to 5 years after an end.
+- Observation: links k and q tested again, p = 0.10 and 0.11, not accepted. The chance level comes
+  from synthetic Earths without the quiet days.
+- Chances of single volcanoes hold on 2014-2025 (`results/volcano_calibration.json`).
+- The first 2027 forecast was withdrawn before the year began and replaced by a second.
+- Review of code and book by four independent readers. Observation: the second forecast took twelve
+  eruptions under way as ended (Etna 92% instead of 33%). Withdrawn too. The forecast is `forecasts/2027-01-01/`.
+- Half-year schedule proposed by A. Vazquez: issue by 1 January and 1 July, evaluation of January-June 2027
+  with the update at the end of June. Observation: on 2014-2025 a July update helps eruptions (+0.22 each,
+  11 of 12 years) and hardly helps earthquakes (+0.02 bits).

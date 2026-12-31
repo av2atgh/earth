@@ -62,6 +62,12 @@
 \usepackage[hidelinks,pdftitle={Earthquakes, Eruptions and Tsunamis: One Model of the Earth and a Forecast for 2027},pdfauthor={Alexei Vazquez}]{hyperref}
 \usepackage[numbered]{bookmark}
 \input{macros}
+% levels of chance in the table of events of Chapter 6: colour behind the chance
+\definecolor{lvhigh}{HTML}{C62828}\definecolor{lvmedium}{HTML}{FFB300}\definecolor{lvlow}{HTML}{FFF3B0}
+\newcommand{\levelbox}[3]{{\setlength{\fboxsep}{1.5pt}\colorbox{#1}{\makebox[2.8em]{\strut\footnotesize\textcolor{#2}{#3}}}}}
+\newcommand{\levelhigh}[1]{\levelbox{lvhigh}{white}{#1}}
+\newcommand{\levelmedium}[1]{\levelbox{lvmedium}{black}{#1}}
+\newcommand{\levellow}[1]{\levelbox{lvlow}{black}{#1}}
 \emergencystretch=3em
 
 \begin{document}

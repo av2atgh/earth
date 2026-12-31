@@ -35,5 +35,11 @@ earthquakes, volcanic eruptions and tsunamis, and forecasts them worldwide.
 
 ## Status
 
-2026-12-30: prior-art search and stage 0 (data) done;
-GEAR1 and a global ETAS scored. Next: stage 2, the links.
+2026-12-31: one model of earthquakes, eruptions and tsunamis fitted and tested on past
+years. The core and the direct links between earthquakes and eruptions are not supported by
+the data. The 2027 forecast is `forecasts/2027-01-01/` (January-June, July-December as an outlook,
+and the year); schedule, rules and scores are in `FORECASTS.md`. `book/` is the technical report.
+
+Next: the test with smaller earthquakes near volcanoes on real eruptions; a script that
+scores a half-year; at the end of June 2027, the evaluation of January-June and the forecast from
+1 July; the web tool.

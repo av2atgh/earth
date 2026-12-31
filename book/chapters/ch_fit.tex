@@ -7,7 +7,7 @@ data. Most did not pass. This chapter reports the tests, those that failed inclu
 Three terms are in the forecast: the map of earthquakes, their aftershocks, and the memory of each
 volcano. Tsunamis follow from the first two and from the eruptions. The links between earthquakes and eruptions, the slow regional level
 and the shift of the core are not supported by the record of the last 49 years. For the
-core, the chapter gives the largest effect that could still be there.
+core, the chapter gives the largest effect that could still be there if it is equal on both kinds of event.
 
 \section{The data}\label{sec:fit-data}\index{data!catalogues}
 
@@ -26,17 +26,21 @@ Survey~\citep{comcat}. Eruptions come from the Smithsonian Institution~\citep{gv
 NCEI database~\citep{ncei}. All were downloaded on 30 December 2026 and then frozen.
 
 Figure~\ref{fig:yearly} shows the events the model must explain. Earthquakes vary from year to year far
-more than independent events would. Eruptions vary less. Large tsunamis are rare, and many years have
+more than independent events would. Eruptions vary about as independent events would. Large tsunamis are rare, and many years have
 only one.
 
 A catalogue is useful only where it is complete. More events in recent decades can mean better
-instruments and not a more active Earth. Table~\ref{tab:windows} gives the years in use. They were chosen by a search
-for steps in the yearly counts.
+instruments and not a more active Earth. Table~\ref{tab:windows} gives the years in use. They begin when the CMT catalogue does.
+
+A search for steps in the yearly counts found some inside these years. Earthquakes of $\Mw\ge6$ rise by a sixth in 2005, and tsunamis
+of $1$~m or more rise after 1994. Those of $\Mw\ge6.5$ and $\Mw\ge7$ show no step. A step may be real activity or better recording, and the counts cannot
+tell which. The model uses one usual rate for all the years.
 
 \begin{table}[tbp]
 \centering\small
 \caption{\textbf{Data and windows.} Events used in the fits. The number of tsunamis is the number paired
-with an earthquake of the first row.}
+with an earthquake of the first row. The $139$ of Figure~\ref{fig:yearly}C include those from eruptions and a few without a paired
+earthquake.}
 \label{tab:windows}
 \begin{tabular}{@{}llr@{}}
 \toprule
@@ -60,7 +64,7 @@ from CMT.
 \item An eruption with an unknown date is stored as 2 July. Such entries were removed.
 \item Two eruptions of one volcano less than about three months apart are filed as one. This matters in
 Section~\ref{sec:fit-memory}.
-\item Small tsunamis are recorded more often now than in the 1970s. Tsunamis of $1$~m or more show no
+\item Small tsunamis are recorded more often now than in the 1970s. The chance per earthquake of a tsunami of $1$~m or more shows no
 such rise, and only these are forecast.
 \end{itemize}
 
@@ -68,17 +72,17 @@ such rise, and only these are forecast.
 
 The tests followed the same four steps.
 
-\emph{The design comes first.} The question, the data, the statistic and the rule for acceptance were written down before the test was run. Most designs were also stored in the repository first; Chapter~\ref{ch:repo} names the exceptions.
+\emph{The design comes first.} The question, the data, the statistic and the rule for acceptance were written down before the test was run. Some designs were stored in the repository first. Others were stored together with their results, so the history cannot prove the order. These are the distant links, the seismic areas, the growth of new places, the joint model, the tsunamis and the simulation of Section~\ref{sec:fit-small}.
 
 \emph{Synthetic Earths come second.} A computer draws earthquakes and eruptions at the real places and
-with the real rates. The true answer is known, because it was put in. The test is run on hundreds of
-such Earths. This shows how often it finds an effect that is there, its
+with the real rates. The true answer is known, because it was put in. The test is run on
+many such Earths, from 30 to 800. This shows how often it finds an effect that is there, its
 \emph{power},\index{power of a test} and how often it finds one that is not, its \emph{false alarms}. A
 test that misses a strong effect cannot rule it out.
 
 \emph{The real data come third.} The real result is compared with synthetic Earths that lack the effect,
-or with real data whose dates have been shifted. The probability $p$ is the share of those that do at
-least as well.
+or with real data whose dates have been shifted. The \emph{$p$-value} is the share of those that do at
+least as well. It has no relation to the exponent $p$ of the aftershocks.
 
 \emph{Prediction comes last.} The parameters are fitted without some years, or on the past alone, and the
 model is scored on the years it has not used. A term that improves the fit and does not improve the prediction is not
@@ -103,8 +107,7 @@ clear preference when both models were fixed in advance.
 \includegraphics[width=\linewidth]{figs/fig-gain.pdf}
 \caption{\textbf{What the map and the aftershocks are worth}, on the earthquakes of 2014 to 2025, none of
 which was used to build the map. (A) Two maps against a uniform Earth. (B) Aftershocks added to the GEAR1
-map, by how often the forecast is renewed. Lines, $95\%$ intervals from resampled years; none was computed for
-the yearly forecast.}
+map, by how often the forecast is renewed. Lines, $95\%$ intervals from resampled years.}
 \label{fig:gain}
 \end{figure}
 
@@ -125,43 +128,26 @@ probability it gave was up to eighty times lower than that of a uniform Earth.
 
 The aftershock term multiplies the probability of an earthquake by five if the forecast is renewed after every
 event (Figure~\ref{fig:gain}B). The gain falls as the forecast looks further ahead. A year ahead it
-is $0.15$ bits, about $11\%$ in probability.
+is $0.15$ bits, about $11\%$ in probability, with an interval from $0.12$ to $0.19$.
+
+These gains have a caveat. The aftershock values were fitted to 1995--2013 with another map as background, one built only from the past. That map did not
+improve the forecast at 30 days, which was the rule set in advance. Its aftershock values were then joined to the GEAR1 map. The choice was made with the scores of
+2014--2025 in view. Only forecasts issued from now on can confirm it.
 
 The gain is not spread evenly. At 30 days the typical earthquake gains nothing, and a tenth of the events carry
 almost all of it. Large earthquakes that are not aftershocks gain about a tenth of a bit at 30 days. Nothing in this model
 announces them.
 
-Table~\ref{tab:values} lists the fitted values. The decay exponent $p$ is just below one, so aftershock
+Table~\ref{tab:parameters} lists the fitted values. The decay exponent $p$ is just below one, so aftershock
 rates fall slightly more slowly than one over time. The first fit gave a slower decay still, and expected
 too many earthquakes in old rupture zones. Most of the fault was in the background map: a long tail of
-aftershocks stood for places that are always active. A map built from past
-earthquakes and strain together corrected most of it.
+aftershocks stood for places that are always active. A map built only from past
+earthquakes and strain corrected most of it. With GEAR1, which is in use, less is corrected: the model still expects $37\%$ more earthquakes in old rupture zones than were
+seen in 2014--2025.
 
 The share of earthquakes that are aftershocks is not well determined. It ranges from about a third to more than two
 thirds, depending on the background map. The forecast does not depend much on it. Any test of a
 distant or slow effect does, and such tests were run under more than one map where possible.
-
-\begin{table}[tbp]
-\centering\small
-\caption{\textbf{Values in use.} The first block was fitted to 1995--2013, the second to 1977--2025. The memory and
-neighbour terms are those of the forecast, which has no regional level; with the regional level they are $2.3$ and
-$0.16$.}
-\label{tab:values}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Quantity & Symbol & Value \\
-\midrule
-Aftershocks, growth with magnitude & $a$ & $0.61$ \\
-Aftershocks, delay & $c$ & $0.0044$ days \\
-Aftershocks, decay in time & $p$ & $0.93$ \\
-Aftershocks, decay with distance & $\nu$ & $3.7$ \\
-Aftershocks, reach at magnitude 5 & $\sqrt{D_5}$ & $37$ km \\
-\midrule
-Own memory of a volcano & $s$ & $2.6$ \\
-Neighbouring volcanoes & $w$ & $0.33$ \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \subsection*{No links between distant earthquakes}\index{distant links}
 
@@ -169,7 +155,7 @@ Does a large earthquake change the rate of others more than $1\,000$~km away? On
 aftershock model to answer this. Two sizes, two distance ranges and four decay times were tried, under
 two background maps. For the chance level, the dates of all large earthquakes were shifted together, 400 times.
 
-No effect was found: $p=0.28$ under one map and $0.17$ under the other. Table~\ref{tab:distant}
+No effect was found. The $p$-value is $0.28$ under one map and $0.17$ under the other. Table~\ref{tab:distant}
 gives the limits. After an earthquake of magnitude 8 there may be up to about one extra distant event in
 ten days, against five that happen anyway.
 
@@ -199,7 +185,8 @@ The test counted earthquakes of $\Mw\ge7$ in zones that had ruptured between 1 a
 compared them with the number expected from the map and the aftershocks.
 
 The zones were not quiet. They had $51$ large earthquakes, and between $43$ and $52$ were expected,
-depending on how the share of large events is set. A deficit of more than $23\%$ is excluded. In the
+depending on how the share of large events is set. A deficit of more than $23\%$ is excluded. The local share behind this
+limit was added after the first result had been seen. In the
 first ten years after a rupture the numbers are smaller, and a deficit of up to about half is still possible.
 
 The zones in this test are discs and not mapped faults. A deficit confined to the broken surface would be
@@ -222,10 +209,8 @@ past, its neighbours, the slow level of the region, and earthquakes nearby. The 
 eruptions to earthquakes, is in Equation~\eqref{eq:quakes}. All were fitted together and then added one
 at a time.
 
-One addition matters (Figure~\ref{fig:forward}). The volcano's own memory, with its neighbours, improves the forecast in $27$ of $28$
-years. The other three have intervals that include zero. They also help in about as
-many years as they harm, except for the regional level, which helps in 20 of 28 by a very small
-amount.
+One addition matters (Figure~\ref{fig:forward}). The volcano's own memory, with its neighbours, improves the forecast in all $28$
+years. The neighbours were not tested alone. The other three have intervals that include zero, and they help in fewer than half of the years.
 
 Counting only the eruptions of explosivity index 2 or more gives the same picture. Memory helps, and the rest does not.
 
@@ -235,37 +220,43 @@ Counting only the eruptions of explosivity index 2 or more gives the same pictur
 \centering
 \includegraphics[width=\linewidth]{figs/fig-memory.pdf}
 \caption{\textbf{Eruptions follow eruptions.} Number of eruptions that start at a given time after the previous one
-ended, divided by the number expected if each volcano erupted at its own steady rate. Volcanoes with three or more
-eruptions since 1977. Dashed, the memory term of the model, scaled to the bars after four months.}
+ended. (A) Against the number expected if each volcano erupted at its own steady rate. Volcanoes with three or more
+eruptions since 1977. Dashed, the memory term of the model, scaled to the bars after four months. (B) Against the
+number expected by the model, for all volcanoes. On the line the model is right. Horizontal bars, the interval of time;
+vertical bars, the square root of the number seen.}
 \label{fig:memory}
 \end{figure}
 
-A new eruption is more likely in the year after the last one ends. In the fit the rate is $3.3$
-times the usual one just after the end, and the excess fades over a year. Neighbours have a much weaker effect.
+A new eruption is more likely in the year after the last one ends. The first bars of Figure~\ref{fig:memory}A are empty, and this is a
+rule of the catalogue. A restart within about three months is filed as the same eruption. Of $1\,357$ gaps between eruptions of
+one volcano, eight are shorter than 90 days.
 
-Figure~\ref{fig:memory} shows the same thing directly from the data, and it shows a fault of the model. From four months on, the
-fitted term follows the bars. Before two months there are no eruptions at all, and the term is at
-its highest. The reason is the rule of the catalogue: a restart within about three months is filed as
-the same eruption. The shortest gap in the data is $65$ days.
+The model follows the rule. No eruption can start in the 90 days after an end. The memory fades from the end of the eruption, over a year. When
+the quiet days are over the rate is almost six times $n_v$, the rate without recent eruptions. Against the average rate of the volcano, which already contains the memory, it is
+about twice (Figure~\ref{fig:memory}A). Neighbours have a much weaker effect.
 
-The term has the wrong shape in those first months. The gain in Figure~\ref{fig:forward} was measured with
-the fault in place, so it is not inflated by it. For a forecast of a whole year the effect is small. A forecast of the next month at a
-volcano that has just stopped would be too high. This is a known fault of the present version.
+Figure~\ref{fig:memory}B tests the shape. In the first two years the model expects about the number of eruptions that is seen, within
+$20\%$. Later it expects too few: from three to five years after an end, half as many again are seen. A memory of one year is too short
+for them. A second, slower memory may be needed. It has not been tried.
 
-Part of the memory may be the catalogue as well. A long eruption with a pause of four months is listed as
-two. The forecast concerns starts as the catalogue counts them, and for that purpose the memory is real.
+\emph{How much of this is the volcano?} The gain in Figure~\ref{fig:forward} is measured against steady rates that
+observe the same 90 days, so the rule does not inflate it. The memory after the quiet days may still come in part from the
+catalogue. A long eruption with a pause of four months is listed as two. The forecast concerns starts as the catalogue counts them, and
+for that purpose the memory is real. The 90 days were put in after the misfit had been seen on these same years, so the gain is not a test on
+unseen data.
 
 \subsection*{The regional level}\index{regional level}
 
 Earthquakes and eruptions might both rise and fall with a slow regional change that is never
 observed. The model has such a level, $Z_r(t)$, and a loading $\ell$ that says how much of it reaches the earthquakes.
 
-Eruptions show a small regional level, with a size of about a quarter. Its loading on earthquakes is $\ell=0.01$, with a
+Eruptions show a small regional level, with a size of about a quarter. Its loading on earthquakes is $\ell=-0.01$, with a
 spread of $0.23$ by chance. The two systems do not share a slow regional change that this record can show.
 
 The level is kept in the tests for a reason. In the first version of the model it was missing. Synthetic
 Earths with a shared regional change and no direct link then gave a false link from earthquakes to
-eruptions in $55\%$ of the runs. With the level included this fell to $7\%$.
+eruptions in $55\%$ of the runs. With the level included this fell to $7\%$. When the true regions differ from those of the model, false links from
+eruptions to earthquakes still appear in $23\%$. The chance level of the next section was therefore made with regions that do not match.
 
 \section{Links between earthquakes and eruptions}\label{sec:fit-links}\index{links!earthquake to eruption}\index{links!eruption to earthquake}
 
@@ -282,25 +273,29 @@ $q=2$ triples the rate of earthquakes beside a new eruption.}
 The test can find a link if it is strong. A doubling of the eruption rate beside an earthquake is found in about two
 thirds of the synthetic Earths (Figure~\ref{fig:links-power}). A tripling is always found. In the opposite direction the
 link must be stronger, because fewer events carry it. Synthetic Earths matched to the fitted real values give slightly
-lower power, $60\%$ and $63\%$ for the middle points of the two panels.
+lower power, $60\%$ and $63\%$ for the middle points of the two panels, from only 30 Earths each.
 
-Neither link was found in the real data (Table~\ref{tab:links}). The link from eruptions to earthquakes comes closest,
-through about eight earthquakes that struck near a volcano within a month of an eruption. Eight events are too few
-to build on. With the more explosive eruptions alone, $p$ falls to $0.08$, still above the limit set in advance.
+\emph{A limit of these simulations.} All synthetic Earths in this section, for the power and for the chance level, were made before the 90 quiet days
+entered the model. The fit to the real data has them. The effect on the $p$-values is not known. They are indicative until the simulations are repeated.
+
+Neither link was accepted in the real data (Table~\ref{tab:links}). The main row is the one with all eruptions, and its $p$-values are near $0.1$. The link from eruptions to earthquakes rests
+on about eight earthquakes that struck near a volcano within a month of an eruption. Eight events are too few
+to build on. With the more explosive eruptions alone, the $p$-value falls to $0.08$, still above the limit set in advance. Neither link improves the forecast
+with any certainty (Figure~\ref{fig:forward}B).
 
 \begin{table}[tbp]
 \centering\small
 \caption{\textbf{The two links in real data.} Chance level from 150 synthetic Earths. A link was to be accepted only
-with $p<0.05$ under two divisions of the Earth into regions. The strength is that of the best variant.}
+with a $p$-value below $0.05$ under two divisions of the Earth into regions. The strength is that of the best variant.}
 \label{tab:links}
 \begin{tabular}{@{}llrr@{}}
 \toprule
-Link & Eruptions & Strength & $p$, two divisions \\
+Link & Eruptions & Strength & $p$-value, two divisions \\
 \midrule
-Earthquake to eruption, $k$ & all & $2.4$ & $0.29$, $0.29$ \\
- & explosivity $\ge2$ & $0.4$ & $0.38$, $0.34$ \\
- & under water & $12$ & $0.30$, $0.32$ \\
-Eruption to earthquake, $q$ & all & $6.2$ & $0.12$, $0.15$ \\
+Earthquake to eruption, $k$ & all & $3.5$ & $0.10$, $0.10$ \\
+ & explosivity $\ge2$ & $0.4$ & $0.35$, $0.32$ \\
+ & under water & $20$ & $0.12$, $0.13$ \\
+Eruption to earthquake, $q$ & all & $6.2$ & $0.11$, $0.15$ \\
  & explosivity $\ge2$ & $8.1$ & $0.08$, $0.09$ \\
  & under water & $-0.95$ & $0.69$, $0.31$ \\
 \bottomrule
@@ -346,17 +341,20 @@ before the real data were used.
 
 \subsection*{What the real data show}
 
-No shift was found. The main test gives $p=0.33$, and its variants lie between $0.22$ and $0.66$. In
+No shift was found. The main test gives a $p$-value of $0.33$, and its variants lie between $0.22$ and $0.66$. In
 the years left out, the core makes the prediction worse in total, by $2.6$ units, and better in only
 three of seven blocks (Figure~\ref{fig:core-power}B).
 
 The best-fitting path is slow, with a memory of 20 years. It changes earthquake rates by $0.4\%$ and eruption rates
 by $15\%$. Used for eruptions alone, from the past only, it gains $1.1$ units over 29 years. Shifted
-dates do as well in half of the cases. One side comparison, global counts with the more explosive eruptions only, gave
-$p=0.02$. It is one of fourteen values computed, and not the statistic chosen in advance.
+dates do as well in half of the cases. These fits use yearly counts by area and not the memory of the volcanoes. One side comparison, global counts with the more explosive eruptions only, gave
+a $p$-value of $0.02$. It is one of fourteen values computed, and not the statistic chosen in advance.
 
 Table~\ref{tab:core-bound} gives the limits. An effect larger than $10\%$ to $15\%$, equal in both kinds of event,
 would have left a visible mark. A smaller one may be there.
+
+The limits do not hold for eruptions alone. There are fewer of them, and an effect of $15\%$ on eruptions with none on earthquakes is found in only a third of the
+synthetic Earths. The best-fitting path has just such a size. It is neither shown nor excluded.
 
 \begin{table}[tbp]
 \centering\small
@@ -376,17 +374,17 @@ Best value & $0\%$ & $2.5\%$ & $4\%$ \\
 \emph{A correction made after seeing the data.}\index{corrections} The first fit showed a slow shift of $8\%$ that did
 predict the years left out. It was an error. The yearly residuals had been weighted, and the usual rate subtracted from
 them was a plain mean. The mismatch left a constant offset, which looked like a slow core. The code was corrected and
-the simulations of Figure~\ref{fig:core-power}A were repeated. The main test gave $p=0.33$ before and
+the simulations of Figure~\ref{fig:core-power}A were repeated. The main test gave a $p$-value of $0.33$ before and
 after.
 
 \subsection*{A core that acts the same everywhere, and the length of the day}\index{day length}
 
 An earlier version had one hidden number for the whole Earth. It was fitted without looking at any measurement of the
-rotation. It was not supported either ($p=0.49$), and it predicted left-out years worse.
+rotation. It was not supported either ($p$-value $0.49$), and it predicted left-out years worse.
 
 The length of the day\index{length of day|see{day length}} changes when the core and the mantle exchange rotation, so
 it is an independent view of the core. After the blind fit it was compared with the events, in three versions and with lags of up to six
-years~\citep{iers}. The best version gives $p=0.10$, and $0.15$ after allowing for the three
+years~\citep{iers}. The best version gives a $p$-value of $0.10$, and $0.15$ after allowing for the three
 tries. It does not count as a finding.
 
 It leaves a hint: about $6\%$ fewer earthquakes some six years after the days were long. Six years is the longest lag
@@ -407,8 +405,7 @@ gives both versions.
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig-tsunami.pdf}
-\caption{\textbf{From earthquake to tsunami.} (A) Fitted chance $\pi_T$ of a tsunami of $1$~m or more, in the
-version used for the issued forecast. At sea, the water is $1\,500$~m deep; the depth of the earthquake is $20$~km for the thrusts and $15$~km for the strike-slip. (B) Earthquakes grouped by the chance
+\caption{\textbf{From earthquake to tsunami.} (A) Fitted chance $\pi_T$ of a tsunami of $1$~m or more. At sea, the water is $1\,500$~m deep; the depth of the earthquake is $20$~km for the thrusts and $15$~km for the strike-slip. (B) Earthquakes grouped by the chance
 given to them, from under $0.3\%$ to over $30\%$, each scored with parameters fitted to other years. On the line,
 expected and seen agree. Bars, the square root of the number seen.}
 \label{fig:tsunami}
@@ -423,14 +420,8 @@ nearly nine in ten at magnitude 8. A strike-slip earthquake moves the sea floor 
 variables improve on magnitude alone in all seven blocks of left-out years.
 
 The chances hold up: of the earthquakes given a chance of a few per cent, a few per cent made a tsunami
-(Figure~\ref{fig:tsunami}B). One defect remains. Large earthquakes far inland still get too much, about one in five at
+(Figure~\ref{fig:tsunami}B). One defect remains. Large earthquakes far inland still get too much, more than one in four at
 magnitude 8.
-
-\emph{An error found after the forecast was issued.}\index{corrections} The file of water depths stores half metres, and
-the code read them as metres. All depths in the fit are therefore doubled, and the sea was taken to begin at $25$~m of
-water, not $50$~m. With the depths corrected the fit is equally good: its log likelihood is $-290.4$, against $-289.8$ as issued. The
-coefficients shift, that of the distance to the sea most among the variables, from $-2.56$ to $-2.25$. The issued forecast is not edited. The numbers,
-figures and tables of this section are those of the issued version.
 
 \subsection*{The number of tsunamis}
 
@@ -447,20 +438,20 @@ allows.
 \toprule
  & 1991--97 & 1998--04 & 2005--11 & 2012--18 & 2019--25 \\
 \midrule
-Expected & 16 & 22 & 20 & 20 & 20 \\
+Expected & 15 & 22 & 20 & 20 & 20 \\
 Seen & 30 & 18 & 19 & 20 & 8 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Large tsunamis come in clusters of years, and the model does not explain them. The forecast ranges are
-widened to allow for this. The model also expects slightly more per year than have been seen since 1977. The number for
-2027 may be too high for that reason.
+widened by the scatter of the yearly counts. This does not cover misses that last seven years. The model also expects between a quarter and a third more per year than have been seen
+since 1977. The number for 2027 is probably too high.
 
 \subsection*{Tsunamis from eruptions}\index{tsunami!from eruptions}\index{underwater eruptions}
 
-Eruptions made few tsunamis: about two in a hundred at volcanoes on the coast or on islands, and fewer elsewhere
-(Table~\ref{tab:tsunami-eruptions}). Underwater eruptions made one in $118$. The numbers are too small to
+Eruptions made few tsunamis: about two in a hundred, of any size, at volcanoes on the coast or on islands, and fewer elsewhere
+(Table~\ref{tab:tsunami-eruptions}). One of $118$ underwater eruptions made a tsunami, below $1$~m. The numbers are too small to
 fit size or depth. The forecast uses one rate for each setting.
 
 \begin{table}[tbp]
@@ -494,13 +485,14 @@ no more. Hidden eruptions are not in the forecast.
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig-ahead.pdf}
-\caption{\textbf{The model a year ahead, 2014 to 2025.} Each year was forecast from what was known on 1 January. Lines, the
+\caption{\textbf{The model a year ahead, 2014 to 2025.} Each year was forecast from the events before 1 January. Lines, the
 expected number; bands, the $95\%$ range; dots, what happened. The widths of the bands were set with these same years.}
 \label{fig:ahead}
 \end{figure}
 
-The forecast for 2027 looks a full year ahead. The same procedure was run for each year from 2014 to 2025, using only what was known
-on 1 January.
+The forecast for 2027 looks a full year ahead. The same procedure was run for each year from 2014 to 2025, with parameters
+fitted before 2014 and only earlier events. Two things came from later. The 90 quiet days were found in the whole record, these years included. And the end dates of past eruptions are
+the final ones, which on 1 January are only partly known.
 
 The totals agree (Table~\ref{tab:ahead}). The expected numbers hardly change from year to year, and the real ones do
 (Figure~\ref{fig:ahead}). The model gives the usual level and where the events are likely. It does not tell a busy year from
@@ -517,7 +509,7 @@ forecast, relative to independent events.}
 \midrule
 Earthquakes, $\Mw\ge5.77$ & 2\,329 & 2\,198 & 4.0 \\
 Earthquakes, $\Mw\ge7$ & 129 & 119 & 1.4 \\
-Eruption starts & 384 & 404 & 0.7 \\
+Eruption starts & 391 & 404 & 0.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -527,8 +519,41 @@ events would, because one large earthquake brings hundreds of others. A range th
 include it. The bands of Figure~\ref{fig:ahead} were set with the same twelve years, so the dots inside them do not prove that the
 ranges are right. The year 2027 is the first real test.
 
-The memory of volcanoes, so clear in Figure~\ref{fig:forward}, helps little here. There, each day was forecast knowing all eruptions
-before it. A year ahead, most of the memory has faded. The gain over past counts is $0.03$ per eruption.
+The memory of volcanoes helps here too, though less than in Figure~\ref{fig:forward}, where each day was forecast knowing all
+eruptions before it. A year ahead, much of the memory has faded. The gain over past counts is $0.18$ units of log likelihood per eruption,
+about $20\%$ in probability, with an interval from $0.1$ to $0.3$. The past counts do not know the rule of the 90 days, and part of the gain is that rule.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig-calib.pdf}
+\caption{\textbf{Do the chances hold?} All volcanoes in each year from 2014 to 2025, in eight classes by the chance of at least one
+new eruption in the year. On the line, the share that erupted equals the chance given. Bars, one standard error.}
+\label{fig:calib}
+\end{figure}
+
+Table~\ref{tab:2027-events} gives chances for single volcanoes. Figure~\ref{fig:calib} asks whether such numbers can be
+trusted. They are roughly right up to about $60\%$. Between $10\%$ and $50\%$ the volcanoes erupted slightly more
+often than said. The highest class, above $70\%$, has only $23$ cases, and $15$ of them erupted where $18$ were expected.
+
+\subsection*{What an update in July adds}\index{forecast!half-year update}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig-update.pdf}
+\caption{\textbf{Renewing the forecast in July.} Eruptions of July to December. Gain of a forecast made on 1 July over the one made on 1 January of the same
+year. Above zero, the update is better.}
+\label{fig:update}
+\end{figure}
+
+A forecast loses value as the year goes on. The second half of each year was therefore forecast twice, on 1 January and on 1 July, and scored on the
+same events.
+
+For eruptions the update helps in $11$ of $12$ years (Figure~\ref{fig:update}). It gains $0.22$ units per eruption, about a quarter in probability, with an interval from $0.12$ to
+$0.33$. By July it is known which volcanoes have started and stopped. For earthquakes the gain is small, $0.02$ bits each, with an
+interval that almost touches zero.
+
+The test is kinder than reality. It knows when each past eruption ended. A forecast issued on 1 July knows this only in part, because reports arrive late. The
+forecast of Chapter~\ref{ch:2027} is renewed every half-year for this reason.
 
 \section{Smaller earthquakes near volcanoes}\label{sec:fit-small}\index{small earthquakes}
 
@@ -537,7 +562,7 @@ before it. A year ahead, most of the memory has faded. The gain over past counts
 \includegraphics[width=\linewidth]{figs/fig-small.pdf}
 \caption{\textbf{What smaller earthquakes could show.} Share of synthetic cases in which a link is found, with real
 earthquakes below magnitude $5.77$ and synthetic eruptions. The strengths on the horizontal axis are not evenly spaced. (A) Earthquakes
-that raise the rate of eruptions. (B) Eruptions that raise the rate of earthquakes. Dashed, four in
+that raise the rate of eruptions. (B) Eruptions that raise the rate of earthquakes. Thin dashed line, four in
 five.}
 \label{fig:small}
 \end{figure}
@@ -575,7 +600,7 @@ Idea & What happened & What we learned \\
 \raggedright Aftershocks that end, or fade by magnitude & \raggedright No gain over the plain law. & \raggedright\arraybackslash The slow decay came mostly from a poor map, not from the law. \\[3pt]
 \raggedright A map fitted to the past, in place of GEAR1 & \raggedright Better live, worse at 30 days. & \raggedright\arraybackslash The horizon decides which model is best. \\[3pt]
 \raggedright The core as one global number & \raggedright Not supported, with or without the day length. & \raggedright\arraybackslash Global counts are blind to an effect that changes sign across the globe. This led to the shifting core. \\[3pt]
-\raggedright The core as a shifting point & \raggedright Not seen. & \raggedright\arraybackslash An effect of 15\% would mostly have been found. A weaker one needs a longer record or a direct measurement. \\[3pt]
+\raggedright The core as a shifting point & \raggedright Not seen. & \raggedright\arraybackslash An effect of 15\% on both kinds of event would mostly have been found. A weaker one, or one on eruptions alone, needs a longer record or a direct measurement. \\[3pt]
 \raggedright Links between large earthquakes and eruptions & \raggedright Not seen in either direction. & \raggedright\arraybackslash A shared slow change imitates a link. The next place to look is in smaller earthquakes. \\[3pt]
 \raggedright Counting hidden ridge eruptions from swarms & \raggedright Too low when swarms are the reason an eruption is noticed. & \raggedright\arraybackslash Two ways of detecting the same event must be independent. \\
 \bottomrule
@@ -594,16 +619,29 @@ year.
 \item \emph{A map that knew the answer.} The first test of aftershock decay chose between models on 2005--2013, in the belief that GEAR1
 ended in 2004. It uses data to 2013. The test was declared invalid and repeated with maps built only from the past.
 \item \emph{A false core shift of $8\%$.} Described in Section~\ref{sec:fit-core}.
-\item \emph{Links that could turn a rate negative.} In the first joint model the terms were added. They are now multiplied, and each source is
-capped at one.
-\item \emph{Regional change taken for a link.} Cured by the regional level of Section~\ref{sec:fit-forward}.
+\item \emph{Links that could turn a rate negative.} In the first joint model the terms were added. They are now multiplied, and the sources that act on
+eruptions are capped at one.
+\item \emph{Regional change taken for a link.} Reduced by the regional level of Section~\ref{sec:fit-forward}, and not removed when the regions are
+wrong.
 \item \emph{Volcanoes marked as busy from 1977.} Thirty-two eruptions with uncertain dates were treated as under way from the first day. The first real
 results of the joint model were discarded.
 \item \emph{Inland earthquakes with the tsunami chance of the coast.} Cured by the distance to the sea.
-\item \emph{Water depths doubled in the tsunami fit.} Found after the 2027 forecast was issued, and not corrected in it. The corrected fit is
-equally good (Section~\ref{sec:fit-tsunami}).
-\item \emph{Memory in the first three months.} Known, and not yet corrected (Section~\ref{sec:fit-forward}).
+\item \emph{Water depths doubled in the tsunami fit.} The file of depths stores half metres, and the code read them as metres. Found while
+drawing a map for this book. With the true depths the expected number of tsunamis falls by less than one in a hundred. The largest change is in the
+Caribbean.
+\item \emph{A memory at its strongest when the catalogue is silent.} The memory of a volcano had no quiet days, and gave the highest rate in the three
+months without a start. Found by drawing the data next to the fitted term, as in Figure~\ref{fig:memory}. The empty months had held the memory
+down: with them left out, $s$ rises from $2.6$ to $6.1$. On the eruptions of 1998 to 2025 the corrected model is better in every year. Part of that
+gain is the rule of the catalogue. The gain a year ahead rises from $0.03$ to $0.18$ per eruption.
+\item \emph{Eruptions under way taken as ended.} For an eruption that continues, the catalogue lists the date of the last report as its end, with a flag. The code
+did not read the flag. Twelve volcanoes that were still erupting were treated as having just stopped, when the memory is strongest. Etna had a chance of $92\%$ of a new
+eruption in 2027, and has $33\%$ with the flag. The expected number of eruption starts fell from $32.5$ to $27.6$. The test of Section~\ref{sec:fit-ahead} could not show this error,
+because it knows the final dates. Two independent reviews of the code found it.
 \end{itemize}
+
+The last three errors were found after a forecast for 2027 had been issued. Two forecasts were withdrawn for them on 31 December 2026, before the first
+day they covered. The forecast of Chapter~\ref{ch:2027} was made with the corrected code. The withdrawn ones are in the history of the repository, at commits \texttt{c9f348e} and
+\texttt{5d8434c}, and are not scored.
 
 \section{Summary}\label{sec:fit-summary}
 
@@ -611,24 +649,25 @@ Table~\ref{tab:verdict} collects the answers. Earthquakes are forecast by where 
 of each volcano. In this record the two systems run side by side. No link between them, direct or
 through the core, is strong enough to be seen.
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering\footnotesize
-\caption{\textbf{Questions put to the data.}}
+\caption{\textbf{Questions put to the data.} The $p$-values of the links between earthquakes and eruptions come from synthetic Earths without the 90 quiet days
+(Section~\ref{sec:fit-links}).}
 \label{tab:verdict}
-\begin{tabular}{@{}p{0.33\linewidth}p{0.10\linewidth}p{0.29\linewidth}p{0.13\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright}p{0.32\linewidth}>{\raggedright}p{0.10\linewidth}>{\raggedright}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
 \toprule
 Question & Answer & Evidence & In the forecast \\
 \midrule
 Do earthquakes return to the same places? & Yes & $4.40$ bits per earthquake & Yes \\
 Do they set off others nearby? & Yes & $2.4$ bits live, $0.15$ a year ahead & Yes \\
-Do they set off others far away? & Not seen & $p=0.28$ and $0.17$ & No \\
+Do they set off others far away? & Not seen & $p$-values $0.28$, $0.17$ & No \\
 Is a broken zone quieter afterwards? & Not seen & deficit above $23\%$ excluded & No \\
-Does an eruption make another likely at the same volcano? & Yes & better in 27 of 28 years & Yes \\
-Do earthquakes and eruptions share a slow regional change? & Not seen & loading $0.01\pm0.23$ & No \\
-Do earthquakes set off eruptions? & Not seen & $p=0.29$ & No \\
-Do eruptions set off earthquakes? & Not seen & $p=0.12$ & No \\
-Does a shift of the core change the rates? & Not seen & $p=0.33$; above $10$--$15\%$ excluded & Second version only \\
-Can the chance of a tsunami be given? & Yes & expected and seen agree by class & Yes \\
+Does an eruption make another likely at the same volcano? & Yes & better in 28 of 28 years, neighbours included & Yes \\
+Do earthquakes and eruptions share a slow regional change? & Not seen & loading $-0.01\pm0.23$ & No \\
+Do earthquakes set off eruptions? & Not seen & $p$-value $0.10$ & No \\
+Do eruptions set off earthquakes? & Not seen & $p$-values $0.11$, $0.15$ & No \\
+Does a shift of the core change the rates? & Not seen & $p$-value $0.33$; above $10$--$15\%$ excluded if equal on both kinds & Core version only \\
+Can the chance of a tsunami be given? & Yes & agrees by class of chance, not by period & Yes \\
 Do smaller earthquakes carry a link to eruptions? & Open & simulated only & No \\
 \bottomrule
 \end{tabular}

@@ -2,10 +2,9 @@
 import sys
 from earthstyle import *
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-maps()["relief"] = np.where(np.abs(maps()["relief"]).max() > 9500, .5, 1) * maps()["relief"]      # the grid file stores half metres
 def chance():
-    s = json.loads((YEAR / "summary.json").read_text())["versions"]["without_core"]; tk = [c for c in dat("cities") if c["city"] == "Tokyo"][0]["chance"]
-    L = [("A", "Magnitude 7 or more, Kamchatka to Japan", s["regions"]["Kamchatka, Kurils, Japan"]["chance_M7"], QUAKE), ("B", "Magnitude 7 or more near Tokyo", tk / 100, QUAKE), ("C", "Etna starts to erupt", dict(map(tuple, s["volcanoes_most_likely_to_start"]))["Etna"], ERUPT), ("D", "A tsunami of 1 m or more, anywhere", s["tsunamis_1m"]["at_least_one"], TSUN)]
+    s = json.loads((YEAR / "summary.json").read_text())["periods"]["year"]["without_core"]; tk = [c for c in dat("cities") if c["city"] == "Tokyo"][0]["chance"]
+    L = [("A", "Magnitude 7 or more, Kamchatka to Japan", s["regions"]["Kamchatka, Kurils, Japan"]["chance_M7"], QUAKE), ("B", "Magnitude 7 or more near Tokyo", tk / 100, QUAKE), ("C", "Klyuchevskoy, Kamchatka, starts to erupt", dict(map(tuple, s["volcanoes_most_likely_to_start"]))["Klyuchevskoy"], ERUPT), ("D", "A tsunami of 1 m or more, anywhere", s["tsunamis_1m"]["at_least_one"], TSUN)]
     fig, ax = plt.subplots(4, 1, figsize=(W, 4.4), layout="constrained"); rng = np.random.default_rng(3)
     for a, (h, n, p, c) in zip(ax, L):
         k = round(100 * p); on = np.zeros(100, bool); on[rng.permutation(100)[:k]] = True; X, Y = np.meshgrid(np.arange(25), np.arange(4)); a.scatter(X.ravel(), Y.ravel(), s=80, marker="s", c=[c if o else "#e4e1da" for o in on], lw=0); a.set_xlim(-.5, 27.6); a.set_ylim(-.6, 3.6); a.axis("off"); a.text(27.6, 1.5, f"{k}", ha="right", va="center", fontsize=13, color=c, fontweight="bold"); hd(a, h, n); print(n, k); a.no_fit = True

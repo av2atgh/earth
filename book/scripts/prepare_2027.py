@@ -4,7 +4,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 ROOT = pathlib.Path(__file__).resolve().parents[2]; OUT = ROOT / "book/data"; sys.path.insert(0, str(ROOT / "scripts"))
 import etas, forecast as F
-z = np.load(ROOT / "forecasts/year-2027/cells_without_core.npz"); f = {k[5:]: 2.0 ** z[k].astype(float).ravel() for k in z.files}; print({k: round(v.sum(), 2) for k, v in f.items()})
+z = np.load(ROOT / "forecasts/2027-01-01/cells_year_without_core.npz"); f = {k[5:]: 2.0 ** z[k].astype(float).ravel() for k in z.files}; print({k: round(v.sum(), 2) for k, v in f.items()})
 base = F.H7 * F.SEC(365); R = 2 * math.sin(100 / 6371 / 2); o = {}
 ok = np.abs(F.GLA) < 80; q = np.where(ok)[0]; acc = {k: np.zeros(len(F.X)) for k in ("mw7", "mw577", "tsunami1m", "base7")}
 for p in np.array_split(q, 60):

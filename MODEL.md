@@ -582,3 +582,28 @@ remove errors. Earthquake numbers do not depend on either.
   seen. 7-year tests as before.
 - `results/regionfit.json`, `tsunami.json` and `forecast_year_check.json` now hold the second version. The first is
   in the history (commit c9f348e).
+
+# Third version for 2027: eruptions under way, half-years (2026-12-31)
+
+**Error.** The end date of a continuing eruption in the GVP list is the last report. The list marks these
+eruptions with ">" (`EndDateYearModifier`). The code did not read the mark and took as under way only those reported
+since 1 November. Twelve were taken as just ended and got the strongest memory (Etna, Poas, Ol Doinyo Lengai,
+Langila, Kanlaon, Saunders, Nyiragongo, Taal, Bagana, Tofua, Krasheninnikov, Stromboli). Yasur, erupting since 1270,
+was missing. Found by two independent reviews of the code. The checks on past years could not see it, because they
+know the end dates. No refit: the fit ends in 2025.
+
+| 2027 | Before | After |
+|---|---|---|
+| Volcanoes under way at issue | 36 | 49 |
+| Eruption starts | 32.5 (22-44) | 27.6 (18-39) |
+| Etna, chance of a start | 0.92 | 0.33 |
+| Tsunamis >= 1 m | 3.48 | 3.43 |
+
+**Half-years** (proposed by A. Vazquez). A forecast is issued by 1 January and by 1 July, for the coming half-year and,
+as an outlook, for the next. Same simulated years, counted in two parts. Spreads from 24 half-years of 2014-2025.
+
+**Test** (`forecast_year.py check_halves`, `results/forecast_half_check.json`), July-December of 2014-2025 forecast on 1 January and
+again on 1 July:
+- Eruptions: update better by 0.22 per eruption (0.12, 0.33), 11 of 12 years.
+- Earthquakes: by 0.02 bits per event (0.001, 0.043), 8 of 12 years.
+- Limit: the end dates of past eruptions are the final ones, so the gain for eruptions may be too high.
