@@ -33,6 +33,13 @@ earthquakes, volcanic eruptions and tsunamis, and forecasts them worldwide.
 - `FORECASTS.md`, `forecasts/`: dated forecasts, rules and checks.
 - `LOG.md`: dated record of work and observations.
 
+## Licences
+
+- Code (`scripts/`, `book/scripts/`, `book/build.sh`): MIT, see `LICENSE`.
+- Book (`book/`: text, figures, tables and PDFs): CC BY 4.0, see `book/LICENSE`.
+- The source catalogues and the GEAR1 map belong to their providers and keep their own terms.
+  `DATA.md` lists them.
+
 ## Status
 
 2026-12-31: one model of earthquakes, eruptions and tsunamis fitted and tested on past
