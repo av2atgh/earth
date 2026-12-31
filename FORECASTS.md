@@ -1,8 +1,9 @@
 # Forecast archive: rules
 
 Each folder in `forecasts/` is one forecast, named by its issue time (UTC). It is
-committed when issued and never edited. Errors are noted in this file; the forecast
-stays.
+committed when issued and never edited. Errors are noted in this file. A forecast
+from faulty code may be withdrawn only before its window begins; the withdrawal is
+recorded here. Once the window has begun, the forecast stays.
 
 - **Target:** earthquakes of depth ≤ 70 km, Mw ≥ 5.77 and Mw ≥ 7, whole Earth.
 - **Windows:** 1 day and 30 days from the issue time.
@@ -35,76 +36,58 @@ Twelve 30-day windows in 2026, never used for fitting: 196 expected, 175 observe
 (ComCat M ≥ 5.8, a slightly higher threshold than the target, so fewer are due).
 Mw ≥ 7: 10.9 expected, 10 observed. Cells agree with the exact formula within 3%.
 
-# The 2027 experiment: full year, two versions (issued 2026-12-31)
+# Half-year forecasts, with and without core (first issue 2026-12-31)
 
-Folder `forecasts/year-2027/`, made by `scripts/forecast_year.py`. Window: 2027-01-01 to
-2028-01-01, 00:00 UTC. Never edited after issue.
+**Schedule.** A forecast is issued by 1 January and by 1 July. Each covers the coming half-year in detail and the
+following half-year as an outlook. The issue at the end of June 2027 includes the evaluation of January-June 2027.
+Folders are named by the first day covered: `forecasts/2027-01-01/`, then `forecasts/2027-07-01/`. Made by
+`scripts/forecast_year.py`. Never edited once the window has begun.
+
+**First issue.** January-June 2027 (detail), July-December 2027 (outlook), and the whole year.
+Windows start and end at 00:00 UTC.
+
+**Withdrawn versions.** Two forecasts for 2027 were issued on 2026-12-31 and withdrawn the same day, before the window
+began. The first doubled the water depths and gave volcanoes their strongest memory in the three months in which the
+catalogue lists no restart. The second took twelve eruptions still under way (Etna among them) as ended, because
+the code did not read the catalogue's flag for continuing eruptions. Both remain in the history of the repository
+(commits c9f348e and 5d8434c). They are not scored.
 
 - **without_core:** GEAR1 map plus aftershocks of known earthquakes; eruptions from each
   volcano's past rate, its own memory and who is erupting now; tsunamis >= 1 m from both.
 - **with_core:** the same, rates multiplied by exp(g P) and exp(h P), P = d.n, with the
-  shift d and strengths of `results/shiftfit.json`, decayed to 2027. The core effect was
+  shift d and strengths of `results/shiftfit.json`, decayed to the year. The core effect was
   **not** significant in past data. This version is an experiment proposed by A. Vazquez.
 
-**Content.** Expected numbers per 0.5 degree cell (Mw >= 5.77, Mw >= 7, tsunami >= 1 m),
-expected eruption starts per volcano, totals with 95% ranges, 14 regions.
+**Content.** For each period: expected numbers per 0.5 degree cell (Mw >= 5.77, Mw >= 7, tsunami >= 1 m), expected
+starts and chance per volcano, totals with 95% ranges, 14 regions (limits in `forecast_year.py`).
 
 **Counted events**
 - Earthquakes: Global CMT, depth <= 70 km, Mw >= 5.77 and Mw >= 7.
-- Eruptions: GVP, confirmed, start in 2027 known within 45 days, volcano in the list.
-- Tsunamis: NCEI, validity >= 3, cause earthquake or volcano, highest water >= 1 m.
-- Preliminary score in January 2028; final score a year later, when catalogues settle.
+- Eruptions: GVP, confirmed, start in the window known within 45 days, volcano in the list.
+- Tsunamis: NCEI, validity >= 3, cause earthquake or volcano, highest water >= 1 m. Counted where the source is.
 
-**Scores**
-- Totals inside the 95% range or not, for each kind.
-- With against without core: difference in log likelihood, sum over events of
-  log(rate ratio) minus the difference in expected numbers. Earthquakes by cell,
-  eruptions by volcano, reported apart. Above +3 favours the core, below -3 counts
-  against it, between them 2027 does not decide.
+**Evaluation at the end of June 2027** (January-June, preliminary: catalogues run weeks to months late, so late events
+are missing and this is stated with the result). Final score of each half-year one year after it ends.
 
-**2027 cannot decide on the core** (computed at issue, before the year began). The core
-version changes eruption rates by at most 7% and earthquake rates by 0.2%. If it were
-true, its expected score would be +0.02, with a spread of 0.2. The limit of 3 is out of
-reach. The comparison is recorded for transparency and for adding up over years.
+**Scores**, all for the version without core unless stated; no score is chosen after the fact:
+1. Totals: inside the 95% range or not, for each of the four kinds.
+2. Places of earthquakes: bits per event over GEAR1, by cell, with GEAR1 scaled to the same total, Mw >= 5.77 and >= 7.
+3. Volcanoes: log likelihood over the count of past starts of each volcano (plus 0.1), scaled to the same total.
+4. Regions: Brier score of the chances of Mw >= 7 and of a tsunami in the 14 regions, against constant rates since 1977.
+5. The table of events in the book: number of rows that happened against the sum of their chances, by colour.
+6. With against without core: sum over events of log(rate ratio) minus the difference in expected numbers, earthquakes
+   by cell and eruptions by volcano. Above +3 favours the core, below -3 counts against it, added up over years.
+7. Value of the update: July-December 2027 is forecast twice, on 1 January and on 1 July. Both are scored on the
+   same events with 2 and 3.
 
-**Test before issue** (2014-2025, one year ahead, `results/forecast_year_check.json`):
-earthquakes 2,329 expected, 2,198 seen; Mw >= 7 129 and 119; eruptions 384 and 404.
-Yearly earthquake numbers spread 4 times more than Poisson, so ranges are wide.
-Volcano memory helps little at this range: +0.03 per eruption over past counts.
+**Test before issue** (2014-2025, `results/forecast_half_check.json` and `forecast_year_check.json`).
+- January-June: 1,192 earthquakes expected and 1,050 seen; Mw >= 7 66 and 57; eruptions 198 and 204.
+- July-December from 1 January: 1,137 and 1,148; 63 and 62; 200 and 200.
+- **Update of 1 July over the January outlook,** same events: eruptions +0.22 units of log likelihood each (0.12 to 0.33),
+  better in 11 of 12 years; earthquakes +0.02 bits each (0.001 to 0.043), better in 8 of 12.
+- These tests know the end dates of past eruptions, which a forecast issued at the time would know only in part.
 
-**Known limits.** Eruptions of late 2026 may be missing from the record. Aftershocks of
-2027 earthquakes enter only on average.
-Tsunamis may be overestimated: 3.5 expected, against 2.4 per year seen since 1977.
-Alaska and Aleutians: none of 1 m or more is paired there since 1977, the model expects one in 6 years.
-
-## Note of 2026-12-31, after the issue and before 2027 began
-
-The archived files are not changed. Three points:
-
-1. **Eruptions, with against without core.** The numbers per volcano in `volcanoes.csv` are means of
-   2,000 simulated years. Their scatter gives the score a spread of 1.1, five times that of the core effect
-   (0.2), and 28 volcanoes are zero in at least one version. So the with-core rate of each volcano is taken
-   as its without-core rate times exp(h P), with h and the shift d from `summary.json`. This factor is exact.
-   A volcano with zero in the without-core column adds log(factor) if it erupts and nothing to the expected
-   numbers. Limits of +3 and -3 as before.
-2. **Error in the water depths.** The relief grid stores half metres and `scripts/tsunami.py` read them as
-   metres, so depths are doubled in the fit and in the forecast. With the right depths the tsunamis expected
-   from earthquakes are 3.15 instead of 3.17, and no region changes by more than one percentage point. The
-   issued numbers are the ones scored.
-3. **Past tsunami rate.** The 2.4 per year above counts only those paired with an earthquake of the target
-   set. By the scoring rule (earthquake or volcano as cause) it is 2.8 per year, 139 since 1977.
-
-# Second version of the 2027 forecast (issued 2026-12-31, 11:24 UTC, before the year began)
-
-Folder `forecasts/year-2027-v2/`. The first version, `forecasts/year-2027/`, had two errors: doubled water depths,
-and a volcano memory that was highest in the three months in which the catalogue lists no restart. Both are
-corrected here (`MODEL.md`, second version). **This is the main forecast for 2027.** The first stays as issued and is
-scored beside it.
-
-- Same window, events, scores and limits as above.
-- Earthquakes: identical. Tsunamis: 3.48 expected (3.49). Eruption starts: 32.5, range 22-44 (31.7, 21-43).
-- What changes is single volcanoes that stopped recently or start often: Etna 92% (77%), Klyuchevskoy 79% (64%).
-- **First against second version, eruptions:** sum over eruption starts of log(rate second / rate first), minus the
-  difference in expected numbers, by volcano. A volcano with zero in the first version counts there as 0.0003 (half a
-  start in its 2,000 simulated years, rounded up). Above +3 favours the second, below -3 the first.
-- With-core numbers of eruptions are without-core times exp(h P), exact.
+**Known limits.** Eruptions of late 2026 may be missing from the record. Aftershocks of earthquakes still to come enter
+only on average. Tsunamis may be overestimated: about 3.5 expected in the year, against 2.8 per year since 1977, and in 2019-2025
+the model expected 20 from earthquakes where 8 were seen. 2027 cannot decide on the core: it changes eruption rates by at
+most 7.4% and earthquake rates by 0.2%.

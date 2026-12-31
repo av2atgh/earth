@@ -14,7 +14,9 @@ def events(a, b):
     return [(float(r["latitude"]), float(r["longitude"]), float(r["mag"])) for r in csv.DictReader(io.StringIO(txt))], (5.8, 7.0)
 for d in sorted((etas.ROOT / "forecasts").iterdir()):
     if not (d / "summary.json").exists(): continue
-    S = json.load(open(d / "summary.json")); a = datetime.fromisoformat(S["issued_utc"][:-1])
+    S = json.load(open(d / "summary.json"))
+    if "windows_days" not in S: continue                                          # half-year forecasts have their own score
+    a = datetime.fromisoformat(S["issued_utc"][:-1])
     for lab, w in S["windows_days"].items():
         out = d / f"check_{kind}_{lab}.json"; b = a + timedelta(days=w)
         if out.exists() or b > datetime.now(timezone.utc).replace(tzinfo=None): print(d.name, lab, "done" if out.exists() else f"window ends {b}"); continue
