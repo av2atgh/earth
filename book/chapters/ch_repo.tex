@@ -1,0 +1,198 @@
+\chapter{The repository}
+\label{ch:repo}
+\index{repository}
+
+Everything behind this book is in one repository, \url{https://github.com/av2atgh/earth}. It holds the
+scripts, the design of each test, the results and the forecasts. At the time of writing it is
+private. When it is made public, its history becomes the dated record of what was forecast, and when.
+
+\section{From the catalogues to the score}\label{sec:repo-flow}
+
+Figure~\ref{fig:repo} shows the path. Public catalogues enter at the top. Earthquakes, eruptions and the core
+are fitted apart, each by its own scripts. The chance of a tsunami is fitted on the earthquakes. The model is
+then checked on past years, and only then is a forecast issued. The forecast goes to the archive, where
+nothing is edited. When its window has ended, it is scored.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figs/fig-repo.pdf}
+\caption{\textbf{The path from data to score}, with the scripts that do each step. The core enters
+only the second version of the 2027 forecast.}
+\label{fig:repo}
+\end{figure}
+
+\section{What is where}\label{sec:repo-tree}
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{The folders and documents.}}
+\label{tab:repo-tree}
+\begin{tabular}{@{}lp{0.62\linewidth}@{}}
+\toprule
+\file{scripts/} & all programs, in Python \\
+\file{data/manifest.json} & size and checksum of each downloaded file \\
+\file{data/raw/}, \file{data/cache/} & catalogues and intermediate files, not stored in the repository \\
+\file{results/} & one file of numbers per test \\
+\file{forecasts/} & one folder per forecast, never edited \\
+\file{book/} & this book, its figures and their scripts \\
+\midrule
+\file{MODEL.md} & equations, designs, simulations, results \\
+\file{BENCHMARKS.md} & scores that a new model has to beat \\
+\file{LINKS.md} & test of links between distant earthquakes \\
+\file{MEMORY_TEST.md} & test of stress memory \\
+\file{DECAY_TEST.md} & test of the decay of aftershocks \\
+\file{CORE_TEST.md} & tests of a hidden core and of the day length \\
+\file{FORECASTS.md} & rules of the archive and of the 2027 experiment \\
+\file{DATA.md} & sources, periods that can be used, known defects \\
+\file{PRIOR_ART.md} & papers consulted, and how far each was read \\
+\file{LOG.md} & dated record of work and observations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:repo-tree} lists the folders and the documents. The catalogues are not in the repository. A script
+downloads them, and a list of checksums tells whether a later download is the same. Table~\ref{tab:repo-scripts}
+lists the scripts by step.
+
+\begin{table}[p]
+\centering\small
+\caption{\textbf{The scripts, by step.} All are in \file{scripts/}.}
+\label{tab:repo-scripts}
+\begin{tabular}{@{}p{0.36\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Script & What it does \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Data}} \\
+\file{download.py} & fetches the catalogues \\
+\file{completeness.py} & finds the years in which each catalogue is steady \\[3pt]
+\multicolumn{2}{@{}l}{\textit{Earthquakes}} \\
+\file{score_gear1.py} & scores the long-term map \\
+\file{etas.py}, \file{score_etas.py} & fits and scores the aftershock model \\
+\file{decay.py}, \file{past_map.py} & other decays; maps built from the past only \\
+\file{distant.py} & links beyond $1000$~km \\
+\file{memory_test.py} & fewer large earthquakes after a rupture? \\
+\file{areas.py}, \file{interact.py} & seismic areas \\
+\file{growth.py} & places that become active for the first time \\[3pt]
+\multicolumn{2}{@{}l}{\textit{Core}} \\
+\file{coresim.py}, \file{corefit.py} & one hidden signal: simulation, fit \\
+\file{core_bound.py}, \file{core_lod.py} & its bound; comparison with the day length \\
+\file{shiftsim.py}, \file{shiftfit.py} & shifting core: simulation, fit \\[3pt]
+\multicolumn{2}{@{}l}{\textit{Earthquakes and eruptions together}} \\
+\file{jointsim.py} & first joint model, simulation \\
+\file{regionsim.py}, \file{regionfit.py} & joint model with regional levels: simulation, fit \\
+\file{hiddensim.py} & eruptions on ridges that nobody reports \\
+\file{smallsim.py} & small earthquakes near volcanoes, simulation \\[3pt]
+\multicolumn{2}{@{}l}{\textit{Output}} \\
+\file{tsunami.py} & chance of a tsunami \\
+\file{forecast.py} & forecasts for $1$ and $30$ days \\
+\file{forecast_year.py} & forecast for a full year \\
+\file{check_forecast.py} & scores the $1$ and $30$ day forecasts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Design first, result after}\label{sec:repo-design}\index{test design}
+
+A test enters the repository in two steps. First the design is written: the question, the data, the statistic,
+the chance level and what counts as a result. It is committed. Then the script runs on the real data, and the
+result is committed under the design, whatever it says.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig-timeline.pdf}
+\caption{\textbf{Designs and results in the history of the repository}, at their commit times on 30 and
+31 December 2026. Open circle, design; filled circle, result. The first test of the aftershock decay (orange) was
+declared invalid. Its design was wrong, and a second design replaced it.}
+\label{fig:timeline}
+\end{figure}
+
+Figure~\ref{fig:timeline} shows the pairs that the history proves. Two points limit the claim.
+
+\begin{itemize}
+\item The commit times come from the author's computer. They show an order, not an independent date.
+\item The designs of the joint model and of the tsunami chances were written before the runs but
+committed together with the results. The order there rests on the text of \file{MODEL.md}, not on the history.
+\end{itemize}
+
+Errors stay in the record. The invalid test of the decay is described in \file{DECAY_TEST.md}. Two errors were found
+after real data had been seen, one in the fit of the shifting core and one in the list of eruptions. Both are
+described in \file{MODEL.md}, with the results before and after where they matter.
+
+\section{Running it again}\label{sec:repo-run}\index{reproduction}
+
+The scripts need Python with NumPy, SciPy and h5py. The seismic areas also need graph-tool. No other step uses them.
+The first line of each script says what it does, and the next lines how to call it. These commands lead
+from the empty folder to a forecast for a full year:
+
+{\small
+\begin{verbatim}
+python3 scripts/download.py
+python3 scripts/completeness.py
+python3 scripts/score_gear1.py
+python3 scripts/etas.py fit aux_strain aux strain
+python3 scripts/past_map.py fit main 15 1995 2014 1994
+python3 scripts/shiftfit.py prep
+python3 scripts/shiftfit.py fit primary
+python3 scripts/shiftfit.py report
+python3 scripts/regionfit.py prep
+python3 scripts/tsunami.py
+python3 scripts/forecast_year.py check
+python3 scripts/forecast_year.py issue YEAR
+\end{verbatim}}
+
+Three things are not covered by these lines.
+
+\begin{itemize}
+\item The grid of land heights and sea depths is not fetched by \file{download.py}. It is the 15-minute grid of the
+Generic Mapping Tools \citep{relief}, saved by hand in \file{data/raw/relief/}.
+\item The issue of a forecast downloads the earthquakes of the last $60$ days. A forecast issued later is a
+different forecast. The events used are stored with each one.
+\item The public catalogues are revised. A new download can differ from the one frozen on 30 December 2026.
+\end{itemize}
+
+The simulations are run in batches, one process per batch, and collected with the word \texttt{report}. For example,
+
+{\small
+\begin{verbatim}
+python3 scripts/regionsim.py run K Q S W SHARED ALIGNED SEED N
+python3 scripts/regionsim.py report
+\end{verbatim}}
+
+\noindent where \texttt{K}, \texttt{Q}, \texttt{S} and \texttt{W} are the strengths put into the synthetic Earth,
+\texttt{SEED} starts the random numbers and \texttt{N} is the number of synthetic Earths.
+
+\section{The archive of forecasts}\label{sec:repo-archive}\index{forecast!archive}
+
+Each forecast is a folder. It holds the expected numbers for every cell of half a degree, the recent
+earthquakes that were used, the parameters, the version of the code and a summary. The rules are few.
+
+\begin{enumerate}
+\item A forecast is committed when it is issued and never edited. If it has an error, the error is noted
+elsewhere and the forecast stays.
+\item It is issued before its window opens.
+\item Every forecast is scored, good or bad.
+\item A change of model is written down with its date.
+\end{enumerate}
+
+The summary lists the SHA-256 code of each file. This code changes if a single character of the file
+changes.\index{SHA-256} Anyone can compute it again and compare:
+
+{\small
+\begin{verbatim}
+shasum -a 256 forecasts/year-2027/*
+\end{verbatim}}
+
+The date that others can trust is the push, because GitHub receives it. For this reason each forecast is pushed when
+it is issued. The forecast for 2027 was issued and pushed on 31 December 2026.
+
+Two forecasts are in the archive. The first was issued on 30 December 2026 for the next $1$ and $30$ days. The
+second is the forecast for 2027, the subject of Chapter~\ref{ch:2027}.
+
+\section{What is missing}\label{sec:repo-missing}
+
+\begin{itemize}
+\item \emph{The score of a full year.} The rules are written. The script is not. It is needed in January 2028.
+\item \emph{Licences.} The catalogues are public, but the terms of each source have not yet been checked. Until then the
+repository gives the way to download them, not the files.
+\item \emph{A regular schedule.} Forecasts are issued by hand.
+\end{itemize}

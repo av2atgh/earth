@@ -1,0 +1,211 @@
+\chapter{Prior art}
+\label{ch:prior}
+
+This chapter collects what others have done. Nothing in it is new. The later chapters refer back
+to it and add only our own work.
+
+The search was made on 30 December 2026 on the web and was limited to models and statistics of the whole Earth. It
+is not a systematic review. Work in other languages than English and models held by insurance companies
+were not searched. Eight of the works below were consulted in full text, in the parts that matter
+here: \citet{nandan2021}, \citet{oliveira2012}, \citet{dumont2025}, \citet{rong2003}, \citet{nandan2022},
+\citet{elst2015}, \citet{field2017} and \citet{bebbington2003}. The others are cited from their
+abstracts or from summaries, and the statements about them go no further than that.
+
+\section{The starting point}
+\index{Levy flight@L\'evy flight}
+
+In 2000 the author took part in a study of some 7500 earthquakes recorded in one seismic region over
+ten years~\citep{sotolongo2000}. The study followed the sequence of earthquakes as if it were a single moving point: each event
+is a step in space and a wait in time. The steps and the waits were well described by L\'evy
+distributions, in which very long ones are rare but not negligible. The path spread more slowly than
+an ordinary random walk.
+
+That description is compact, but it has two limits. It covers one region, and it does not give the
+chance of the next event at a place. This book started from the question of what has become possible since
+then, with global catalogues and present computers.
+
+\section{Where earthquakes happen}\label{sec:prior-map}
+\index{GEAR1}\index{map of usual rates}
+
+The simplest global forecast is a map of rates that does not change with time. Two kinds of information go
+into it. The first is past earthquakes, each spread over its surroundings. The second is the
+speed at which the crust deforms, measured by satellite positioning. Places that deform fast store more energy, even if they
+have been quiet in the short record.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig-gear1.pdf}
+\caption{\textbf{The map GEAR1 and what came after it.} (A) Usual rate of shallow earthquakes of magnitude
+$5.77$ or more in the model of \citet{bird2015}. (B) The same map with the earthquakes of 2014 to 2025
+\citep{ekstrom2012}, which the map had not seen.}
+\label{fig:gear1}
+\end{figure}
+
+GEAR1 combines the two~\citep{bird2015}. Figure~\ref{fig:gear1} shows the map and the earthquakes that
+followed. WHEEL is a similar combination with a different recipe~\citep{bayona2020}. In a comparison on the years 2014 to
+2019, GEAR1 and WHEEL were the most informative of the global models tested~\citep{bayona2020}.
+
+The plate boundaries themselves have been digitised by \citet{bird2003}, with the relative speed of
+the two plates along each step. Models of the flow of the mantle reproduce the motion of the plates with
+their margins resolved~\citep{stadler2010}. They do not contain earthquakes.
+
+A map of usual rates has no clock. It gives the same chance on the day after a great earthquake as on
+any other day.
+
+\section{Earthquakes follow earthquakes}\label{sec:prior-etas}
+\index{aftershocks}\index{Omori law}\index{ETAS}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig-tohoku.pdf}
+\caption{\textbf{Aftershocks fade as a power law.} Earthquakes of magnitude $5$ or more per day within
+$300$~km of the Tohoku earthquake of 11 March 2011, magnitude $9.1$, against the time since. Bars,
+counting error. Both axes are logarithmic. The first points are too low, because
+many events are hidden in the waves of others. Data: \citet{comcat}.}
+\label{fig:tohoku}
+\end{figure}
+
+After a large earthquake the rate of others nearby jumps and then decays. Figure~\ref{fig:tohoku} shows it
+for the great earthquake of 2011 off Japan. One day after it, the region was more than a thousand times
+as active as usual. The decay is close to one over time, the law named after Omori. Ten years later the rate was
+still slightly above its old level.
+
+Aftershocks have aftershocks. The \emph{epidemic-type aftershock sequence}, ETAS, takes this
+literally~\citep{ogata1988}. Every earthquake, large or small, raises the rate around it.
+The rise grows with the magnitude and fades with time and distance. The total rate is a constant background plus the
+contributions of all past events. No event is labelled a mainshock or an aftershock in advance.
+
+ETAS has been fitted to the whole Earth. \citet{nandan2021} tested global versions on 362 windows of 30
+days. The best one let the decay in time depend on the magnitude. Including smaller
+earthquakes as sources improved the forecasts. The authors list as open problems the shape of the aftershock zone,
+which they take as round, and parameters that vary from place to place.
+
+A platform called RichterX offers chances from a global ETAS to the public, for any place and for up to
+30 days~\citep{kamer2021}. So a public global earthquake forecast on short windows already
+exists. It is a mark to compare with, not a gap to fill.
+
+Neural networks have been proposed as a replacement. In a benchmark on Californian data they did not do
+better than ETAS~\citep{npp2024}.
+
+\section{Do distant earthquakes affect each other?}\label{sec:prior-distant}
+\index{distant links}
+
+Great earthquakes came in groups in some decades. It is natural to ask if one sets off another across
+the globe. Two studies tested the record of large earthquakes, after removing aftershocks, against pure
+chance. Both found that chance explains the groups~\citep{michael2011,shearer2012}. A study of
+triggering at a distance found it to be uncommon~\citep{parsons2014}.
+
+A test that finds nothing may simply be weak. \citet{oliveira2012} built artificial catalogues that were
+clustered by design and gave them to standard tests. One of them noticed the clustering in only
+about 40\% of the cases. \citet{daub2015} compared the power of several tests on artificial
+catalogues. The lesson is used throughout this book: a negative result is worth reporting only together
+with the size of the effect that would have been seen.
+
+There is one proposed mechanism for slow links over long distances. Stress released by great earthquakes can
+spread through the soft layer under the plates, over decades and thousands of kilometres~\citep{pollitz1998}.
+An effect that slow is hard to see in a record of 49 years.
+
+\section{Does a fault need time to recover?}\label{sec:prior-memory}
+\index{stress memory}\index{seismic gap}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig-ideas.pdf}
+\caption{\textbf{Three ideas of what a large earthquake does to the rate of the next ones at the same place.}
+Drawings, not data. (A) Nothing changes. (B) The rate jumps and decays. (C) The stress has been
+released, the rate drops and recovers as the plates move on.}
+\label{fig:ideas}
+\end{figure}
+
+An earthquake releases stress. If the plates need decades to restore it, the place should be quiet
+for a while, and the places that have not broken for long should be next. Such places are called seismic
+gaps. \citet{mccann1979} drew the global map of them. Figure~\ref{fig:ideas} sets this idea
+against its rivals.
+
+The forecasts drawn from the idea did not hold at the scale of the globe. After ten years, places with
+recent earthquakes had been more active, not less~\citep{kagan1991}. A later version, with recurrence times for
+each segment, predicted too many earthquakes~\citep{kagan1995}. A third test with more data came to the
+same conclusion~\citep{rong2003}. Its authors compared the gaps with a constant rate, and noted
+that future tests should allow for clustering as well.
+
+Clustering pulls the other way. In global data, large earthquakes tend to be set off by other large
+ones~\citep{nandan2022}. A drop in stress could be hidden under a rise in triggering.
+
+On single faults the evidence is better. In California the larger aftershocks tend to lie farther
+from the main rupture, as expected if the ruptured part has released its stress~\citep{elst2015}. A model
+built for California joins ETAS with a recovery of stress. Without the recovery it would let large
+aftershocks break the same piece of fault again far more often than nature does~\citep{field2017}. A
+model with stress that builds up, drops and passes between regions was written for a few regions by
+\citet{bebbington2003}.
+
+We found no global model that has both triggering and stress memory and is tested against ETAS.
+
+\section{Eruptions}\label{sec:prior-eruptions}
+\index{eruption}
+
+Counted over the globe, eruptions arrive at random in time, at a rate that depends on their
+size~\citep{papale2022}. This gives a usual rate for the Earth, not for one volcano.
+\citet{bebbington2013} describes how to score forecasts of eruption starts. Such scores are needed because eruptions at any one
+volcano are few.
+
+Large earthquakes have long been suspected of setting off eruptions. \citet{sawi2018} find no excess of
+eruptions within days of an earthquake, and 5 to 12\% more explosive eruptions between two months and two years after it. \citet{jenkins2024} report a rate about a quarter above average within $750$~km and
+one year of an earthquake of magnitude $7$ or more. If the effect exists, it is small.
+
+The opposite link, from eruptions to earthquakes at global scale, did not come up in our search.
+
+\section{Tsunamis}\label{sec:prior-tsunamis}
+\index{tsunami}
+
+Most recorded tsunamis are caused by earthquakes. Volcanoes and landslides make the rest. The global hazard from
+earthquake sources has been computed by \citet{davies2018}, who combine the rate of
+earthquakes on each plate boundary with the waves that they would raise. The result gives the height to expect at
+a coast over long times. It does not change from year to year.
+
+A global forecast of tsunamis that changes with recent earthquakes and eruptions did not come up in our search.
+
+\section{The core}\label{sec:prior-core}
+\index{core!prior claims}\index{day length}
+
+The rotation of the Earth is not perfectly steady. The length of the day changes by about a thousandth
+of a second over decades, and the core takes part in the exchange of spin. Two lines of work connect the
+rotation with earthquakes. \citet{bendick2017} report that the number of large earthquakes over the decades is
+correlated with the length of the day. \citet{dumont2025} split the global record since 1900 into
+slow oscillations and match them with those of the day length and the sea level.
+
+\textbf{These claims were not used here.} This is by design. If a model is built to agree with a
+claim, its agreement is not evidence. The core term of Chapter~\ref{ch:model} follows from a mechanical
+picture, a core that shifts, and not from published correlations. The strength of the effect is left to the data. The length of the day was not
+opened until the test on the events alone had been completed and recorded.
+
+For the same reason we do not judge those works here. We note only that we found no published upper
+limit on the strength of a core effect on earthquakes or eruptions.
+
+\section{What exists and what was not found}\label{sec:prior-gaps}
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{\textbf{The parts of a coupled forecast, and what the search found.} Not found means not
+found in this search.}
+\label{tab:prior}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part & State \\
+\midrule
+Global map of earthquake rates & Exists: GEAR1, WHEEL \\
+Global forecast for days to a month, public & Exists: RichterX \\
+Tests for distant links between earthquakes & Several; no link established \\
+Global model with aftershocks and stress memory & Not found \\
+Statistics of eruptions after earthquakes & Exists; small effects reported \\
+Statistics of earthquakes after eruptions, global & Not found \\
+Global tsunami hazard from earthquakes & Exists; constant in time \\
+Upper limit on an effect of the core & Not found \\
+One forecast of all three kinds of event & Not found \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:prior} sums up. The parts for earthquakes are mature, and any new model has to use them.
+The map of usual rates and the law of aftershocks enter our model as they are. The joint treatment is what is missing: one
+set of equations for earthquakes, eruptions and tsunamis, fitted together and tested on years that it has not seen.

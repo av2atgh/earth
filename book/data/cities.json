@@ -1,0 +1,116 @@
+[
+ {
+  "city": "Port Vila",
+  "chance": 4.63,
+  "usual": 4.16,
+  "ratio": 1.12
+ },
+ {
+  "city": "Rabaul",
+  "chance": 4.57,
+  "usual": 4.61,
+  "ratio": 0.99
+ },
+ {
+  "city": "Taipei",
+  "chance": 2.97,
+  "usual": 2.92,
+  "ratio": 1.02
+ },
+ {
+  "city": "Sendai",
+  "chance": 2.78,
+  "usual": 2.36,
+  "ratio": 1.18
+ },
+ {
+  "city": "Petropavlovsk-Kamchatsky",
+  "chance": 2.5,
+  "usual": 1.21,
+  "ratio": 2.08
+ },
+ {
+  "city": "San Jos\u00e9",
+  "chance": 2.14,
+  "usual": 2.46,
+  "ratio": 0.87
+ },
+ {
+  "city": "Tokyo",
+  "chance": 2.06,
+  "usual": 1.74,
+  "ratio": 1.18
+ },
+ {
+  "city": "Guatemala City",
+  "chance": 0.92,
+  "usual": 0.94,
+  "ratio": 0.97
+ },
+ {
+  "city": "Santiago",
+  "chance": 0.77,
+  "usual": 0.89,
+  "ratio": 0.86
+ },
+ {
+  "city": "Caracas",
+  "chance": 0.72,
+  "usual": 0.12,
+  "ratio": 5.95
+ },
+ {
+  "city": "Manila",
+  "chance": 0.67,
+  "usual": 0.77,
+  "ratio": 0.86
+ },
+ {
+  "city": "Wellington",
+  "chance": 0.63,
+  "usual": 0.64,
+  "ratio": 0.98
+ },
+ {
+  "city": "Lima",
+  "chance": 0.51,
+  "usual": 0.54,
+  "ratio": 0.94
+ },
+ {
+  "city": "Los Angeles",
+  "chance": 0.46,
+  "usual": 0.53,
+  "ratio": 0.86
+ },
+ {
+  "city": "Kathmandu",
+  "chance": 0.3,
+  "usual": 0.1,
+  "ratio": 3.02
+ },
+ {
+  "city": "Mexico City",
+  "chance": 0.27,
+  "usual": 0.35,
+  "ratio": 0.78
+ },
+ {
+  "city": "Istanbul",
+  "chance": 0.27,
+  "usual": 0.25,
+  "ratio": 1.07
+ },
+ {
+  "city": "Jakarta",
+  "chance": 0.13,
+  "usual": 0.14,
+  "ratio": 0.95
+ },
+ {
+  "city": "Tehran",
+  "chance": 0.11,
+  "usual": 0.13,
+  "ratio": 0.8
+ }
+]
