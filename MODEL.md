@@ -560,3 +560,25 @@ years go from 2,000 to 20,000, so that no volcano is zero.
 Checks: refit; forward test 1998-2025; year-ahead check 2014-2025; links k and q again, against the chance level of
 the first version. The second version is issued whatever the change in these scores, because both corrections
 remove errors. Earthquake numbers do not depend on either.
+
+## Result of the second version (2026-12-31, before the issue)
+
+| | First | Second |
+|---|---|---|
+| Own memory s, forecast model / with regional level | 2.6 / 2.3 | 6.1 / 5.6 |
+| Forward gain of memory, 1998-2025 | 91.6 (73, 112), 27 of 28 years | 216.5 (185, 250), 28 of 28 |
+| Starts seen / expected, 90-730 days after an end | 1.29-1.79 | 0.83-1.15 |
+| Gain per eruption over past counts, a year ahead, 2014-2025 | 0.03 | 0.18 |
+| Eruptions 2014-2025, expected / 404 seen | 384 | 391 |
+
+- Second minus first on the same eruptions, 1998-2025: +238 (217, 261), better in all years; +211 when the 6
+  starts inside the quiet days are charged a chance of 1%. Part of this gain is a rule of the catalogue, not of
+  the volcanoes (`scripts/memory_shape.py`, `results/memory_shape.json`).
+- Left over: too few starts expected 2 to 5 years after an end (seen / expected 1.25-1.50). One year of memory
+  is too short for them.
+- Links, against the chance level of the first version: k p = 0.10, q p = 0.11 and 0.15 (VEI >= 2: 0.35 and 0.08).
+  Still not accepted. No sharing of the regional level (loading -0.01).
+- Tsunamis, true depths: coefficients in `results/tsunami.json`; 105 earthquakes in the top class, 61 expected, 54
+  seen. 7-year tests as before.
+- `results/regionfit.json`, `tsunami.json` and `forecast_year_check.json` now hold the second version. The first is
+  in the history (commit c9f348e).

@@ -12,9 +12,9 @@
   "spread": 1.42
  },
  "eruptions": {
-  "expected": 384,
+  "expected": 391,
   "seen": 404,
-  "spread": 0.71,
-  "gain_per_event_over_past_counts": 0.03
+  "spread": 0.66,
+  "gain_per_event_over_past_counts": 0.184
  }
 }
