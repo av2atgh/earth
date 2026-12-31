@@ -80,3 +80,6 @@
 - Underwater volcanism and tsunamis (points by A. Vazquez). Observation: underwater
   eruptions are quiet, 1 tsunami in 118. Tsunami >= 1 m follows magnitude, depth, vertical
   movement and distance to the sea.
+- Full-year 2027 forecast issued on 2026-12-31 in two versions, without and with the
+  shifting core (`FORECASTS.md`). Observation: they differ by at most 7% in eruption rates,
+  so 2027 alone cannot tell them apart.

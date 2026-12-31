@@ -62,6 +62,11 @@ expected eruption starts per volcano, totals with 95% ranges, 14 regions.
   eruptions by volcano, reported apart. Above +3 favours the core, below -3 counts
   against it, between them 2027 does not decide.
 
+**2027 cannot decide on the core** (computed at issue, before the year began). The core
+version changes eruption rates by at most 7% and earthquake rates by 0.2%. If it were
+true, its expected score would be +0.02, with a spread of 0.2. The limit of 3 is out of
+reach. The comparison is recorded for transparency and for adding up over years.
+
 **Test before issue** (2014-2025, one year ahead, `results/forecast_year_check.json`):
 earthquakes 2,329 expected, 2,198 seen; Mw >= 7 129 and 119; eruptions 384 and 404.
 Yearly earthquake numbers spread 4 times more than Poisson, so ranges are wide.
@@ -69,3 +74,5 @@ Volcano memory helps little at this range: +0.03 per eruption over past counts.
 
 **Known limits.** Eruptions of late 2026 may be missing from the record. Aftershocks of
 2027 earthquakes enter only on average.
+Tsunamis may be overestimated: 3.5 expected, against 2.4 per year seen since 1977.
+Alaska and Aleutians: none of 1 m or more is paired there since 1977, the model expects one in 6 years.
