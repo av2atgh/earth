@@ -1,0 +1,606 @@
+{
+ "issued_utc": "2026-12-31T11:24:20Z",
+ "window": [
+  "2027-01-01T00:00Z",
+  "2028-01-01T00:00Z"
+ ],
+ "last_earthquake_used": "2026-12-31 02:17:00",
+ "eruption_record_until": "2026-11",
+ "eruption_parameters": {
+  "log_alpha": -2.081,
+  "log_beta": 7.75,
+  "own_memory": 6.123,
+  "neighbours": 0.316
+ },
+ "core": {
+  "g": 0.004,
+  "h": -0.145,
+  "tau": 20.1,
+  "shift": [
+   -0.188,
+   -0.39,
+   -0.26
+  ]
+ },
+ "past_check": {
+  "years": "2014-2025",
+  "quakes": {
+   "expected": 2329,
+   "seen": 2198,
+   "spread": 3.98,
+   "bits_per_event_over_GEAR1": 0.154
+  },
+  "m7": {
+   "expected": 129.2,
+   "seen": 119,
+   "spread": 1.42
+  },
+  "eruptions": {
+   "expected": 391,
+   "seen": 404,
+   "spread": 0.66,
+   "gain_per_event_over_past_counts": 0.184
+  }
+ },
+ "code": "2509fed96440ef086e4def553e94d89d335d3386",
+ "versions": {
+  "without_core": {
+   "earthquakes_577": {
+    "expected": 197.0,
+    "range95": [
+     145,
+     255
+    ]
+   },
+   "earthquakes_7": {
+    "expected": 10.9,
+    "range95": [
+     4,
+     19
+    ]
+   },
+   "eruption_starts": {
+    "expected": 32.5,
+    "range95": [
+     22,
+     44
+    ]
+   },
+   "tsunamis_1m": {
+    "expected": 3.48,
+    "from_eruptions": 0.33,
+    "range95": [
+     0,
+     9
+    ],
+    "at_least_one": 0.93
+   },
+   "regions": {
+    "Alaska and Aleutians": {
+     "quakes_577": 9.37,
+     "chance_M7": 0.434,
+     "eruption_starts": 2.07,
+     "chance_tsunami_1m": 0.176
+    },
+    "Kamchatka, Kurils, Japan": {
+     "quakes_577": 21.44,
+     "chance_M7": 0.737,
+     "eruption_starts": 5.94,
+     "chance_tsunami_1m": 0.373
+    },
+    "Izu, Marianas, Taiwan, Philippines": {
+     "quakes_577": 17.01,
+     "chance_M7": 0.653,
+     "eruption_starts": 2.63,
+     "chance_tsunami_1m": 0.319
+    },
+    "Indonesia and Andaman": {
+     "quakes_577": 20.54,
+     "chance_M7": 0.729,
+     "eruption_starts": 4.81,
+     "chance_tsunami_1m": 0.355
+    },
+    "New Guinea, Solomons, Vanuatu": {
+     "quakes_577": 34.36,
+     "chance_M7": 0.869,
+     "eruption_starts": 2.91,
+     "chance_tsunami_1m": 0.481
+    },
+    "Tonga, Kermadec, New Zealand": {
+     "quakes_577": 18.21,
+     "chance_M7": 0.627,
+     "eruption_starts": 2.12,
+     "chance_tsunami_1m": 0.244
+    },
+    "Western North America": {
+     "quakes_577": 3.58,
+     "chance_M7": 0.142,
+     "eruption_starts": 0.3,
+     "chance_tsunami_1m": 0.045
+    },
+    "Mexico and Central America": {
+     "quakes_577": 11.75,
+     "chance_M7": 0.498,
+     "eruption_starts": 2.72,
+     "chance_tsunami_1m": 0.201
+    },
+    "Caribbean": {
+     "quakes_577": 1.51,
+     "chance_M7": 0.083,
+     "eruption_starts": 0.23,
+     "chance_tsunami_1m": 0.038
+    },
+    "South America": {
+     "quakes_577": 13.9,
+     "chance_M7": 0.556,
+     "eruption_starts": 2.72,
+     "chance_tsunami_1m": 0.196
+    },
+    "Mediterranean and Middle East": {
+     "quakes_577": 5.77,
+     "chance_M7": 0.291,
+     "eruption_starts": 1.31,
+     "chance_tsunami_1m": 0.148
+    },
+    "Central and South Asia": {
+     "quakes_577": 6.98,
+     "chance_M7": 0.33,
+     "eruption_starts": 0.02,
+     "chance_tsunami_1m": 0.012
+    },
+    "Africa and Red Sea": {
+     "quakes_577": 1.65,
+     "chance_M7": 0.082,
+     "eruption_starts": 2.49,
+     "chance_tsunami_1m": 0.046
+    },
+    "Ocean ridges and elsewhere": {
+     "quakes_577": 30.94,
+     "chance_M7": 0.657,
+     "eruption_starts": 2.24,
+     "chance_tsunami_1m": 0.27
+    }
+   },
+   "volcanoes_most_likely_to_start": [
+    [
+     "Etna",
+     0.92
+    ],
+    [
+     "Klyuchevskoy",
+     0.79
+    ],
+    [
+     "Ulawun",
+     0.64
+    ],
+    [
+     "Poas",
+     0.64
+    ],
+    [
+     "Fournaise, Piton de la",
+     0.63
+    ],
+    [
+     "Lengai, Ol Doinyo",
+     0.59
+    ],
+    [
+     "Kikai",
+     0.57
+    ],
+    [
+     "Langila",
+     0.52
+    ],
+    [
+     "Kanlaon",
+     0.52
+    ],
+    [
+     "Whakaari/White Island",
+     0.51
+    ],
+    [
+     "Dempo",
+     0.43
+    ],
+    [
+     "Barren Island",
+     0.41
+    ],
+    [
+     "Chikurachki",
+     0.38
+    ],
+    [
+     "Saunders",
+     0.37
+    ],
+    [
+     "Lascar",
+     0.36
+    ]
+   ],
+   "erupting_now": [
+    "Nyamulagira",
+    "Heard",
+    "Manam",
+    "Kavachi",
+    "Ambae",
+    "Ambrym",
+    "Marapi",
+    "Krakatau",
+    "Merapi",
+    "Semeru",
+    "Lewotolok",
+    "Karangetang",
+    "Dukono",
+    "Ibu",
+    "Mayon",
+    "Suwanosejima",
+    "Aira",
+    "Ioto",
+    "Bezymianny",
+    "Sheveluch",
+    "Great Sitkin",
+    "Kilauea",
+    "Popocatepetl",
+    "Santa Maria",
+    "Fuego",
+    "Telica",
+    "Masaya",
+    "Rincon de la Vieja",
+    "Purace",
+    "Reventador",
+    "Sangay",
+    "Sabancaya",
+    "Chillan, Nevados de",
+    "Villarrica",
+    "Erebus",
+    "Pelorus Reef"
+   ],
+   "highest_M7": [
+    {
+     "lat": -5.75,
+     "lon": 152.0,
+     "p7": 0.316,
+     "ratio": 0.971,
+     "p577": 0.997
+    },
+    {
+     "lat": 38.8,
+     "lon": 142.0,
+     "p7": 0.271,
+     "ratio": 1.12,
+     "p577": 0.994
+    },
+    {
+     "lat": -13.2,
+     "lon": 166.0,
+     "p7": 0.243,
+     "ratio": 1.1,
+     "p577": 0.992
+    },
+    {
+     "lat": 3.25,
+     "lon": 126.0,
+     "p7": 0.227,
+     "ratio": 1.28,
+     "p577": 0.985
+    },
+    {
+     "lat": -19.8,
+     "lon": 169.0,
+     "p7": 0.224,
+     "ratio": 0.981,
+     "p577": 0.99
+    },
+    {
+     "lat": 51.2,
+     "lon": 158.0,
+     "p7": 0.222,
+     "ratio": 1.96,
+     "p577": 0.984
+    },
+    {
+     "lat": 22.2,
+     "lon": 122.0,
+     "p7": 0.216,
+     "ratio": 0.921,
+     "p577": 0.97
+    },
+    {
+     "lat": -17.2,
+     "lon": -173.0,
+     "p7": 0.205,
+     "ratio": 0.988,
+     "p577": 0.984
+    }
+   ]
+  },
+  "with_core": {
+   "earthquakes_577": {
+    "expected": 197.0,
+    "range95": [
+     145,
+     255
+    ]
+   },
+   "earthquakes_7": {
+    "expected": 10.9,
+    "range95": [
+     4,
+     19
+    ]
+   },
+   "eruption_starts": {
+    "expected": 32.8,
+    "range95": [
+     22,
+     45
+    ]
+   },
+   "tsunamis_1m": {
+    "expected": 3.48,
+    "from_eruptions": 0.33,
+    "range95": [
+     0,
+     9
+    ],
+    "at_least_one": 0.93
+   },
+   "regions": {
+    "Alaska and Aleutians": {
+     "quakes_577": 9.36,
+     "chance_M7": 0.434,
+     "eruption_starts": 2.09,
+     "chance_tsunami_1m": 0.176
+    },
+    "Kamchatka, Kurils, Japan": {
+     "quakes_577": 21.42,
+     "chance_M7": 0.737,
+     "eruption_starts": 6.13,
+     "chance_tsunami_1m": 0.373
+    },
+    "Izu, Marianas, Taiwan, Philippines": {
+     "quakes_577": 16.99,
+     "chance_M7": 0.653,
+     "eruption_starts": 2.72,
+     "chance_tsunami_1m": 0.32
+    },
+    "Indonesia and Andaman": {
+     "quakes_577": 20.52,
+     "chance_M7": 0.729,
+     "eruption_starts": 5.0,
+     "chance_tsunami_1m": 0.356
+    },
+    "New Guinea, Solomons, Vanuatu": {
+     "quakes_577": 34.37,
+     "chance_M7": 0.869,
+     "eruption_starts": 2.89,
+     "chance_tsunami_1m": 0.481
+    },
+    "Tonga, Kermadec, New Zealand": {
+     "quakes_577": 18.23,
+     "chance_M7": 0.627,
+     "eruption_starts": 2.03,
+     "chance_tsunami_1m": 0.244
+    },
+    "Western North America": {
+     "quakes_577": 3.58,
+     "chance_M7": 0.142,
+     "eruption_starts": 0.29,
+     "chance_tsunami_1m": 0.045
+    },
+    "Mexico and Central America": {
+     "quakes_577": 11.76,
+     "chance_M7": 0.499,
+     "eruption_starts": 2.59,
+     "chance_tsunami_1m": 0.201
+    },
+    "Caribbean": {
+     "quakes_577": 1.51,
+     "chance_M7": 0.083,
+     "eruption_starts": 0.22,
+     "chance_tsunami_1m": 0.038
+    },
+    "South America": {
+     "quakes_577": 13.92,
+     "chance_M7": 0.557,
+     "eruption_starts": 2.58,
+     "chance_tsunami_1m": 0.195
+    },
+    "Mediterranean and Middle East": {
+     "quakes_577": 5.76,
+     "chance_M7": 0.29,
+     "eruption_starts": 1.39,
+     "chance_tsunami_1m": 0.149
+    },
+    "Central and South Asia": {
+     "quakes_577": 6.96,
+     "chance_M7": 0.33,
+     "eruption_starts": 0.02,
+     "chance_tsunami_1m": 0.012
+    },
+    "Africa and Red Sea": {
+     "quakes_577": 1.65,
+     "chance_M7": 0.082,
+     "eruption_starts": 2.62,
+     "chance_tsunami_1m": 0.047
+    },
+    "Ocean ridges and elsewhere": {
+     "quakes_577": 30.95,
+     "chance_M7": 0.657,
+     "eruption_starts": 2.22,
+     "chance_tsunami_1m": 0.27
+    }
+   },
+   "volcanoes_most_likely_to_start": [
+    [
+     "Etna",
+     0.93
+    ],
+    [
+     "Klyuchevskoy",
+     0.8
+    ],
+    [
+     "Fournaise, Piton de la",
+     0.65
+    ],
+    [
+     "Ulawun",
+     0.64
+    ],
+    [
+     "Poas",
+     0.62
+    ],
+    [
+     "Lengai, Ol Doinyo",
+     0.61
+    ],
+    [
+     "Kikai",
+     0.58
+    ],
+    [
+     "Kanlaon",
+     0.53
+    ],
+    [
+     "Langila",
+     0.53
+    ],
+    [
+     "Whakaari/White Island",
+     0.49
+    ],
+    [
+     "Dempo",
+     0.45
+    ],
+    [
+     "Barren Island",
+     0.43
+    ],
+    [
+     "Chikurachki",
+     0.39
+    ],
+    [
+     "Karymsky",
+     0.37
+    ],
+    [
+     "Saunders",
+     0.36
+    ]
+   ],
+   "erupting_now": [
+    "Nyamulagira",
+    "Heard",
+    "Manam",
+    "Kavachi",
+    "Ambae",
+    "Ambrym",
+    "Marapi",
+    "Krakatau",
+    "Merapi",
+    "Semeru",
+    "Lewotolok",
+    "Karangetang",
+    "Dukono",
+    "Ibu",
+    "Mayon",
+    "Suwanosejima",
+    "Aira",
+    "Ioto",
+    "Bezymianny",
+    "Sheveluch",
+    "Great Sitkin",
+    "Kilauea",
+    "Popocatepetl",
+    "Santa Maria",
+    "Fuego",
+    "Telica",
+    "Masaya",
+    "Rincon de la Vieja",
+    "Purace",
+    "Reventador",
+    "Sangay",
+    "Sabancaya",
+    "Chillan, Nevados de",
+    "Villarrica",
+    "Erebus",
+    "Pelorus Reef"
+   ],
+   "highest_M7": [
+    {
+     "lat": -5.75,
+     "lon": 152.0,
+     "p7": 0.316,
+     "ratio": 0.971,
+     "p577": 0.997
+    },
+    {
+     "lat": 38.8,
+     "lon": 142.0,
+     "p7": 0.271,
+     "ratio": 1.12,
+     "p577": 0.994
+    },
+    {
+     "lat": -13.2,
+     "lon": 166.0,
+     "p7": 0.243,
+     "ratio": 1.1,
+     "p577": 0.992
+    },
+    {
+     "lat": 3.25,
+     "lon": 126.0,
+     "p7": 0.227,
+     "ratio": 1.28,
+     "p577": 0.985
+    },
+    {
+     "lat": -19.8,
+     "lon": 169.0,
+     "p7": 0.224,
+     "ratio": 0.981,
+     "p577": 0.99
+    },
+    {
+     "lat": 51.2,
+     "lon": 158.0,
+     "p7": 0.221,
+     "ratio": 1.95,
+     "p577": 0.984
+    },
+    {
+     "lat": 22.2,
+     "lon": 122.0,
+     "p7": 0.216,
+     "ratio": 0.92,
+     "p577": 0.97
+    },
+    {
+     "lat": -17.2,
+     "lon": -173.0,
+     "p7": 0.205,
+     "ratio": 0.99,
+     "p577": 0.984
+    }
+   ]
+  }
+ },
+ "sha256": {
+  "cells_with_core.npz": "0c43427f77cc9e596f2219969c63148cbbd958c58078ce835429ffa9f9f9ad33",
+  "cells_without_core.npz": "1e531bd0f90a0273ef228a84889567783cf6df9b1a96a9801a03bfc896476315",
+  "recent_events.csv.gz": "fd88be8212072abf781d37dd920609d7ebf1e2172967e8e029404cf4e413fae6",
+  "volcanoes.csv": "2df76960611c672bdebe3247cfd5a53fc8968cb8e28c6ba81d8cc712ef9abdb5"
+ }
+}

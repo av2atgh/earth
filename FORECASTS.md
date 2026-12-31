@@ -93,3 +93,18 @@ The archived files are not changed. Three points:
    issued numbers are the ones scored.
 3. **Past tsunami rate.** The 2.4 per year above counts only those paired with an earthquake of the target
    set. By the scoring rule (earthquake or volcano as cause) it is 2.8 per year, 139 since 1977.
+
+# Second version of the 2027 forecast (issued 2026-12-31, 11:24 UTC, before the year began)
+
+Folder `forecasts/year-2027-v2/`. The first version, `forecasts/year-2027/`, had two errors: doubled water depths,
+and a volcano memory that was highest in the three months in which the catalogue lists no restart. Both are
+corrected here (`MODEL.md`, second version). **This is the main forecast for 2027.** The first stays as issued and is
+scored beside it.
+
+- Same window, events, scores and limits as above.
+- Earthquakes: identical. Tsunamis: 3.48 expected (3.49). Eruption starts: 32.5, range 22-44 (31.7, 21-43).
+- What changes is single volcanoes that stopped recently or start often: Etna 92% (77%), Klyuchevskoy 79% (64%).
+- **First against second version, eruptions:** sum over eruption starts of log(rate second / rate first), minus the
+  difference in expected numbers, by volcano. A volcano with zero in the first version counts there as 0.0003 (half a
+  start in its 2,000 simulated years, rounded up). Above +3 favours the second, below -3 the first.
+- With-core numbers of eruptions are without-core times exp(h P), exact.

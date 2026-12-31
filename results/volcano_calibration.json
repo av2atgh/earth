@@ -1,0 +1,74 @@
+[
+ {
+  "range": [
+   0,
+   0.02
+  ],
+  "cases": 11673,
+  "expected": 35.8,
+  "seen": 25
+ },
+ {
+  "range": [
+   0.02,
+   0.05
+  ],
+  "cases": 1257,
+  "expected": 38.9,
+  "seen": 35
+ },
+ {
+  "range": [
+   0.05,
+   0.1
+  ],
+  "cases": 692,
+  "expected": 48.0,
+  "seen": 48
+ },
+ {
+  "range": [
+   0.1,
+   0.2
+  ],
+  "cases": 402,
+  "expected": 56.8,
+  "seen": 71
+ },
+ {
+  "range": [
+   0.2,
+   0.35
+  ],
+  "cases": 225,
+  "expected": 58.5,
+  "seen": 66
+ },
+ {
+  "range": [
+   0.35,
+   0.5
+  ],
+  "cases": 124,
+  "expected": 51.9,
+  "seen": 58
+ },
+ {
+  "range": [
+   0.5,
+   0.7
+  ],
+  "cases": 76,
+  "expected": 44.6,
+  "seen": 43
+ },
+ {
+  "range": [
+   0.7,
+   1
+  ],
+  "cases": 23,
+  "expected": 17.9,
+  "seen": 15
+ }
+]
