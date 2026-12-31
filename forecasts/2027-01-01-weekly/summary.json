@@ -1,0 +1,12 @@
+{
+ "issued_utc": "2026-12-31T12:09:02Z",
+ "supplement_to": "2027-01-01",
+ "version": "without_core",
+ "weeks": 52,
+ "last_week_days": 8,
+ "code": "62ab05628dc35bcc7a4b803f50e7879444f2ec90",
+ "sha256": {
+  "regions.csv": "72686d80dc6666159db369939a1bf8cf6c67943a1d5d94a15228516d65a9dfe0",
+  "volcanoes.csv": "bda9f2ff7e1491738adb210f05b0fcb87515102484bf70c6a1098de58f031dd5"
+ }
+}
